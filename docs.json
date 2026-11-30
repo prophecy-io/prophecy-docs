@@ -2023,23 +2023,23 @@
     },
     {
       "source": "/data-analysis/development/analyses/overview",
-      "destination": "/data-analysis/analyses/overview"
+      "destination": "/data-analysis/analysis/overview"
     },
     {
       "source": "/data-analysis/development/analyses/create-analysis",
-      "destination": "/data-analysis/analyses/create-analysis"
+      "destination": "/data-analysis/analysis/create-analysis"
     },
     {
       "source": "/data-analysis/development/analyses/analysis-components",
-      "destination": "/data-analysis/analyses/analysis-components"
+      "destination": "/data-analysis/analysis/analysis-components"
     },
     {
       "source": "/data-analysis/development/analyses/analysis-settings",
-      "destination": "/data-analysis/analyses/analysis-settings"
+      "destination": "/data-analysis/analysis/analysis-settings"
     },
     {
       "source": "/data-analysis/development/analyses/consume-analysis",
-      "destination": "/data-analysis/analyses/consume-analysis"
+      "destination": "/data-analysis/analysis/consume-analysis"
     },
     {
       "source": "/import-tool/alteryx/alteryx-to-databricks-sql/databricks-data-types",
