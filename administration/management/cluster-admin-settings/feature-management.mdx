@@ -35,6 +35,22 @@ The following features are available in the Feature Management tab.
 | Default team for new users | The team that new users join as members. Lists the teams you're an admin of. Available only when **Create personal team for each new user** is disabled. |
 | Users with at least this role allowed to create teams | Who can create teams: **Team Member** lets any user create a team, and **Cluster Admin** limits team creation to cluster admins. Available only when **Create personal team for each new user** is disabled. |
 
+## Team management
+
+The **Team Management** group controls how teams are set up for new users. Use it when you want to manage teams centrally instead of giving each user their own team.
+
+By default, **Create personal team for each new user** is enabled. While it's enabled, the other two team settings are unavailable. To manage teams centrally:
+
+1. Disable **Create personal team for each new user**.
+1. Optionally, set **Default team for new users** so new users join an existing team as members. If you select **None**, a cluster admin or team admin must add each new user to a team before they can work in Prophecy.
+1. Optionally, set **Users with at least this role allowed to create teams** to **Cluster Admin** so that only cluster admins can create teams.
+1. Restart your Prophecy deployment.
+
+These settings apply only to users created after the change. Prophecy does not remove existing personal teams.
+
+<Note>
+When SCIM is enabled, your identity provider manages users and teams, so you can't change **Default team for new users** or **Users with at least this role allowed to create teams**.
+</Note>
 <Note>
   While Prophecy provides the feature flags listed above in the Admin settings UI, there are
   additional features that are set directly in your Kubernetes deployment. Reach out to the [Support
