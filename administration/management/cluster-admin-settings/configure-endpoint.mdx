@@ -1,11 +1,11 @@
 ---
-title: Configure the Claude model provider for Prophecy
-description: Choose how the Prophecy Agent connects to Claude and set a per-chat cost limit.
+title: Configure the model provider for the Agent
+description: Choose how the Prophecy Agent connects to Claude or OpenAI models and set a per-chat cost limit.
 ---
-The Prophecy Agent can use Anthropic Claude models. You can access Claude through the Claude API, or through Microsoft Foundry or Amazon Bedrock. You choose the provider in the `transform_agent` block in **Settings > Admin > Copilot** settings.
+The Prophecy Agent can use Anthropic Claude models or OpenAI models. You can access Claude through the Claude API, Microsoft Foundry, or Amazon Bedrock. You can access OpenAI models through OpenAI, an OpenAI-compatible endpoint, or Azure OpenAI. You choose the provider in the `transform_agent` block in **Settings > Admin > Copilot** settings.
 
 <Callout icon="/images/icon.png" color="#FFC107">
-  Applicable to the [Express and Enterprise Editions](/administration/platform/editions) only.
+  Applicable to the [Enterprise Edition](/administration/platform/editions) only.
 </Callout>
 
 ## Navigate to settings
@@ -16,6 +16,21 @@ The Prophecy Agent can use Anthropic Claude models. You can access Claude throug
 4. Click **Edit**, add or update the `transform_agent` block in the JSON, and click **Save**.
 
 The `transform_agent` block sits alongside any Copilot provider credentials in the same JSON. For details, see [Copilot settings](/administration/management/cluster-admin-settings/copilot-settings).
+
+## Choose a provider
+
+Set `provider` in the `transform_agent` block to one of the following values:
+
+| Value          | Provider                                                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anthropic`    | Claude, through the [Claude API](#configure-the-claude-api), [Microsoft Foundry](#configure-microsoft-foundry), or [Amazon Bedrock](#configure-amazon-bedrock). This is the default when `provider` is missing. |
+| `openai`       | [OpenAI or an OpenAI-compatible endpoint](#configure-openai).                                                                                                 |
+| `azure_openai` | [Azure OpenAI](#configure-azure-openai).                                                                                                                      |
+Values are not case-sensitive.
+
+<Warning>
+  If you misspell the value for `provider`, Prophecy sends no credentials and the agent falls back to its default Claude setup.
+</Warning>
 
 ## Configure the Claude API
 
@@ -97,9 +112,93 @@ Apply the following configuration:
 | **proxy_url**                      | A proxy URL for the agent's outbound requests to Bedrock. Optional.                                                             |
 | **no_proxy**                       | A comma-separated list of hosts that bypass the proxy. Used only when `proxy_url` is set. Optional.                              |
 
+## Configure OpenAI
+
+Use this option to connect to OpenAI or any OpenAI-compatible endpoint.
+
+Apply the following configuration:
+
+```json
+{
+  "transform_agent": {
+    "provider": "openai",
+    "openai_config": {
+      "api_key": "YOUR_API_KEY",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium"
+    }
+  }
+}
+```
+
+To use an OpenAI-compatible endpoint, add `base_url` to `openai_config`, such as `https://eu.api.openai.com/v1`. The endpoint must support `/responses` with streaming.
+
+### Use Azure AI Foundry with OpenAI models
+
+Azure AI Foundry's `/openai/v1` endpoint is OpenAI-compatible. Configure it with `provider: "openai"` and `base_url`, not with `azure_openai`:
+
+```json
+{
+  "transform_agent": {
+    "provider": "openai",
+    "openai_config": {
+      "api_key": "YOUR_API_KEY",
+      "base_url": "https://<resource>.services.ai.azure.com/openai/v1",
+      "model": "YOUR_MODEL"
+    }
+  }
+}
+```
+
+## Configure Azure OpenAI
+
+Use this option to route requests through an Azure OpenAI resource.
+
+Apply the following configuration:
+
+```json
+{
+  "transform_agent": {
+    "provider": "azure_openai",
+    "openai_config": {
+      "api_key": "YOUR_AZURE_API_KEY",
+      "azure_endpoint": "https://<resource>.openai.azure.com",
+      "azure_api_version": "2025-04-01-preview",
+      "model": "YOUR_DEPLOYMENT_NAME",
+      "base_model": "gpt-5.5",
+      "reasoning_effort": "medium"
+    }
+  }
+}
+```
+
+Keep the following in mind when you use Azure OpenAI:
+
+- **The deployment decides the model.** `base_model` sets only the agent's tools, prompts, and limits. If your deployment runs a newer model, the agent still uses that model, but with the `gpt-5.5` tool set, which hasn't been tested with other models.
+- **Pricing uses the deployment name.** Prophecy prices each turn by the name in `model`, which on Azure is your deployment name. If that name isn't in the built-in OpenAI price list, add it to the `CODEX_PRICE_TABLE` environment variable on the sandbox. Otherwise, Prophecy refuses every turn before it calls the model. You set this variable on the sandbox, not in Copilot settings.
+- **Authentication is by API key only.** Microsoft Entra ID, service principals, and managed identity aren't supported.
+
+### OpenAI configuration parameters
+
+The `openai_config` block applies to both `openai` and `azure_openai`. Some parameters apply to only one provider.
+
+Some parameters fall back to the top-level `openai` or `azure_openai` credentials that Copilot uses. These credentials are in the same **AI Model Providers Creds** tab. For details, see [Copilot settings](/administration/management/cluster-admin-settings/copilot-settings#configure-ai-model-providers-creds-agent-and-copilot).
+
+| Parameter             | Provider | Description |
+| --------------------- | -------- | ----------- |
+| **api_key**           | Both     | The API key for the provider. If you leave it out, the agent uses the top-level `openai.api_key` or `azure_openai.api_key`, and then the sandbox's own key. If none exist, the first prompt fails with an error that names the missing setting. |
+| **model**             | Both     | For OpenAI, the model ID. Defaults to `gpt-6.1-sol`. For Azure OpenAI, the deployment name. Required for Azure OpenAI, and falls back to `azure_openai.deployment_name`. |
+| **base_model**        | Both     | Tells the agent which known model's tools, prompts, and limits to use. It doesn't choose the model. Required for Azure OpenAI. For OpenAI, required only when `model` is a model the agent doesn't know, such as a fine-tuned model. The only accepted value is `gpt-5.5`. Any other value causes the session to fail. |
+| **reasoning_effort**  | Both     | How much the model reasons: `low`, `medium`, or `high`. Defaults to `medium`. Prophecy passes this value directly to the model. Optional. |
+| **base_url**          | OpenAI   | The URL of an OpenAI-compatible endpoint. Falls back to `openai.api_endpoint`. Optional. |
+| **azure_endpoint**    | Azure    | Your Azure OpenAI endpoint, in the form `https://<resource>.openai.azure.com`, with no path. Falls back to `azure_openai.api_endpoint`. |
+| **azure_api_version** | Azure    | The Azure OpenAI API version. Defaults to `2025-04-01-preview`. Falls back to `azure_openai.api_version`. Optional. |
+
+Prophecy ignores parameters that don't match the provider and logs a warning. For example, Prophecy ignores `base_url` when `provider` is `azure_openai`.
+
 ## Limit the cost of a chat
 
-You can cap the total model cost of a single agent chat with `session_cost_limit_usd`:
+You can cap the total model cost of a single agent chat with `session_cost_limit_usd`. This setting applies to every provider:
 
 ```json
 {
@@ -110,14 +209,21 @@ You can cap the total model cost of a single agent chat with `session_cost_limit
 }
 ```
 
-When a chat reaches the limit, the agent stops responding in that chat and asks the user to start a new chat. If you leave out the setting or set it to `0`, chats have no cost limit.
+When a chat reaches the limit, the agent stops responding and asks the user to start a new chat. If you omit the setting or set it to `0`, chats have no cost limit.
 
 ## How it works
 
-Prophecy uses the `transform_agent` configuration to determine which provider handles Claude requests:
+Prophecy uses the `transform_agent` configuration to determine which provider handles agent requests:
+
+- If `provider` is `openai`, Prophecy uses OpenAI or the endpoint in `base_url`.
+- If `provider` is `azure_openai`, Prophecy uses Azure OpenAI.
+
+If `provider` is `anthropic` or missing, Prophecy uses Claude:
 
 - If `use_foundry` is `true`, Prophecy uses Microsoft Foundry.
 - If `use_bedrock` is `true`, Prophecy uses Amazon Bedrock.
 - Otherwise, Prophecy uses the Claude API with `anthropic_key`.
 
+<Note>
 You can enable either Microsoft Foundry and Amazon Bedrock. If both are enabled, the agent shows an error that asks you to update your Copilot settings.
+</Note>
