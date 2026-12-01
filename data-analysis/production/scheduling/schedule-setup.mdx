@@ -1,13 +1,13 @@
 ---
 title: Schedule setup
-description: 'Automate pipeline runs, such as daily or hourly, with the Prophecy scheduler'
+description: 'Schedule pipelines to run at intervals with the Prophecy scheduler'
 ---
 
-Use Prophecy's built-in scheduler to automate pipeline runs based on time or file triggers. You can create multiple schedules for a single pipeline, each with its own configuration including parameter sets, triggers, and alerts.
+Use Prophecy's built-in scheduler to automate pipeline runs based on time (such as daily or hourly) or file triggers. You can create multiple schedules for a single pipeline, each with its own configuration including parameter sets, triggers, and alerts.
 
 ## Prerequisites
 
-To leverage the built-in scheduler, your project must use the [Simple Git Storage Model](/data-analysis/development/versioning/git-storage-model). Prophecy's built-in scheduler does not appear in projects that use the Normal Git Storage Model.
+To leverage the built-in scheduler, your project must use the [Simple Git Storage Model](/data-analysis/development/versioning/git-storage-model). The built-in scheduler does not appear in projects that use the Normal Git Storage Model.
 
 ## Configure a schedule
 
@@ -39,21 +39,21 @@ For example, suppose you schedule a pipeline to run every hour, on the hour. The
 
 | Policy | What happens to the 6:00 PM run | Result |
 | :-- | :-- | :-- |
-| **Queue** (default) | Waits, then starts as soon as the 5:00 PM run finishes at 6:30 PM. | Every run happens, but runs can drift off schedule. |
+| **Queue** (default) | Waits, then starts as soon as the 5:00 PM run finishes at 6:30 PM. | Every run happens, but the schedule may drift if too many runs are delayed. |
 | **Skip** | Doesn't run. The next run starts at 7:00 PM as usual. | Runs stay on schedule, but some time slots are missed. |
 | **Cancel** | Prophecy stops the 5:00 PM run so the 6:00 PM run can start. | The newest run always proceeds, and the older run is cut short. |
 
-Schedules that don't have a concurrency policy set use **Queue**.
+Schedules that don't have a concurrency policy default to **Queue**.
 
 ### How Queue handles several missed time slots
 
-If a long run overlaps several time slots, **Queue** keeps each missed slot waiting and runs them one at a time, oldest first, after the long run finishes. In the example above, if the 5:00 PM run doesn't finish until 8:30 PM, the 6:00 PM, 7:00 PM, and 8:00 PM runs all wait. The 6:00 PM run starts at 8:30 PM, and the 7:00 PM and 8:00 PM runs follow in turn as each one finishes.
+If a long run overlaps several time slots, **Queue** keeps each missed slot waiting and runs them one at a time, oldest first, after the long run finishes. In the example above, if the 5:00 PM run doesn't finish until 8:30 PM, the 6:00 PM, 7:00 PM, and 8:00 PM runs all wait. The 6:00 PM run starts at 8:30 PM, and the 7:00 PM and 8:00 PM runs follow in sequence.
 
-The queue holds up to 10 waiting runs by default. When a new time slot comes due while the queue is full, Prophecy drops the oldest waiting slot and records it as **Skipped**, so the queue always holds the most recent missed slots.
+By default, the queue holds up to 10 waiting runs. When a new time slot comes due while the queue is full, Prophecy drops the oldest waiting slot and records it as **Skipped**, so the queue always holds the 10 most recent missed slots.
 
-Prophecy discards any waiting runs when you publish a change to the schedule's trigger, time zone, or concurrency policy, or enable or disable the schedule. After that, the next time slot runs once with the new settings.
+Prophecy discards any waiting runs when you publish a change to the schedule's trigger, time zone, or concurrency policy, or enable or disable the schedule. After you make the change, the next time slot runs once with the new settings.
 
-Consider **Skip** or **Cancel** when a pipeline can take longer to run than the interval between scheduled runs. For example, if a pipeline takes 20 minutes but is scheduled every 5 minutes, **Queue** causes each run to start as soon as the previous one ends, so the pipeline runs back to back indefinitely and the queue stays full.
+Consider using **Skip** or **Cancel** when a pipeline may take longer to run than the interval between scheduled runs. For example, if a pipeline takes 30 minutes but is scheduled every 20 minutes, **Queue** causes each run to start as soon as the previous one ends, so the pipeline will run back to back indefinitely and the queue will stay full.
 
 The policy you choose affects how runs appear in [Observability](/data-analysis/production/monitoring):
 
@@ -83,7 +83,7 @@ Locks apply per fabric. The same schedule can be locked to a version on one fabr
 
 ## Activate schedules
 
-Enabling a schedule does **not** automatically activate it. To activate your schedules, [publish the project](/data-analysis/production/publication). When you publish a project, Prophecy deploys all enabled schedules to your selected fabrics. In other words, your scheduled pipelines will begin running in the fabrics you selected.
+To activate your schedules, [publish the project](/data-analysis/production/publication). To learn how publishing deploys schedules to fabrics, see [Schedule activation](/data-analysis/production/scheduling/scheduling#schedule-activation).
 
 Any time you make changes to a schedule (including enabling, disabling, or editing the configuration), you must republish the project for those changes to take effect.
 
