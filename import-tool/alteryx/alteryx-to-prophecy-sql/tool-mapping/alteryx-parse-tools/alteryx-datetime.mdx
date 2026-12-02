@@ -21,7 +21,7 @@ When Import detects an Alteryx DateTime tool:
 - In a subsequent Reformat gem, Prophecy either uses `date_format` to format date or timestamp values as strings, or uses `to_timestamp` to parse string values into `timestamp` values.
 
 <Note>
-Alteryx implicitly converts timestamps to strings as needed in downstream tools. In some cases, Prophecy converts `timestamp` values back to strings to accomodate this behavior.
+Alteryx implicitly converts timestamps to strings as needed in downstream tools. In some cases, Prophecy converts `timestamp` values back to strings to accommodate this behavior.
 
 The exact SQL functions generated may differ depending on the execution engine. For example:
 
