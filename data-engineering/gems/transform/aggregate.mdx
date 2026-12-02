@@ -39,6 +39,10 @@ Configure the Aggregate gem using the following parameters. Each section describ
 | Expression | Aggregate function expression that generates the target column values. Example: `sum(amount)`, `count(*)`, `avg(amount)` | True |
 | Propagate All Input Columns | If `true`, all columns from the DataFrame would be propagated to output DataFrame. By default, all columns apart from ones specified in `group by`, `pivot`, `aggregate` expressions are propagated as `first(col_name)` in the output DataFrame. | False |
 
+<Note>
+The `first`, `first_value`, `last`, `last_value`, and `any_value` functions pick a value from an arbitrary row in each group, so the result can change between runs. If an expression on the **Aggregate** tab uses one of these functions, the gem outlines the expression in red. Hover over the outline to see why the function is nondeterministic. The gem doesn't flag these functions when their only argument is a grouping column, because every row in a group has the same value for that column.
+</Note>
+
 ### Group By
 
 | Parameter | Description | Required |
