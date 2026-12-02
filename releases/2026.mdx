@@ -37,6 +37,10 @@ In the [FlattenSchema gem](/data-analysis/gems/prepare/flatten-schema), the **Fl
 
 You can now [repair](/data-analysis/production/monitoring#restart-or-repair-a-scheduled-run) a failed scheduled run. A repair resumes from where the run failed and doesn't run gems that already finished.
 
+## Queue runs every missed time slot
+
+When a long run overlaps several time slots, the **Queue** [concurrency policy](/data-analysis/production/scheduling/schedule-setup#how-queue-handles-several-missed-time-slots) now keeps each missed slot waiting and runs them one at a time, oldest first, instead of starting a single late run. The queue holds up to 10 waiting runs. When it's full, Prophecy drops the oldest waiting slot and records it as **Skipped**.
+
 ## Call stored procedures in external databases
 
 The [StoredProcedure gem](/data-analysis/gems/custom/stored-procedure#call-stored-procedures-in-an-external-database) can call procedures that already exist in SAP HANA, Microsoft SQL Server, Azure Synapse, or Postgres.
