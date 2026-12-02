@@ -5,7 +5,7 @@ description: 'Automate your pipeline runs using schedules'
 
 Prophecy supports the following ways to automate pipeline execution.
 
-- **Built-in scheduler**: Use [Prophecy Automate](/data-analysis/administration/platform/architecture) to orchestrate pipelines from the UI.
+- **Built-in scheduler**: Use [Prophecy Automate](/administration/platform/architecture) to orchestrate pipelines from the UI.
 - **Pipeline gem**: Configure the [Pipeline gem](/data-analysis/production/scheduling/pipeline-trigger-gem) to start pipeline runs from a gem.
 - **API**: Call the [Trigger Pipeline API](/api-reference/pipelines/trigger-pipeline-run) to start pipelines from external systems.
 
@@ -16,11 +16,12 @@ This page describes how to use the **built-in scheduler** in SQL projects.
 In Prophecy, a schedule automates the execution of a single pipeline in a project. Scheduled pipelines run in [fabrics](/data-analysis/environment/fabrics/prophecy-fabrics) (execution environments) that are defined during project publication. Each schedule defines:
 
 - When the pipeline should run. Prophecy supports time-based or file-based [triggers](/data-analysis/production/scheduling/triggers).
+- The [parameter set](/data-analysis/development/parameters/parameter-sets) the pipeline uses for each run.
+- A [concurrency policy](/data-analysis/production/scheduling/schedule-setup#set-a-concurrency-policy) that determines what happens when a run comes due while the previous run is still in progress. Concurrency policies apply only to time-based triggers.
+- Which [published version](/data-analysis/production/scheduling/schedule-setup#lock-a-schedule-to-a-version) of the project runs: always the latest, or one locked version.
 - Optional [email alerts](/data-analysis/production/scheduling/alerts) to report the outcome of the pipeline run.
 
-To schedule multiple pipelines, create a separate schedule for each one. You can enable or disable schedules individually, but enabling a schedule doesn't activate it.
-
-An enabled schedule becomes active **only when the parent project is published**. Similarly, disabling a schedule also requires republishing the project, since schedule status is part of the deployment configuration.
+To schedule multiple pipelines, create a separate schedule for each one. Enabling or disabling a schedule takes effect **only after you publish the project**, as described in [Schedule activation](#schedule-activation).
 
 ## Schedule activation
 
@@ -60,7 +61,7 @@ To ensure reliable scheduled runs, only deploy to fabrics that use connection cr
 
 ## What's next
 
-To learn more about using the Prophecy-native scheduler, explore the following pages.
+To learn more about the built-in scheduler and the Pipeline gem, explore the following pages.
 
 - [Set up schedule](/data-analysis/production/scheduling/schedule-setup)
 - [Schedule trigger types](/data-analysis/production/scheduling/triggers)

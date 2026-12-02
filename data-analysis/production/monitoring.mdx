@@ -49,7 +49,7 @@ For each scheduled pipeline, Prophecy provides the following information.
 | **Project**     | Project that contains the pipeline. Click the name to open the project.                               |
 | **Triggers**    | Type of trigger for the schedule. Schedules can include multiple triggers.                            |
 | **Concurrency Policy** | [Concurrency policy](/data-analysis/production/scheduling/schedule-setup#set-a-concurrency-policy) of the schedule: Queue, Skip, or Cancel. |
-| **Last Trigger Status** | What happened the last time the schedule came due: **Ran** or **Skipped**. A time slot is skipped when the schedule uses the Skip concurrency policy and the previous run is still in progress. |
+| **Last Trigger Status** | What happened the last time the schedule came due: **Ran** or **Skipped**. A time slot is skipped when the schedule uses the Skip concurrency policy and the previous run is still in progress, or when it uses the Queue policy and the slot is dropped from a full queue. |
 | **Last Trigger Time** | When the schedule last came due.                                                                    |
 | **Last 5 runs** | Status of the 5 most recent completed runs. To find the history of all pipeline runs, open the Run History tab. |
 
