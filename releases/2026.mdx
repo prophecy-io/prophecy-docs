@@ -13,25 +13,40 @@ Snowflake fabrics and connections can now sign in with **Username & Password + M
 
 [Script gems](/data-analysis/gems/custom/script#use-parameters-in-a-script) can now read pipeline and project parameters through `Config`, `get_prophecy_config`, and `prophecy_config` on every SQL warehouse provider. `get_prophecy_secret` now also works on Snowflake and Databricks. On Databricks, pass the secret name as a literal string.
 
-## Turn off columns in Reformat, Join, and Aggregate
+## Turn off columns in the Reformat, Join, and Aggregate gems
 
 In SQL projects, each column row in the [Reformat](/data-analysis/gems/prepare/reformat), [Join](/data-analysis/gems/join-split/join), and [Aggregate](/data-analysis/gems/transform/aggregate) gems has a switch. Turn it off to leave the column out of the output without deleting it. Select several rows and click **Enable** or **Disable** to change them at once.
 
-## Postgres target merge modes
+## Postgres target gem merge modes
 
 The [Postgres Target gem](/data-analysis/gems/source-target/external-table/postgres#write-options) has a new **Write Options** tab with **Truncate & Insert**, **Merge - Upsert Row**, and **Merge - SCD 2** write modes. Merge modes require PostgreSQL 15 or later.
 
-## Parallel reads for SharePoint and OneDrive
+## Parallel reads for SharePoint and OneDrive source gems
 
 [SharePoint](/data-analysis/gems/source-target/file/sharepoint) and [OneDrive](/data-analysis/gems/source-target/file/onedrive) Source gems have a **Disable Parallel Read** switch and a **Maximum Parallel Connections** setting (default `1`, maximum `8`). **Disable Parallel Read** replaces **Disable Parallel Download** in SharePoint.
+
+## CSV target gem multi-file write
+
+When the [CSV target](/data-analysis/gems/source-target/file/file-types/csv#write-to-multiple-files) writes multiple files, you can add a **File Suffix for multi file write** and choose whether to keep the file column in the output files.
+
+## Write pre-built XML in XML target gems
+
+The XML target's new **Ignore Row Tag, Root Tag and XML Declaration** option writes a column of pre-built XML to the file as-is. See [XML target properties](/data-analysis/gems/source-target/file/file-types/xml#target-properties).
+
+## FlattenSchema gem labels
+
+In the [FlattenSchema gem](/data-analysis/gems/prepare/flatten-schema), the **Flatten** table's column is now **Flatten Alias**, and the **Expressions** table's column is now **Target Column**.
+
+## Use the StoredProcedure gem to call stored procedures in external databases
+
+The [StoredProcedure gem](/data-analysis/gems/custom/stored-procedure#call-stored-procedures-in-an-external-database) can call procedures that already exist in SAP HANA, Microsoft SQL Server, Azure Synapse, or Postgres.
+
+## Gem names are case-insensitive
+Gem names must be unique within a pipeline regardless of case, so `Customers` and `customers` count as the same name.
 
 ## Project parameters in the Trigger Pipeline API
 
 The [Trigger Pipeline API](/api-reference/pipelines/trigger-pipeline-run#parameters) now accepts `projectParameterSet` to choose a project parameter set and `projectParameters` to override individual project parameters for a run. New endpoints let you [update project parameters](/api-reference/projects/update-project-parameters) and [update pipeline parameters](/api-reference/pipelines/update-pipeline-parameters) on a branch.
-
-## FlattenSchema labels
-
-In the [FlattenSchema gem](/data-analysis/gems/prepare/flatten-schema), the **Flatten** table's column is now **Flatten Alias**, and the **Expressions** table's column is now **Target Column**.
 
 ## Repair a scheduled run
 
@@ -49,25 +64,9 @@ When a long run overlaps several time slots, the **Queue** [concurrency policy](
 
 [File arrival or change triggers](/data-analysis/production/scheduling/triggers#file-arrival-or-change-trigger) can now watch [SharePoint](/data-analysis/environment/connections/sharepoint) connections, in addition to S3 and SFTP. In a trigger's **Advanced** settings, the polling modes are now named **Keep running** (formerly **Poke**) and **Reschedule**.
 
-## Call stored procedures in external databases
-
-The [StoredProcedure gem](/data-analysis/gems/custom/stored-procedure#call-stored-procedures-in-an-external-database) can call procedures that already exist in SAP HANA, Microsoft SQL Server, Azure Synapse, or Postgres.
-
-## CSV multi-file write
-
-When the [CSV target](/data-analysis/gems/source-target/file/file-types/csv#write-to-multiple-files) writes multiple files, you can add a **File Suffix for multi file write** and choose whether to keep the file column in the output files.
-
-## Write pre-built XML
-
-The XML target's new **Ignore Row Tag, Root Tag and XML Declaration** option writes a column of pre-built XML to the file as-is. See [XML target properties](/data-analysis/gems/source-target/file/file-types/xml#target-properties).
-
 ## SMTP proxy
 
 [SMTP connections](/data-analysis/environment/connections/smtp) can send email through a proxy.
-
-## Gem names are case-insensitive
-
-Gem names must be unique within a pipeline regardless of case, so `Customers` and `customers` count as the same name.
 
 </Update>
 
