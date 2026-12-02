@@ -1,10 +1,8 @@
 ---
-title: Configure Anthropic endpoint for Prophecy
-description: Set up LLM provider for Anthropic Claude in Prophecy.
+title: Configure the Claude model provider for Prophecy
+description: Choose how the Prophecy Agent connects to Claude and set a per-chat cost limit.
 ---
-Prophecy allows you to use Anthropic Claude models through different providers by configuring the Transform Agent in settings.
-
-Only one provider can be active at a time.
+The Prophecy Agent can use Anthropic Claude models. You can access Claude through the Claude API, or through Microsoft Foundry or Amazon Bedrock. You choose the provider in the `transform_agent` block in **Settings > Admin > Copilot** settings.
 
 <Callout icon="/images/icon.png" color="#FFC107">
   Applicable to the [Express and Enterprise Editions](/administration/platform/editions) only.
@@ -14,39 +12,41 @@ Only one provider can be active at a time.
 
 1. Log in to Prophecy as an administrator.
 2. Go to **Settings > Admin > Copilot Settings**.
-3. Locate **AI Model Provider Credentials**.
-4. Edit the **Transform Agent JSON**.
+3. Open the **AI Model Providers Creds** tab.
+4. Click **Edit**, add or update the `transform_agent` block in the JSON, and click **Save**.
 
-## Configure Anthropic (public API)
+The `transform_agent` block sits alongside any Copilot provider credentials in the same JSON. For details, see [Copilot settings](/administration/management/cluster-admin-settings/copilot-settings).
 
-Use this option to connect directly to Anthropic using an API key from the Anthropic Console.
+## Configure the Claude API
+
+Use this option to connect directly to the Claude API with an API key from the [Claude Console](https://platform.claude.com).
 
 Apply the following configuration:
 
 ```json
 {
   "transform_agent": {
-    "anthropic_key": "<anthropic API key>"
+    "anthropic_key": "YOUR API KEY"
   }
 }
 ```
 
-This configuration sends requests directly to Anthropic's public API using your provided API key.
+This configuration sends requests directly to the Claude API using your provided API key.
 
-## Configure Azure AI Foundry
+## Configure Microsoft Foundry
 
-Use this option to route Claude requests through your Azure AI Foundry deployment.
+Use this option to route Claude requests through Microsoft Foundry.
 
 Apply the following configuration:
 
-```
+```json
 {
   "transform_agent": {
     "foundry_config": {
-      "use_foundry": "true",
+      "use_foundry": true,
       "foundry_api_key": "YOUR_API_KEY",
       "foundry_base_url": "YOUR_BASE_URL",
-      "foundry_model": "claude-opus-4-5"
+      "foundry_model": "YOUR_DEPLOYMENT_NAME"
     }
   }
 }
@@ -54,19 +54,69 @@ Apply the following configuration:
 
 ### Configuration parameters
 
-| Parameter            | Description                        |
-| -------------------- | ---------------------------------- |
-| **foundry_api_key**  | Your Azure AI Foundry API key      |
-| **foundry_base_url** | Your Azure AI Foundry endpoint URL |
-| **foundry_model**    | The deployed Claude model name     |
+| Parameter            | Description                                                     |
+| -------------------- | --------------------------------------------------------------- |
+| **use_foundry**      | Set to `true` to use Microsoft Foundry.                          |
+| **foundry_api_key**  | Your Microsoft Foundry API key. Required.                        |
+| **foundry_base_url** | Your Microsoft Foundry endpoint URL. Required.                   |
+| **foundry_model**    | The name of your Claude model deployment in Microsoft Foundry. Prophecy supports all Claude models. |
 
-## Important
+When you configure Microsoft Foundry, remove `/v1/messages` from the base URL provided by Microsoft Foundry.
 
-- Remove `/v1/messages` from the base URL provided by Azure AI Foundry.
-- The model name must match the deployment name in Azure AI Foundry.
+## Configure Amazon Bedrock
+
+Use this option to route Claude requests through Amazon Bedrock.
+
+Prophecy doesn't provide AWS credentials. Before you configure Bedrock, make sure the AWS identity that runs Prophecy, such as an instance role, has access to both Amazon Bedrock and the Claude models you want to use.
+
+Apply the following configuration:
+
+```json
+{
+  "transform_agent": {
+    "bedrock_config": {
+      "use_bedrock": true,
+      "aws_region": "us-east-1"
+    }
+  }
+}
+```
+
+### Configuration parameters
+
+
+| Parameter                          | Description                                                                                                                         |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **use_bedrock**                    | Set to `true` to use Amazon Bedrock. Required.                                                                                                   |
+| **aws_region**                     | The AWS region of your Bedrock models, such as `us-east-1`. Required.                                                               |
+| **aws_bearer_token_bedrock**       | A Bedrock API key. If you leave it out, Prophecy authenticates with the AWS credentials available in your environment, such as an instance role. AWS recommends using environment credentials instead of API keys. Optional. |
+| **anthropic_default_sonnet_model** | The Bedrock model ID or inference profile to use for Claude Sonnet. Prophecy supports all Claude models available in Bedrock. Optional.                                                  |
+| **anthropic_default_opus_model**   | The Bedrock model ID or inference profile to use for Claude Opus. Prophecy supports all Claude models available in Bedrock. Optional.                                             |
+| **claude_model**                   | The default model family for the agent: `sonnet` or `opus`. Optional.                                                              |
+| **proxy_url**                      | A proxy URL for the agent's outbound requests to Bedrock. Optional.                                                             |
+| **no_proxy**                       | A comma-separated list of hosts that bypass the proxy. Used only when `proxy_url` is set. Optional.                              |
+
+## Limit the cost of a chat
+
+You can cap the total model cost of a single agent chat with `session_cost_limit_usd`:
+
+```json
+{
+  "transform_agent": {
+    "anthropic_key": "<Claude API key>",
+    "session_cost_limit_usd": 20
+  }
+}
+```
+
+When a chat reaches the limit, the agent stops responding in that chat and asks the user to start a new chat. If you leave out the setting or set it to `0`, chats have no cost limit.
 
 ## How it works
 
-Prophecy uses the Transform Agent configuration to determine which provider handles Claude requests. Defining either an `anthropic_key` or a `foundry_config` block selects the provider.
+Prophecy uses the `transform_agent` configuration to determine which provider handles Claude requests:
 
-Only one provider can be configured at a time.
+- If `use_foundry` is `true`, Prophecy uses Microsoft Foundry.
+- If `use_bedrock` is `true`, Prophecy uses Amazon Bedrock.
+- Otherwise, Prophecy uses the Claude API with `anthropic_key`.
+
+You can enable either Microsoft Foundry or Amazon Bedrock. If both are enabled, the agent shows an error that asks you to update your Copilot settings.
