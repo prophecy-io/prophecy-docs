@@ -41,6 +41,14 @@ You can now [repair](/data-analysis/production/monitoring#restart-or-repair-a-sc
 
 When a long run overlaps several time slots, the **Queue** [concurrency policy](/data-analysis/production/scheduling/schedule-setup#how-queue-handles-several-missed-time-slots) now keeps each missed slot waiting and runs them one at a time, oldest first, instead of starting a single late run. The queue holds up to 10 waiting runs. When it's full, Prophecy drops the oldest waiting slot and records it as **Skipped**.
 
+## Time zone for time-based triggers
+
+[Time-based triggers](/data-analysis/production/scheduling/triggers#time-based-trigger) have a **Timezone** field. The schedule runs in the time zone you select, which defaults to your browser's time zone.
+
+## SharePoint file arrival triggers
+
+[File arrival or change triggers](/data-analysis/production/scheduling/triggers#file-arrival-or-change-trigger) can now watch [SharePoint](/data-analysis/environment/connections/sharepoint) connections, in addition to S3 and SFTP. In a trigger's **Advanced** settings, the polling modes are now named **Keep running** (formerly **Poke**) and **Reschedule**.
+
 ## Call stored procedures in external databases
 
 The [StoredProcedure gem](/data-analysis/gems/custom/stored-procedure#call-stored-procedures-in-an-external-database) can call procedures that already exist in SAP HANA, Microsoft SQL Server, Azure Synapse, or Postgres.
