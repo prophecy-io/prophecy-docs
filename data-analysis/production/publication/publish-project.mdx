@@ -96,6 +96,11 @@ Fabric selection determines whether or not the project is deployed. If you publi
 
 When you select one or more fabrics during publication, Prophecy creates or updates deployments for those fabrics using the published version.
 
+The **Select the fabric(s) to publish** list also includes Airflow fabrics your team can access, and for Databricks projects, Databricks Spark fabrics. You can select these fabrics alongside Prophecy fabrics in the same publish:
+
+- Pipelines and their schedules deploy to the Prophecy fabrics you select.
+- Jobs deploy to the Airflow and Spark fabrics you select. Pipelines can't be scheduled on these fabrics, so the schedule impact step asks you to pick the jobs to deploy there.
+
 <Note>
 You can only deploy to fabrics your team can access.
 </Note>
@@ -142,6 +147,8 @@ Prophecy validates the project before publication.
 Prophecy generates logs for each publication step. If deployment fails, publication logs show the exact step where the process stopped.
 
 The logs help you troubleshoot failed publications and identify where publication stopped.
+
+When a publish deploys both pipelines and jobs, the logs have a **Pipelines** tab and a **Jobs** tab. The logs open on the tab whose deployment failed.
 
 The publication process includes these steps:
 
