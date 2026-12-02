@@ -3,7 +3,7 @@ title: '2026 releases'
 description: 'Features and enhancements from new releases'
 ---
 
-<Update label="Prophecy 4.2.14" description="TBD, 2026" tags={["Data Analysis"]}>
+<Update label="Prophecy 4.2.14" description="December 2, 2026" tags={["Data Analysis"]}>
 
 ## Snowflake MFA authentication
 
@@ -33,36 +33,6 @@ The [Trigger Pipeline API](/api-reference/pipelines/trigger-pipeline-run#paramet
 
 In the [FlattenSchema gem](/data-analysis/gems/prepare/flatten-schema), the **Flatten** table's column is now **Flatten Alias**, and the **Expressions** table's column is now **Target Column**.
 
-</Update>
-
-<Update label="Prophecy 4.2.14" description="TBD, 2026" tags={["Administration"]}>
-
-## Manage users from the admin settings
-
-In **Settings > Admin > Users**, expand a user to see whether the account is active or blocked and to view the user's access tokens. Click **Sign out everywhere** to end all of the user's sessions, or **Deactivate** to block the user. See [Cluster admin settings](/administration/management/cluster-admin-settings/cluster-admin-settings).
-
-## Team management settings
-
-[Feature management](/administration/management/cluster-admin-settings/feature-management) has new settings that control how new users join teams: whether each new user gets a personal team, which team new users join instead, and who can create teams.
-
-## Account lockout notifications
-
-When an account is [locked after too many failed sign-in attempts](/administration/management/authentication/authentication#account-lockout), the sign-in page now says when the user can try again, and Prophecy emails the user once if email is set up.
-
-## Prophecy Agent without Copilot
-
-When Copilot is turned off for the whole cluster, the Prophecy Agent can still run. Copilot-only actions such as **Explain**, **Fix**, and **Label** stay off. See [Feature management](/administration/management/cluster-admin-settings/feature-management).
-
-## Rotate Snowflake fabric credentials with the API
-
-Use the new [rotate Snowflake credentials API](/api-reference/fabrics/rotate-snowflake-credentials) to replace the username and password of a Snowflake fabric that uses password authentication. Prophecy tests the new credentials before saving them.
-
-</Update>
-
-<Update label="Prophecy 4.2.13 updates" description="November 2026" tags={["Data Analysis"]}>
-
-These changes shipped in 4.2.13 patch releases (4.2.13.1 through 4.2.13.7).
-
 ## Repair a scheduled run
 
 You can now [repair](/data-analysis/production/monitoring#restart-or-repair-a-scheduled-run) a failed scheduled run. A repair resumes from where the run failed and doesn't run gems that already finished.
@@ -89,7 +59,27 @@ Gem names must be unique within a pipeline regardless of case, so `Customers` an
 
 </Update>
 
-<Update label="Prophecy 4.2.13 updates" description="November 2026" tags={["Administration"]}>
+<Update label="Prophecy 4.2.14" description="December 2, 2026" tags={["Administration"]}>
+
+## Manage users from the admin settings
+
+In **Settings > Admin > Users**, expand a user to see whether the account is active or blocked and to view the user's access tokens. Click **Sign out everywhere** to end all of the user's sessions, or **Deactivate** to block the user. See [Cluster admin settings](/administration/management/cluster-admin-settings/cluster-admin-settings).
+
+## Team management settings
+
+[Feature management](/administration/management/cluster-admin-settings/feature-management) has new settings that control how new users join teams: whether each new user gets a personal team, which team new users join instead, and who can create teams.
+
+## Account lockout notifications
+
+When an account is [locked after too many failed sign-in attempts](/administration/management/authentication/authentication#account-lockout), the sign-in page now says when the user can try again, and Prophecy emails the user once if email is set up.
+
+## Prophecy Agent without Copilot
+
+When Copilot is turned off for the whole cluster, the Prophecy Agent can still run. Copilot-only actions such as **Explain**, **Fix**, and **Label** stay off. See [Feature management](/administration/management/cluster-admin-settings/feature-management).
+
+## Rotate Snowflake fabric credentials with the API
+
+Use the new [rotate Snowflake credentials API](/api-reference/fabrics/rotate-snowflake-credentials) to replace the username and password of a Snowflake fabric that uses password authentication. Prophecy tests the new credentials before saving them.
 
 ## Delete branch copies across projects
 
