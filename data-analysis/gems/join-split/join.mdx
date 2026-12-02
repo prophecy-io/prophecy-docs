@@ -11,8 +11,6 @@ In Data Analysis pipelines, the Join gem combines related data from two or more 
 
 ## Overview
 
-Use the Join gem to combine related data from two or more datasets.
-
 Common use cases include:
 - adding customer details to order records
 - combining user activity with account information
@@ -20,8 +18,6 @@ Common use cases include:
 - matching records between systems
 
 The Join gem matches rows using one or more join conditions, such as matching customer IDs or order numbers.
-
-By default, the Join gem provides a guided interface for choosing a join type, defining match conditions, and selecting output columns. If you need more than two input datasets or a condition that Simple mode can't represent, you can switch to Advanced mode to edit the underlying SQL configuration directly.
 
 ## Modes
 
@@ -31,6 +27,8 @@ The Join gem supports two editing modes:
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Simple mode** (default) | Build a join using guided controls for the join type, match conditions, and output columns. Supports two input datasets. |
 | **Advanced mode**         | Edit the full join configuration directly. Required for three or more input datasets, or conditions that Simple mode can't represent. |
+
+To switch modes, use the **Advanced Mode** toggle. Turn it on to edit in Advanced mode, and turn it off to return to Simple mode.
 
 ## Simple mode
 
@@ -57,29 +55,50 @@ Each row compares one column from the first input to one column from the second 
 | `>`      | greater than             |
 | `>=`     | greater than or equal    |
 
-Multiple rows are combined with `AND`. If your join needs `OR` logic, a function call, or any comparison Simple mode can't show as a row, the gem falls back to Advanced mode — see [Complex joins](#complex-joins).
+Multiple rows are combined with `AND`. If your join needs `OR` logic, a function call, or any comparison Simple mode can't show as a row, the gem falls back to Advanced mode. See [Complex joins](#complex-joins) below for more information.
 
 ### Output columns
 
-Pick any column from either input to include in the result. If you don't rename a column, Prophecy uses the column name as the output name automatically.
+Choose which columns from the inputs to include in the result. If you don't rename a column, Prophecy uses the input column name as the output name.
 
-Semi and anti joins only offer columns from the first input. A semi join keeps rows from the first input that have a match in the second, and an anti join keeps rows from the first input that don't. Neither one adds columns from the second input to the result.
+For [semi](#left-semi-join) and [anti](#left-anti-join) joins, you can only choose columns from the first input, because these joins filter the first input and don't add columns from the second.
+
+Each row in the output columns table has a switch:
+
+- **On**: The column is included in the output.
+- **Off**: The column is excluded, but the row is kept so you can turn it back on later. Prophecy skips error checks for turned-off rows.
+
+To turn several expressions on or off at once, click the switch to the left of the row. The switches work the same way in the **Expressions** table in Advanced mode.
+
+#### Save expression for later use
+To save a column's expression for later use, hover over the row and click **Save expression**. This works in Simple and Advanced mode. You can pick saved expressions in the [Reformat](/data-analysis/gems/prepare/reformat#save-and-reuse-expressions) gem.
+
+### Example
+
+Assume you have two tables: _orders_ and _customers_. You want the orders table to include customer information, so you need to join the tables based on customer ID. You only want to preserve records in the output that have a match. To do so:
+
+1. Connect **orders** to **in0** and **customers** to **in1**.
+1. In the join type dropdown, choose **Inner join**.
+1. Under **Match rows on**, add a row that compares `CustomerID` from the first input to `customer_id` from the second input using `=`.
+1. Under **Output columns**, choose the columns you want from each input.
+1. Save and run the gem.
+
+The matched rows appear on **out1**. Orders without a matching customer appear on **out0**, and customers without a matching order appear on **out2**.
 
 ## How to choose a join type
 
 | Join type | When to use it |
 | --- | --- |
-| **Inner Join** | Keep only matching rows. |
-| **Left Join** | Keep all rows from the first dataset. |
-| **Right Join** | Keep all rows from the second dataset. |
-| **Full Outer Join** | Keep all rows from both datasets. |
-| **Cross Join** | Combine every row from both datasets. |
-| **Semi Join** | Keep rows from the first dataset that have a match in the second, without adding any of its columns. |
-| **Anti Join** | Keep rows from the first dataset that have *no* match in the second. |
+| **Inner join** | Keep only matching rows. |
+| **Left outer join** | Keep all rows from the first dataset. |
+| **Right outer join** | Keep all rows from the second dataset. |
+| **Full outer join** | Keep all rows from both datasets. |
+| **Cross join** | Combine every row from both datasets. |
+| **Semi join** | Keep rows from the first dataset that have a match in the second, without adding any of its columns. |
+| **Anti join** | Keep rows from the first dataset that have *no* match in the second. |
 
 <Info>
-  Simple mode's join-type dropdown offers Inner, Left Outer, and Right Outer Join. Full Outer, Cross, Natural, and
-  Semi/Anti joins are only available in Advanced mode.
+  Natural joins are only available in Advanced mode.
 </Info>
 
 ## Complex joins
@@ -88,18 +107,18 @@ Simple mode can represent a join when all of the following are true:
 
 - Exactly two input datasets are connected.
 - There's exactly one join condition connecting them.
-- The join type is Inner, Left Outer, or Right Outer (or another type already configured in Advanced mode that Simple mode recognizes).
+- The join type is one of the types in the Simple mode dropdown (not a natural join).
 - The condition is one or more column comparisons combined with `AND` (no `OR`, no functions).
 - Every output column is a plain column pick, not a calculated expression like `concat(a, b)`.
 
 If any of these aren't true, Simple mode shows a message that the configuration is too complex to edit there. From this message you have two options:
 
 - **Switch to Advanced Mode** lets you edit the existing configuration directly.
-- **Reset and use Default Mode** clears the match conditions and output columns so you can start over with a simple inner join.
+- **Reset and use Simple Mode** clears the match conditions and output columns so you can start over with a simple inner join.
 
 <Warning>
 
-**Reset and use Default Mode** permanently removes the existing match conditions and output columns.
+**Reset and use Simple Mode** permanently removes the existing match conditions and output columns.
 
 </Warning>
 
@@ -107,15 +126,6 @@ If any of these aren't true, Simple mode shows a message that the configuration 
   If the gem has more than two input datasets, only **Switch to Advanced Mode** is available — reducing the join to
   two inputs isn't something Reset can do for you.
 </Info>
-
-## Common join examples
-
-| Goal | Recommended join type |
-| :-- | :-- |
-| Keep only matching records from both tables | Inner Join |
-| Keep all records from the left table | Left Join |
-| Keep all records from both tables | Full Outer Join |
-| Combine every row from both tables | Cross Join |
 
 ## Input and Output
 
@@ -144,11 +154,11 @@ Which reject ports actually carry rows depends on the join type:
 
 | Join type  | out0 (left reject) | out1 (matched) | out2 (right reject) |
 | ---------- | :-----------------: | :------------: | :-------------------: |
-| Inner      | rows                | rows           | rows                 |
-| Left Outer | empty               | rows           | rows                 |
-| Right Outer| rows                | rows           | empty                 |
+| Inner join       | rows                | rows           | rows                 |
+| Left outer join  | empty               | rows           | rows                 |
+| Right outer join | rows                | rows           | empty                |
 
-A Left Outer join, for example, keeps every row from the first input in the matched output, so `out0` never has anything to emit — but a right-side row with no match is dropped from the joined result, and shows up on `out2` instead of disappearing silently. Connect a reject port downstream if you want to inspect or route unmatched rows rather than losing them.
+A left outer join, for example, keeps every row from the first input in the matched output, so `out0` never has anything to emit — but a right-side row with no match is dropped from the joined result, and shows up on `out2` instead of disappearing silently. Connect a reject port downstream if you want to inspect or route unmatched rows rather than losing them.
 
 ### Output port in Advanced mode
 
@@ -166,7 +176,7 @@ You can add one or more join conditions to the gem depending on the number of in
 
 | Parameters     | Description                                                                                                           |
 | -------------- | -----------------------------------------------------------------------------------------------------------------------|
-| Join type      | The different join types you can choose from. These may vary by SQL provider. Learn about different join types below. |
+| Join type      | The different join types you can choose from. These may vary by SQL provider. See [Join types](#join-types). |
 | Join condition | The condition that matches rows between tables.                                                                       |
 
 <Info>
@@ -179,17 +189,6 @@ You can add one or more join conditions to the gem depending on the number of in
 | Parameters  | Description                                                                                                                                          |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Expressions | Selects which columns appear in the output dataset. If left empty, Prophecy passes through all the input columns without any modifications. |
-
-### Example
-
-Assume you have two tables: _orders_ and _customers_. You want the orders table to include customer information, so you need to join the tables based on customer ID. You only want to preserve records in the output that have a match. To do so:
-
-1. Connect **orders** to **in0** and **customers** to **in1**.
-1. Choose **Inner Join** as the join type.
-1. If using a visual expression, use the following join condition: **in0.CustomerID _equals_ in1.customer_id**
-1. If using the code expression, use the following SQL join condition: **in0.CustomerID = in1.customer_id**
-1. Leave the **Expressions** tile empty.
-1. Save and run the gem.
 
 ## Common issues
 
@@ -207,9 +206,9 @@ Verify that:
 Rows may be excluded depending on the selected join type.
 
 For example:
-- Inner Join keeps only matching rows
-- Left Join keeps all rows from the left table
-- Full Outer Join keeps all rows from both tables
+- Inner join keeps only matching rows
+- Left outer join keeps all rows from the left table
+- Full outer join keeps all rows from both tables
 
 In Simple mode, check the reject ports (`out0` / `out2`) — rows that don't appear in the matched output often show up there instead of being silently dropped. See [Output ports in Simple mode](#output-ports-in-simple-mode).
 
@@ -254,11 +253,11 @@ Suppose there are two tables, _Employees_ and _Departments_, with the following 
 
 ### INNER JOIN
 
-Inner Join will return columns from both the tables and only the matching records as long as the condition is satisfied.
+Inner Join returns columns from both tables and only the rows that satisfy the join condition.
 
 For example, if the Join condition provided was `employees.department_id = departments.department_id`, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 INNER JOIN departments d
@@ -278,11 +277,11 @@ ON e.department_id = d.department_id;
 
 ### LEFT JOIN / LEFT OUTER JOIN
 
-Left Join (or Left Outer join) will return columns from both the tables and match records with records from the left table. The result-set will contain null for the rows for which there is no matching row on the right side.
+Left Join (or Left Outer Join) returns matching rows from both tables and preserves all rows from the left table. Rows from the left table that do not have a match in the right table contain `NULL` values for the right table columns.
 
 For example, if the Join condition provided was `employees.department_id = departments.department_id`, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 LEFT JOIN departments d
@@ -315,7 +314,7 @@ RIGHT OUTER JOIN departments d
 ON e.department_id = d.department_id;
 ```
 
-<div className="table-example">
+<div class="table-example">
 
 | EMPLOYEE_ID | EMPLOYEE_NAME | DEPARTMENT_NAME |
 | :---------- | :------------ | :-------------- |
@@ -329,11 +328,11 @@ ON e.department_id = d.department_id;
 
 ### FULL JOIN / FULL OUTER JOIN
 
-Full Outer Join will return columns from both the tables and matching records with records from the left table and records from the right table. The result-set will contain NULL values for the rows for which there is no matching.
+Full Outer Join returns all rows from both tables. Columns from the other table are `NULL` where a row has no match.
 
 For example, if the Join condition provided was `employees.department_id = departments.department_id`, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 FULL OUTER JOIN departments d
@@ -359,7 +358,7 @@ Returns the Cartesian product of two datasets. It combines all rows from both ta
 
 For example, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 CROSS JOIN departments d;
@@ -397,14 +396,14 @@ CROSS JOIN departments d;
 A semi join returns rows from the left table that have at least one matching row in the right table — but only the left table's columns come through. Unlike an Inner Join, a semi join never duplicates a left row when it has more than one match on the right.
 
 For example, if the join condition provided was `employees.department_id = departments.department_id`, the sample query would be:
-```
 
+```sql
 SELECT e.employee_id, e.employee_name, e.department_id
- FROM employees e
- LEFT SEMI JOIN departments d
- ON e.department_id = d.department_id;
-
+FROM employees e
+LEFT SEMI JOIN departments d
+ON e.department_id = d.department_id;
 ```
+
 <div class="table-example">
 
 | EMPLOYEE_ID | EMPLOYEE_NAME | DEPARTMENT_ID |
@@ -422,12 +421,13 @@ An anti join returns rows from the left table that have *no* matching row in the
 
 For example, if the join condition provided was `employees.department_id = departments.department_id`, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, e.department_id
- FROM employees e
- LEFT ANTI JOIN departments d
- ON e.department_id = d.department_id;
+FROM employees e
+LEFT ANTI JOIN departments d
+ON e.department_id = d.department_id;
 ```
+
 <div class="table-example">
 
 | EMPLOYEE_ID | EMPLOYEE_NAME | DEPARTMENT_ID |
@@ -442,10 +442,10 @@ A natural join (or Natural Inner Join) is identical to an explicit Inner Join bu
 
 For example, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
-CROSS JOIN departments d;
+NATURAL INNER JOIN departments d;
 ```
 
 <div class="table-example">
@@ -465,7 +465,7 @@ A natural Left Outer join (or Natural Left Join) is identical to an explicit Lef
 
 For example, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 NATURAL LEFT OUTER JOIN departments d;
@@ -485,11 +485,11 @@ NATURAL LEFT OUTER JOIN departments d;
 
 ### NATURAL RIGHT OUTER JOIN
 
-A natural Left Right join (or Natural Right Join) is identical to an explicit Right Outer Join but it automatically joins columns with the same names in both tables. Natural Right Outer Join will not have any join conditions specified.
+A natural Right Outer join (or Natural Right Join) is identical to an explicit Right Outer Join but it automatically joins columns with the same names in both tables. Natural Right Outer Join will not have any join conditions specified.
 
 For example, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 NATURAL RIGHT OUTER JOIN departments d;
@@ -513,7 +513,7 @@ A natural Full Outer join (or Natural Full Join) is identical to an explicit Ful
 
 For example, the sample query would be:
 
-```
+```sql
 SELECT e.employee_id, e.employee_name, d.department_name
 FROM employees e
 NATURAL FULL OUTER JOIN departments d;

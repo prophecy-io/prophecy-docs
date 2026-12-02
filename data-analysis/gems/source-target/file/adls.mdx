@@ -56,36 +56,21 @@ In the **Properties** tab, set the file properties. These vary based on the file
 
 ## Source location
 
-When setting up an ADLS Source gem, you need to decide how Prophecy should locate files at runtime. There are two modes:
+When setting up an ADLS Source gem, specify the path of the file to read. You can use wildcards in your path definition. If multiple files match, they are unioned into a single output table.
 
-- **Filepath**: Always read from a specific file path. You can use wildcards in your path definition. If multiple files match, they are unioned into a single output table.
-- **Configuration**: Dynamically read files provided by a [file arrival/change trigger](/data-analysis/production/scheduling/triggers) in the pipeline's schedule. When new or updated files are detected in the monitored directory, the trigger starts the pipeline and passes those files to the ADLS Source gem, which unions them into a single output table.
-
-Use the table below to understand how to configure each option.
+Use the table below to configure the Source gem.
 
 | Parameter                                            | Description                                                                                                                                                                                                                                                  |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Select or create connection                          | Select an existing ADLS connection or [create a new one](/data-analysis/environment/connections/adls).                                                                                                                                                       |
-| Choose Path or Configuration                         | Choose between the following options.<ul><li>**Filepath**: Read one file from a specified file path.</li><li>**Configuration**: Dynamically read files provided by a [file arrival/change trigger](/data-analysis/production/scheduling/triggers).</li></ul> |
-| File Path<br/>_Filepath option only_                 | Path to the file in the ADLS container. Supports wildcards. <br/>Example: `abfss://container-name@account-name.dfs.core.windows.net/temp/dir/*.csv`                                                                                                          |
+| File Path                                            | Path to the file in the ADLS container. Supports wildcards. <br/>Example: `abfss://container-name@account-name.dfs.core.windows.net/temp/dir/*.csv`                                                                                                          |
 | Examine                                              | Automatically determine the file format, compression type (if any), properties, and schema of the file to read.                                                                                                                                              |
-| Select Configuration<br/>_Configuration option only_ | File arrival/change trigger [configuration](/data-analysis/production/scheduling/triggers#trigger-configuration) that provides the added or modified files for that run.                                                                                     |
 | Include filename Column                              | Appends a column containing the source filename for each row in the output table.                                                                                                                                                                            |
 | Include sheet name Column                             | Appends a column containing the source sheet name for each row in the output table. Appears only when the format type is `xlsx`. To rename the column, set **Output Sheet Column Name** in the [Excel](/data-analysis/gems/source-target/file/file-types/excel) format properties. |
 | Delete files after successfully processed            | Deletes objects after they are successfully read.                                                                                                                                                                                                            |
 | Move files after successfully processed              | Moves objects to a specified directory after they are successfully read.                                                                                                                                                                                     |
 | Format type                                          | Type of file to read, such as csv or json.                                                                                                                                                                                                                   |
 | Compression                                          | The compression type of the file to read. <br /><br />Supported types: `uncompressed`,`gzip`, `zstd`, `lz4`, `zlib`, `snappy`, `lzop`                                                                                                                        |
-
-### Configuration
-
-If you select **Configuration**, the gem will only run successfully during a **triggered pipeline run**. This is because the gem expects files from the trigger. In other cases, such as an interactive run or an API-triggered run, there will be no files to read. In these situations, you will encounter the following error:
-
-```
-Failed due to: Unable to detect modified files for provided File Trigger
-```
-
-For the same reason, you'll see an error if you try to infer the schema in the **Properties** tab or load a preview in the **Preview** tab of the Source gem.
 
 ## Target location
 
