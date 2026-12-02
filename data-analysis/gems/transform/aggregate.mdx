@@ -80,6 +80,17 @@ In these cases, you have two options:
 
 </Warning>
 
+## Nondeterministic functions
+
+The `first`, `first_value`, `last`, `last_value`, and `any_value` functions pick a value from an arbitrary row in each group, so the result can change between runs. When an aggregation uses one of these functions, the Aggregate gem outlines it in red:
+
+- In Simple mode, the outline surrounds the row's function and column pickers.
+- In Advanced mode, the outline surrounds the expression.
+
+Hover over the outline to see a tooltip that explains why the function is nondeterministic.
+
+The gem doesn't flag these functions when their only argument is a grouping column, because every row in a group has the same value for that column.
+
 ## How the Aggregate gem works
 
 The Aggregate gem processes data in three main steps:
