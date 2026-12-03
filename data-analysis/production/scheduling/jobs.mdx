@@ -75,15 +75,39 @@ For details on configuring the **Script**, **Notebook**, **IfElse**, and **RunJo
 
 ### Add a model to a job
 
-To run a model in a job:
+The **Model** gem runs either a single model or every model in a project. To add one:
 
 1. If the gem bar doesn't show the **Model** gem, turn on [Show Models](/data-analysis/development/studio/development-settings#show-models) for the project.
 1. Drag a **Model** gem to the job canvas.
 1. Click the gem to open its properties.
-1. Select the model to run.
-1. Optional: To run the model's [tests](/data-analysis/development/tests/project-tests) with it, select the **Run tests** checkbox.
-1. Check that the **project**, **model**, and **fabric** are correct.
+1. Choose what to run and fill in the fields. See [Model gem settings](#model-gem-settings).
 1. Click **Save**.
+
+#### Model gem settings
+
+The Model gem has two modes:
+
+- **Run Entire Project**: Runs all models, tests, and seeds in the project.
+- **Run a SQL model**: Runs one model from the project.
+
+Both modes have the following fields:
+
+| Field | Description |
+| --- | --- |
+| **Project** | The project to run, or the project that contains the model. |
+| **SQL Model** | The model to run. Appears only in **Run a SQL model** mode. |
+| **Fabric** | The fabric to run on. |
+| **Git Target** | Whether to run from a branch or a tag. |
+| **Reference Value** | The branch or tag to run from. |
+
+The following options control which dbt commands run:
+
+| Option | Description |
+| --- | --- |
+| **Pull most recent version of dependencies** | Runs `dbt deps` to refresh dependencies before the run. On by default. |
+| **Run seeds** | Runs `dbt seed` before the run. On by default. |
+| **Compile and execute against current target (run)** | Runs `dbt run` to compile and run the models. On by default. |
+| **Run tests** | Runs `dbt test` after the models run. Off by default. See [Project tests](/data-analysis/development/tests/project-tests). |
 
 ## Deploy a job
 
