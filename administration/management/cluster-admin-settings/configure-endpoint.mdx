@@ -2,18 +2,23 @@
 title: Configure the model provider for the Agent
 description: Choose how the Prophecy Agent connects to Claude or OpenAI models and set a per-chat cost limit.
 ---
-The Prophecy Agent can use Anthropic Claude models or OpenAI models. You can access Claude through the Claude API, Microsoft Foundry, or Amazon Bedrock. You can access OpenAI models through OpenAI, an OpenAI-compatible endpoint, or Azure OpenAI. You choose the provider in the `transform_agent` block in **Settings > Admin > Copilot** settings.
+The Prophecy Agent can use Claude or OpenAI models. An administrator selects the provider in the `transform_agent` block under **Settings > Admin > Copilot Settings**.
 
 <Callout icon="/images/icon.png" color="#FFC107">
   Applicable to the [Enterprise Edition](/administration/platform/editions) only.
 </Callout>
+
+| Provider | Access options |
+| --- | --- |
+| Claude | Claude API, Microsoft Foundry, or Amazon Bedrock |
+| OpenAI | OpenAI, an OpenAI-compatible endpoint, or Azure OpenAI |
 
 ## Navigate to settings
 
 1. Log in to Prophecy as an administrator.
 2. Go to **Settings > Admin > Copilot Settings**.
 3. Open the **AI Model Providers Creds** tab.
-4. Click **Edit**, add or update the `transform_agent` block in the JSON, and click **Save**.
+4. Click **Edit**, then add or update the `transform_agent` block in the JSON, and click **Save**.
 
 The `transform_agent` block sits alongside any Copilot provider credentials in the same JSON. For details, see [Copilot settings](/administration/management/cluster-admin-settings/copilot-settings).
 
@@ -23,36 +28,31 @@ Set `provider` in the `transform_agent` block to one of the following values:
 
 | Value          | Provider                                                                                                                                                      |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `anthropic`    | Claude, through the [Claude API](#configure-the-claude-api), [Microsoft Foundry](#configure-microsoft-foundry), or [Amazon Bedrock](#configure-amazon-bedrock). This is the default when `provider` is missing. |
+| `anthropic`    | Claude, through the [Claude API](#configure-directly-through-the-claude-api), [Microsoft Foundry](#configure-claude-through-microsoft-foundry), or [Amazon Bedrock](#configure-claude-through-amazon-bedrock). This is the default when `provider` is missing. |
 | `openai`       | [OpenAI or an OpenAI-compatible endpoint](#configure-openai).                                                                                                 |
-| `azure_openai` | [Azure OpenAI](#configure-azure-openai).                                                                                                                      |
+| `azure_openai` | [Azure OpenAI](#configure-azure-openai).                                                                                                                  |
+
+<Note>
 Values are not case-sensitive.
+</Note>
 
-<Warning>
-  If you misspell the value for `provider`, Prophecy sends no credentials and the agent falls back to its default Claude setup.
-</Warning>
+## Configure Claude
 
-## Configure the Claude API
+### Configure directly through the Claude API
 
 Use this option to connect directly to the Claude API with an API key from the [Claude Console](https://platform.claude.com).
-
-Apply the following configuration:
 
 ```json
 {
   "transform_agent": {
-    "anthropic_key": "YOUR API KEY"
+    "anthropic_key": "YOUR_API_KEY"
   }
 }
 ```
 
-This configuration sends requests directly to the Claude API using your provided API key.
-
-## Configure Microsoft Foundry
+### Configure Claude through Microsoft Foundry
 
 Use this option to route Claude requests through Microsoft Foundry.
-
-Apply the following configuration:
 
 ```json
 {
@@ -67,24 +67,20 @@ Apply the following configuration:
 }
 ```
 
-### Configuration parameters
+#### Configuration parameters
 
 | Parameter            | Description                                                     |
 | -------------------- | --------------------------------------------------------------- |
-| **use_foundry**      | Set to `true` to use Microsoft Foundry.                          |
-| **foundry_api_key**  | Your Microsoft Foundry API key. Required.                        |
-| **foundry_base_url** | Your Microsoft Foundry endpoint URL. Required.                   |
-| **foundry_model**    | The name of your Claude model deployment in Microsoft Foundry. Prophecy supports all Claude models. |
+| `use_foundry`      | Set to `true` to use Microsoft Foundry. Required.                      |
+| `foundry_api_key`  | Your Microsoft Foundry API key. Required.                        |
+| `foundry_base_url` | Your Microsoft Foundry endpoint URL. Remove `/v1/messages` from the base URL that Microsoft Foundry provides. Required. |
+| `foundry_model`    | The name of your Claude model deployment in Microsoft Foundry. Prophecy supports all Claude models. |
 
-When you configure Microsoft Foundry, remove `/v1/messages` from the base URL provided by Microsoft Foundry.
-
-## Configure Amazon Bedrock
+### Configure Claude through Amazon Bedrock
 
 Use this option to route Claude requests through Amazon Bedrock.
 
-Prophecy doesn't provide AWS credentials. Before you configure Bedrock, make sure the AWS identity that runs Prophecy, such as an instance role, has access to both Amazon Bedrock and the Claude models you want to use.
-
-Apply the following configuration:
+Prophecy doesn't provide AWS credentials. Before you configure Bedrock, make sure the AWS identity that runs Prophecy, such as an instance role, has access to both Amazon Bedrock and your desired Claude models.
 
 ```json
 {
@@ -97,25 +93,24 @@ Apply the following configuration:
 }
 ```
 
-### Configuration parameters
+#### Configuration parameters
 
+`use_bedrock` and `aws_region` are required, but you can also add the following configuration parameters.
 
 | Parameter                          | Description                                                                                                                         |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **use_bedrock**                    | Set to `true` to use Amazon Bedrock. Required.                                                                                                   |
-| **aws_region**                     | The AWS region of your Bedrock models, such as `us-east-1`. Required.                                                               |
-| **aws_bearer_token_bedrock**       | A Bedrock API key. If you leave it out, Prophecy authenticates with the AWS credentials available in your environment, such as an instance role. AWS recommends using environment credentials instead of API keys. Optional. |
-| **anthropic_default_sonnet_model** | The Bedrock model ID or inference profile to use for Claude Sonnet. Prophecy supports all Claude models available in Bedrock. Optional.                                                  |
-| **anthropic_default_opus_model**   | The Bedrock model ID or inference profile to use for Claude Opus. Prophecy supports all Claude models available in Bedrock. Optional.                                             |
-| **claude_model**                   | The default model family for the agent: `sonnet` or `opus`. Optional.                                                              |
-| **proxy_url**                      | A proxy URL for the agent's outbound requests to Bedrock. Optional.                                                             |
-| **no_proxy**                       | A comma-separated list of hosts that bypass the proxy. Used only when `proxy_url` is set. Optional.                              |
+| `use_bedrock`                    | Set to `true` to use Amazon Bedrock. Required.                                                                                                   |
+| `aws_region`                     | The AWS region of your Bedrock models, such as `us-east-1`. Required.                                                               |
+| `aws_bearer_token_bedrock`       | A Bedrock API key. If you leave it out, Prophecy authenticates with the AWS credentials available in your environment, such as an instance role. AWS recommends using environment credentials instead of API keys. Optional. |
+| `anthropic_default_sonnet_model` | The Bedrock model ID or inference profile to use for Claude Sonnet. Prophecy supports all Claude models available in Bedrock. Optional.                                                  |
+| `anthropic_default_opus_model`   | The Bedrock model ID or inference profile to use for Claude Opus. Prophecy supports all Claude models available in Bedrock. Optional.                                             |
+| `claude_model`                   | The default model family for the Agent: `sonnet` or `opus`. Optional.                                                              |
+| `proxy_url`                      | A proxy URL for the Agent's outbound requests to Bedrock. Optional.                                                             |
+| `no_proxy`                       | A comma-separated list of hosts that bypass the proxy. Used only when `proxy_url` is set. Optional.                              |
 
 ## Configure OpenAI
 
 Use this option to connect to OpenAI or any OpenAI-compatible endpoint.
-
-Apply the following configuration:
 
 ```json
 {
@@ -130,11 +125,11 @@ Apply the following configuration:
 }
 ```
 
-To use an OpenAI-compatible endpoint, add `base_url` to `openai_config`, such as `https://eu.api.openai.com/v1`. The endpoint must support `/responses` with streaming.
+If `model` isn't an OpenAI model ID, such as a fine-tuned model or a model behind an OpenAI-compatible endpoint, you must set a price for it. See [Set prices for custom model names](#set-prices-for-custom-model-names).
 
-### Use Azure AI Foundry with OpenAI models
+### Configure an OpenAI-compatible endpoint
 
-Azure AI Foundry's `/openai/v1` endpoint is OpenAI-compatible. Configure it with `provider: "openai"` and `base_url`, not with `azure_openai`:
+To use a service that exposes an OpenAI-compatible API, set `provider` to `openai` and add `base_url` to `openai_config`, such as `https://<your-endpoint>/v1`. The endpoint must support `/responses` with streaming. For all parameters, see [OpenAI configuration parameters](#openai-configuration-parameters).
 
 ```json
 {
@@ -142,18 +137,24 @@ Azure AI Foundry's `/openai/v1` endpoint is OpenAI-compatible. Configure it with
     "provider": "openai",
     "openai_config": {
       "api_key": "YOUR_API_KEY",
-      "base_url": "https://<resource>.services.ai.azure.com/openai/v1",
+      "base_url": "YOUR_BASE_URL",
       "model": "YOUR_MODEL"
     }
   }
 }
 ```
 
+For Microsoft Foundry, set `base_url` to `https://<resource>.services.ai.azure.com/openai/v1`, set `model` to your deployment name, and set `base_model` to `gpt-5.5`. Use `openai` as the `provider`, not `azure_openai`.
+
+Keep the following in mind when you use Microsoft Foundry:
+
+- **The deployment decides the model.** `base_model` sets only the Agent's tools, prompts, and limits. If your deployment runs a different model, the Agent still uses that model, but with the `gpt-5.5` tool set, which hasn't been tested with other models.
+- **Pricing uses the deployment name.** Add your deployment name to the price table before you use the Agent. See [Set prices for custom model names](#set-prices-for-custom-model-names).
+- **Authentication is by API key only.** Microsoft Entra ID, service principals, and managed identity aren't supported.
+
 ## Configure Azure OpenAI
 
 Use this option to route requests through an Azure OpenAI resource.
-
-Apply the following configuration:
 
 ```json
 {
@@ -173,11 +174,11 @@ Apply the following configuration:
 
 Keep the following in mind when you use Azure OpenAI:
 
-- **The deployment decides the model.** `base_model` sets only the agent's tools, prompts, and limits. If your deployment runs a newer model, the agent still uses that model, but with the `gpt-5.5` tool set, which hasn't been tested with other models.
-- **Pricing uses the deployment name.** Prophecy prices each turn by the name in `model`, which on Azure is your deployment name. If that name isn't in the built-in OpenAI price list, add it to the `CODEX_PRICE_TABLE` environment variable on the sandbox. Otherwise, Prophecy refuses every turn before it calls the model. You set this variable on the sandbox, not in Copilot settings.
+- **The deployment decides the model.** `base_model` sets only the Agent's tools, prompts, and limits. If your deployment runs a different model, the Agent still uses that model, but with the `gpt-5.5` tool set, which hasn't been tested with other models.
+- **Pricing uses the deployment name.** Add your deployment name to the price table before you use the Agent. See [Set prices for custom model names](#set-prices-for-custom-model-names).
 - **Authentication is by API key only.** Microsoft Entra ID, service principals, and managed identity aren't supported.
 
-### OpenAI configuration parameters
+## OpenAI configuration parameters
 
 The `openai_config` block applies to both `openai` and `azure_openai`. Some parameters apply to only one provider.
 
@@ -185,37 +186,67 @@ Some parameters fall back to the top-level `openai` or `azure_openai` credential
 
 | Parameter             | Provider | Description |
 | --------------------- | -------- | ----------- |
-| **api_key**           | Both     | The API key for the provider. If you leave it out, the agent uses the top-level `openai.api_key` or `azure_openai.api_key`, and then the sandbox's own key. If none exist, the first prompt fails with an error that names the missing setting. |
-| **model**             | Both     | For OpenAI, the model ID. Defaults to `gpt-6.1-sol`. For Azure OpenAI, the deployment name. Required for Azure OpenAI, and falls back to `azure_openai.deployment_name`. |
-| **base_model**        | Both     | Tells the agent which known model's tools, prompts, and limits to use. It doesn't choose the model. Required for Azure OpenAI. For OpenAI, required only when `model` is a model the agent doesn't know, such as a fine-tuned model. The only accepted value is `gpt-5.5`. Any other value causes the session to fail. |
-| **reasoning_effort**  | Both     | How much the model reasons: `low`, `medium`, or `high`. Defaults to `medium`. Prophecy passes this value directly to the model. Optional. |
-| **base_url**          | OpenAI   | The URL of an OpenAI-compatible endpoint. Falls back to `openai.api_endpoint`. Optional. |
-| **azure_endpoint**    | Azure    | Your Azure OpenAI endpoint, in the form `https://<resource>.openai.azure.com`, with no path. Falls back to `azure_openai.api_endpoint`. |
-| **azure_api_version** | Azure    | The Azure OpenAI API version. Defaults to `2025-04-01-preview`. Falls back to `azure_openai.api_version`. Optional. |
+| `api_key`           | Both     | The API key for the provider. If you leave it out, the Agent uses the top-level `openai.api_key` or `azure_openai.api_key`, and then the sandbox's own key. If none exist, the first prompt fails with an error that names the missing setting. |
+| `model`             | Both     | For OpenAI, the model ID. Defaults to `gpt-6.1-sol`. For Azure OpenAI, the deployment name, which falls back to `azure_openai.deployment_name`. Required for Azure OpenAI unless `azure_openai.deployment_name` is set. |
+| `base_model`        | Both     | Tells the Agent which known model's tools, prompts, and limits to use. It doesn't choose the model. Required for Azure OpenAI. For OpenAI, required only when `model` is a model the Agent doesn't know, such as a fine-tuned model, a deployment name, or a model newer than the Agent. OpenAI models the Agent knows, including `gpt-6.1-sol` and `gpt-5.5`, don't need it. The only accepted value is `gpt-5.5`. Any other value causes the session to fail. |
+| `reasoning_effort`  | Both     | How much the model reasons: `low`, `medium`, or `high`. Defaults to `medium`. Prophecy passes this value directly to the model. Optional. |
+| `base_url`          | OpenAI   | The URL of an OpenAI-compatible endpoint. If you leave it out, the Agent uses the top-level `openai.api_endpoint`, which Copilot also uses. If neither is set, the Agent sends requests to OpenAI. |
+| `azure_endpoint`    | Azure    | Your Azure OpenAI endpoint, in the form `https://<resource>.openai.azure.com`, with no path. Falls back to `azure_openai.api_endpoint`. Required unless `azure_openai.api_endpoint` is set. |
+| `azure_api_version` | Azure    | The Azure OpenAI API version. Defaults to `2025-04-01-preview`. Falls back to `azure_openai.api_version`. Optional. |
 
 Prophecy ignores parameters that don't match the provider and logs a warning. For example, Prophecy ignores `base_url` when `provider` is `azure_openai`.
 
+## Set prices for custom model names
+
+Prophecy calculates the cost of each turn from the name in `model`, using built-in prices for OpenAI model IDs such as `gpt-6.1-sol`. If `model` isn't an OpenAI model ID, Prophecy has no price for it and refuses every turn. The Agent shows a "Model pricing not configured" error. This applies to:
+
+- Azure OpenAI and Microsoft Foundry deployment names
+- Fine-tuned models
+- Models behind other OpenAI-compatible endpoints
+
+To set a price, add the model name to the `CODEX_PRICE_TABLE` environment variable on the sandbox. You set this variable on the sandbox, not in Copilot settings. Prices are in USD per 1 million tokens:
+
+```json
+{
+  "YOUR_MODEL_NAME": {
+    "input": 2.00,
+    "cached_input": 0.10,
+    "output": 10.00
+  }
+}
+```
+
+| Key              | Description |
+| ---------------- | ----------- |
+| `input`        | Price per 1M input tokens. Required. |
+| `output`       | Price per 1M output tokens, including reasoning tokens. Required. |
+| `cached_input` | Price per 1M cached input tokens. Defaults to the `input` price. Optional. |
+| `cache_write`  | Price per 1M tokens written to the cache. Defaults to the `input` price. Optional. |
+
+Use the prices from your agreement with your provider. If the table includes any other key, the sandbox rejects the whole table at startup.
+
 ## Limit the cost of a chat
 
-You can cap the total model cost of a single agent chat with `session_cost_limit_usd`. This setting applies to every provider:
+You can cap the total model cost of a single Agent chat with `session_cost_limit_usd`. Add it to the `transform_agent` block alongside your provider settings:
 
 ```json
 {
   "transform_agent": {
-    "anthropic_key": "<Claude API key>",
     "session_cost_limit_usd": 20
   }
 }
 ```
 
-When a chat reaches the limit, the agent stops responding and asks the user to start a new chat. If you omit the setting or set it to `0`, chats have no cost limit.
+Before each prompt, Prophecy checks the chat's total cost so far. When the total reaches the limit, the Agent stops responding and asks the user to start a new chat. If you omit the setting or set it to `0`, chats have no cost limit.
 
 ## How it works
 
-Prophecy uses the `transform_agent` configuration to determine which provider handles agent requests:
+Prophecy uses the `transform_agent` configuration to determine which provider handles Agent requests:
 
-- If `provider` is `openai`, Prophecy uses OpenAI or the endpoint in `base_url`.
+- If `provider` is `openai`, Prophecy uses the endpoint in `base_url`, then the top-level `openai.api_endpoint`, and otherwise OpenAI.
 - If `provider` is `azure_openai`, Prophecy uses Azure OpenAI.
+
+For either OpenAI provider, Prophecy ignores `foundry_config` and `bedrock_config`.
 
 If `provider` is `anthropic` or missing, Prophecy uses Claude:
 
@@ -223,4 +254,4 @@ If `provider` is `anthropic` or missing, Prophecy uses Claude:
 - If `use_bedrock` is `true`, Prophecy uses Amazon Bedrock.
 - Otherwise, Prophecy uses the Claude API with `anthropic_key`.
 
-You can enable either Microsoft Foundry or Amazon Bedrock. If both are enabled, the agent shows an error that asks you to update your Copilot settings.
+Enable only one of Microsoft Foundry or Amazon Bedrock. If both are enabled, Prophecy uses Microsoft Foundry.
