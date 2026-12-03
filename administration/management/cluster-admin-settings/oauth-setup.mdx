@@ -41,7 +41,7 @@ Before you add an app registration in Prophecy, create the corresponding OAuth a
 A Databricks [account admin](https://docs.databricks.com/en/admin/index.html#what-are-account-admins) completes the following steps **once** for your Prophecy deployment:
 
 1. On Databricks, navigate to **Account Settings** > **App connections** in your account console.
-2. [Create a new App connection](https://docs.databricks.com/en/integrations/enable-disable-oauth.html#enable-custom-oauth-applications-using-the-databricks-ui) for Prophecy. Set access scopes to **ALL APIs**, or limit them to the scopes listed in [Databricks scopes](#databricks-scopes). Add the following redirect URLs:
+2. [Create a new App connection](https://docs.databricks.com/en/integrations/enable-disable-oauth.html#enable-custom-oauth-applications-using-the-databricks-ui) for Prophecy. Set access scopes to **ALL APIs**, and add the following redirect URLs:
 ```
 
 https://<your_prophecy_url>/api/databricks/oauthredirect
@@ -157,26 +157,6 @@ Default scopes vary by provider. To override them, enter a space-separated list 
 | ID Anywhere             | None (must specify manually)                   | Consult your provider's documentation.                       |
 | ID Anywhere (Snowflake) | None (must specify manually)                   | See [ID Anywhere (Snowflake)](#id-anywhere-snowflake).       |
 | Snowflake               | None                                           | [Snowflake OAuth scopes](https://docs.snowflake.com/en/user-guide/oauth-custom#scope) |
-
-### Databricks scopes
-
-By default, Prophecy requests the `all-apis` scope for Databricks. If your organization doesn't allow `all-apis`, replace it with the following scopes in both the Databricks App connection and the **Default Scope** field of the app registration.
-
-| Scope               | What Prophecy uses it for                                                                                              |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `clusters`          | Attach, create, start, restart, and terminate clusters, and list node types, Databricks Runtime versions, and cluster policies. |
-| `command-execution` | Run code interactively on clusters.                                                                                    |
-| `files`             | Stage JARs, wheels, code, and schema inference uploads in DBFS, and access Unity Catalog volumes.                      |
-| `instance-pools`    | Configure clusters that use instance pools. Only required for AWS workspaces.                                           |
-| `instance-profiles` | Configure clusters that use AWS IAM instance profiles. Only required for AWS workspaces.                                |
-| `jobs`              | Create, run, monitor, and cancel scheduled jobs, and retrieve job output.                                              |
-| `libraries`         | Install the Prophecy runtime libraries and PyPI dependencies on clusters.                                              |
-| `pipelines`         | Select Lakeflow Declarative Pipelines (DLT) in the scheduler gem.                                                       |
-| `scim`              | Identify the signed-in user when a session starts, and search users, groups, and service principals in permission pickers. |
-| `secrets`           | Manage Databricks secrets, store service principal tokens when deploying jobs, and resolve `databricks_secret()` references in connections. |
-| `sql`               | Run queries on SQL warehouses.                                                                                         |
-| `unity-catalog`     | Browse catalogs, schemas, tables, and functions, and check whether Unity Catalog is enabled.                          |
-| `workspace`         | Browse files in the Databricks file browser.                                                                           |
 
 ## App registration selection
 
