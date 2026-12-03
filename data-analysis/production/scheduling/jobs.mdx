@@ -1,0 +1,103 @@
+---
+title: Jobs
+description: 'Schedule models in SQL projects with Databricks Jobs or Airflow'
+---
+
+A job runs your project's models on a schedule using an external orchestrator: Databricks Jobs or Airflow. Use a job when you want to schedule models on their own, without a pipeline.
+
+<Info>
+Jobs are available in the Enterprise Edition. See [Editions](/administration/platform/editions).
+</Info>
+
+## Jobs and pipeline schedules
+
+Jobs and [pipeline schedules](/data-analysis/production/scheduling/schedule-setup) both automate runs, but they run on different fabrics:
+
+| | Pipeline schedules | Jobs |
+| --- | --- | --- |
+| What runs | Pipelines | Models |
+| Orchestrator | Prophecy's built-in scheduler | Databricks Jobs or Airflow |
+| Fabric | Prophecy fabric | Databricks or Airflow fabric |
+| Where you set it up | The pipeline's **Schedule** option | A job entity in the project |
+
+## Create a job
+
+To create a job:
+
+1. In the left sidebar of the project, click **+ Add Entity** > **Job**.
+1. In the **Create Job** dialog, fill in the following fields.
+
+   | Field | Description |
+   | --- | --- |
+   | **Project** | The project that contains the job. When you create the job from inside a project, this field is filled in and can't be changed. |
+   | **Branch** | The branch to create the job on. Appears only for projects that use the [Normal Git Storage Model](/data-analysis/development/versioning/git-storage-model). |
+   | **Name** | The name of the job. |
+   | **Scheduler** | The orchestrator that runs the job: **Databricks** or **Airflow**. See [Choose a scheduler](#choose-a-scheduler). |
+   | **Fabric** | The Databricks or Airflow fabric that runs the job. The list shows fabrics for the scheduler you selected. |
+   | **Job Size** | The cluster size for the job. Appears only for the Databricks scheduler when the fabric has job sizes. |
+   | **Schedule Interval** | How often the job runs, as a cron expression. Databricks uses Quartz cron syntax. Airflow uses Unix cron syntax. |
+   | **Description** | Optional. A description of the job. |
+   | **Alerts on the full job** | Email alerts about the whole job run. Appears only for the Databricks scheduler. See [Job alerts](#job-alerts). |
+
+1. Click **Create New**. The job opens on its own canvas.
+
+### Choose a scheduler
+
+- **Databricks**: Available only for Databricks SQL projects.
+- **Airflow**: Available for SQL projects on any provider. Airflow appears only when it's enabled for your Prophecy deployment.
+
+If your project doesn't use Databricks, Prophecy selects **Airflow** for you.
+
+### Job alerts
+
+For jobs that use the Databricks scheduler, you can send email alerts about the whole job run:
+
+1. In **Alerts Email**, enter one or more email addresses, separated by commas.
+1. Under **When should we send alerts**, turn on one or more of the following:
+   - **on start**: When the job starts.
+   - **on success**: When the job finishes successfully.
+   - **on failure**: When the job fails.
+
+## Build the job
+
+Each gem on the job canvas is a task in the job. For Databricks jobs, the gem bar above the canvas has the following gems:
+
+| Gem | Purpose |
+| --- | --- |
+| **Pipeline** | Runs a pipeline from the project. |
+| **Script** | Runs a custom Python script. |
+| **Notebook** | Runs a Databricks notebook. |
+| **IfElse** | Branches the job based on a condition. |
+| **RunJob** | Runs another job. |
+| **Model** | Runs a model from the project. Appears only when [Show Models](/data-analysis/development/studio/development-settings#show-models) is on for the project. |
+
+For details on configuring the **Script**, **Notebook**, **IfElse**, and **RunJob** gems, see [Databricks jobs](/data-engineering/orchestration/databricks-jobs#build-the-job).
+
+### Add a model to a job
+
+To run a model in a job:
+
+1. If the gem bar doesn't show the **Model** gem, turn on [Show Models](/data-analysis/development/studio/development-settings#show-models) for the project.
+1. Drag a **Model** gem to the job canvas.
+1. Click the gem to open its properties.
+1. Select the model to run.
+1. Optional: To run the model's [tests](/data-analysis/development/tests/project-tests) with it, select the **Run tests** checkbox.
+1. Check that the **project**, **model**, and **fabric** are correct.
+1. Click **Save**.
+
+## Deploy a job
+
+A job runs on its schedule only after it's deployed to its fabric. Jobs deploy when you [publish the project](/data-analysis/production/publication/publish-project#publish-and-deploy-a-project) and select the job's Databricks or Airflow fabric. You can deploy jobs and pipelines in the same publish.
+
+During publication, the schedule impact step lists the project's jobs:
+
+- If **Selective job deployment** is on in the project settings, pick the jobs to deploy.
+- If it's off, every job deploys.
+
+If a job deployment fails, the publication logs open on the **Jobs** tab.
+
+## Pause a job
+
+To pause a job's schedule, turn off the **Job scheduling** toggle to the right of the gem bar on the job canvas. The change takes effect the next time you publish the project.
+
+When you publish, Prophecy pauses the job's schedule on its fabric. If the job was never deployed to that fabric, Prophecy doesn't deploy it.
