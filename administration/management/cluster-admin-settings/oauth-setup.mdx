@@ -164,19 +164,19 @@ By default, Prophecy requests the `all-apis` scope for Databricks. If your organ
 
 | Scope               | What Prophecy uses it for                                                                                              |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `sql`               | Run queries on SQL warehouses.                                                                                         |
-| `unity-catalog`     | Browse catalogs, schemas, tables, and functions, and check whether Unity Catalog is enabled.                          |
-| `scim`              | Identify the signed-in user when a session starts, and search users, groups, and service principals in permission pickers. |
-| `files`             | Stage JARs, wheels, code, and schema inference uploads in DBFS, and access Unity Catalog volumes.                      |
 | `clusters`          | Attach, create, start, restart, and terminate clusters, and list node types, Databricks Runtime versions, and cluster policies. |
 | `command-execution` | Run code interactively on clusters.                                                                                    |
-| `libraries`         | Install the Prophecy runtime libraries and PyPI dependencies on clusters.                                              |
-| `workspace`         | Browse files in the Databricks file browser.                                                                           |
-| `jobs`              | Create, run, monitor, and cancel scheduled jobs, and retrieve job output.                                              |
-| `secrets`           | Manage Databricks secrets, store service principal tokens when deploying jobs, and resolve `databricks_secret()` references in connections. |
-| `pipelines`         | Select Lakeflow Declarative Pipelines (DLT) in the scheduler gem.                                                       |
+| `files`             | Stage JARs, wheels, code, and schema inference uploads in DBFS, and access Unity Catalog volumes.                      |
 | `instance-pools`    | Configure clusters that use instance pools. Only required for AWS workspaces.                                           |
 | `instance-profiles` | Configure clusters that use AWS IAM instance profiles. Only required for AWS workspaces.                                |
+| `jobs`              | Create, run, monitor, and cancel scheduled jobs, and retrieve job output.                                              |
+| `libraries`         | Install the Prophecy runtime libraries and PyPI dependencies on clusters.                                              |
+| `pipelines`         | Select Lakeflow Declarative Pipelines (DLT) in the scheduler gem.                                                       |
+| `scim`              | Identify the signed-in user when a session starts, and search users, groups, and service principals in permission pickers. |
+| `secrets`           | Manage Databricks secrets, store service principal tokens when deploying jobs, and resolve `databricks_secret()` references in connections. |
+| `sql`               | Run queries on SQL warehouses.                                                                                         |
+| `unity-catalog`     | Browse catalogs, schemas, tables, and functions, and check whether Unity Catalog is enabled.                          |
+| `workspace`         | Browse files in the Databricks file browser.                                                                           |
 
 ## App registration selection
 
