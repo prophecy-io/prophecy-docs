@@ -21,7 +21,7 @@ The Admin settings contains various tabs that serve different purposes.
 
 | Tab        | Description                                                                                                   |
 | ---------- | ------------------------------------------------------------------------------------------------------------- |
-| Users      | View or remove users that exist in your deployment, download Mixpanel data, or upgrade your Prophecy version. |
+| Users      | View or delete users in your deployment, download Mixpanel data, or upgrade your Prophecy version. Expand a user by clicking the arrow to the right of the user's name. Expanded view shows whether the user is **Active** or **Blocked**, as well as any access token granted to the user. <br/><br/>From the expanded row, you can click **Sign out everywhere** to end all the user's Prophecy sessions. Click **Deactivate** to block the user from signing in. To reactivate a user, click **Reactivate**. |
 | Teams      | View or remove teams in your deployment.                                                                      |
 | Fabrics    | View fabrics and their teams and authors.                                                                     |
 | Config     | Update configurations related to alerts, backups, logs, object store, etc.                                    |
@@ -30,5 +30,6 @@ The Admin settings contains various tabs that serve different purposes.
 | Security   | Global authentication settings like Databricks OAuth U2M setup, Kerberos Authentication, etc.                 |
 | Logs       | Download system logs from a specific time range. Helpful for support cases.                                   |
 | Git Connection Policy | Restrict which external Git repositories projects can use, and review which projects comply. See [Git connection policy](/administration/management/cluster-admin-settings/git-connection-policy). |
+| Git Branches | View and delete the branch copies that Prophecy keeps for every user across all projects. See [Delete branch copies across projects](/data-analysis/development/versioning/git-storage-model#delete-branch-copies-across-projects). |
 
 ![Cluster admin settings page](/administration/management/cluster-admin-settings/img/cluster-admin-settings.png)

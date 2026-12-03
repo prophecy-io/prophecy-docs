@@ -74,7 +74,6 @@ Apply the following configuration:
 | **use_foundry**      | Set to `true` to use Microsoft Foundry.                          |
 | **foundry_api_key**  | Your Microsoft Foundry API key. Required.                        |
 | **foundry_base_url** | Your Microsoft Foundry endpoint URL. Required.                   |
-| **foundry_model**    | The name of your Claude deployment in Microsoft Foundry.                                 |
 | **foundry_model**    | The name of your Claude model deployment in Microsoft Foundry. Prophecy supports all Claude models. |
 
 When you configure Microsoft Foundry, remove `/v1/messages` from the base URL provided by Microsoft Foundry.
@@ -224,6 +223,4 @@ If `provider` is `anthropic` or missing, Prophecy uses Claude:
 - If `use_bedrock` is `true`, Prophecy uses Amazon Bedrock.
 - Otherwise, Prophecy uses the Claude API with `anthropic_key`.
 
-<Note>
-You can enable either Microsoft Foundry and Amazon Bedrock. If both are enabled, the agent shows an error that asks you to update your Copilot settings.
-</Note>
+You can enable either Microsoft Foundry or Amazon Bedrock. If both are enabled, the agent shows an error that asks you to update your Copilot settings.
