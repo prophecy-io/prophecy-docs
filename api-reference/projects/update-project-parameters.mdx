@@ -5,3 +5,5 @@ openapi: put /api/parameters/project/{projectId}
 Changes are saved to the branch but not committed. To commit them, use the [commit changes API](/api-reference/projects/commit-changes).
 
 You can only update parameters that already exist. The request fails if it names a parameter that doesn't exist (`Parameters do not exist`) or changes a parameter's type (`Parameter types cannot change`).
+
+You can also add parameter sets. If the request names a parameter set that doesn't exist, the set is added. A new set can only include parameters that already exist.
