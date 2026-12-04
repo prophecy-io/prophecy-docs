@@ -122,16 +122,15 @@ Key-pair authentication uses an RSA key pair instead of a password.
 
 1. Enter the **Username**.
 1. Upload your **Private Key** file.
+1. If the private key is passphrase-protected (its PEM begins with `ENCRYPTED PRIVATE KEY`), enter the **Private Key Passphrase**. For an unencrypted key, leave it blank.
 
-The private key must be an unencrypted PKCS#8 key. If your key is encrypted or in PKCS#1 (RSA) format, convert it with OpenSSL:
+The private key must be a PKCS#8 key. If your key is in PKCS#1 (RSA) format, convert it with OpenSSL:
 
 ```bash
 openssl pkey -in rsa_key.p8 -out rsa_key_unencrypted.p8
 ```
 
-<Note>
-Key-pair authentication doesn't support passphrase-protected private keys. Use an unencrypted private key or a different authentication method.
-</Note>
+The passphrase belongs to the key. When you edit a saved fabric without uploading a new key, the **Private Key Passphrase** field is disabled and Prophecy keeps the stored passphrase. To change the passphrase, upload the private key again.
 
 ### OAuth
 

@@ -76,7 +76,7 @@ The passcode is used only to test the connection and is never saved. After a suc
 
 Key-pair authentication signs in to Snowflake with an RSA private key that you store in a Prophecy [secret](/data-analysis/environment/secrets/secrets). Before you begin, [assign the public key](https://docs.snowflake.com/en/user-guide/key-pair-auth) to the Snowflake user that the connection uses.
 
-The private key must be an unencrypted `PKCS#8` key. If your key is encrypted, convert it with OpenSSL.
+The private key must be a `PKCS#8` key. It can be unencrypted or passphrase-protected.
 
 To configure key-pair authentication:
 
@@ -84,17 +84,16 @@ To configure key-pair authentication:
 
    Upload the file instead of pasting the key into **Value**. Pasting can remove the line breaks the key requires.
 
+1. If your private key is passphrase-protected, create another secret that contains the passphrase.
 1. In the connection, under **Authentication method**, select **Key Pair**.
 1. Enter the **Username** of the Snowflake user that has the public key assigned.
 1. For **Private Key**, select the secret you created.
-1. Leave **Private Key Passphrase (Optional)** empty.
+1. If your private key is passphrase-protected, select the passphrase secret for **Private Key Passphrase (Optional)**. For an unencrypted key, leave it empty.
 
-<Note>
-Key-pair authentication doesn't support passphrase-protected private keys. Use an unencrypted private key.
-</Note>
+If the passphrase is missing or wrong, testing the connection returns an error that says so.
 
 <Warning>
-Anyone with the unencrypted key file can sign in as its Snowflake user. After you upload the key to the secret, delete the local file or store it securely.
+Anyone with an unencrypted key file can sign in as its Snowflake user. After you upload the key to the secret, delete the local file or store it securely.
 </Warning>
 
 ### OIDC authentication
