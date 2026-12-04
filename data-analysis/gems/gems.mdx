@@ -83,6 +83,8 @@ Once a gem is on the canvas, you can configure its behavior. Available fields av
 
 Each gem handles ports differently. Some require specific input and output ports. Others allow only one port or none at all. Refer to the documentation for each gem to understand its port requirements.
 
+Each input port accepts one connection. If an input port has more than one connection, for example after you edit the pipeline code or import a pipeline, Prophecy shows an error on the gem that names the port and its source gems. Remove the extra connection to clear the error.
+
 To add a port:
 
 1. Open the gem to access its configuration.
