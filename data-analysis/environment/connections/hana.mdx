@@ -30,24 +30,52 @@ To create a connection to SAP HANA enter the following parameters.
 | Parameter             | Description                                       |
 | --------------------- | ------------------------------------------------- |
 | Connection Name       | A unique name for the connection.                 |
-| Authentication Method | Select **Username and Password** or **User Key**. |
+| Authentication Method | Select **Username and Password**, **User Key**, or **X.509 Certificate**. |
 
 ### Authentication methods
 
 #### Username and Password
 
-| Parameter | Description                                        |
-| --------- | -------------------------------------------------- |
-| Host      | The IP address or hostname of the SAP HANA server. |
-| Port      | The port number used to connect to the server.     |
-| Username  | Your SAP HANA username.                            |
-| Password  | Your SAP HANA password.                            |
+| Parameter                | Description                                                                                                                 |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Host                     | The IP address or hostname of the SAP HANA server.                                                                          |
+| Port                     | The port number used to connect to the server.                                                                              |
+| Username                 | Your SAP HANA username.                                                                                                     |
+| Password                 | Your SAP HANA password.                                                                                                     |
+| Encrypt connection (TLS) | Turn on to connect over TLS. Off by default. Required for SAP HANA Cloud. When on, the [TLS settings](#tls-settings) appear. |
 
 #### User Key
 
 | Parameter | Description                                                                                                                                                                                                                                 |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | User Key  | The HDB user store key to authenticate the connection. See [SAP HANA User Store (hdbuserstore)](https://help.sap.com/docs/SAP_HANA_CLIENT/f1b440ded6144a54ada97ff95dac7adf/708e5fe0e44a4764a1b6b5ea549b88f4.html?version=2.24) for details. |
+
+#### X.509 Certificate
+
+Authenticate with a client certificate that is mapped to a SAP HANA user. This method connects over TLS.
+
+| Parameter          | Description                                                       |
+| ------------------ | ----------------------------------------------------------------- |
+| Host               | The IP address or hostname of the SAP HANA server.                |
+| Port               | The port number used to connect to the server.                    |
+| Client certificate | The PEM client certificate, including its CA chain.               |
+| Client private key | The unencrypted PEM private key for the client certificate.       |
+
+You can also set the server certificate parameters described in [TLS settings](#tls-settings).
+
+### TLS settings
+
+These parameters appear when you turn on **Encrypt connection (TLS)** for **Username and Password** authentication. The server certificate parameters also apply to **X.509 Certificate** authentication.
+
+| Parameter                                          | Description                                                                                                                                      |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Host name in certificate                           | The host name to verify in the server certificate, if it differs from **Host**. Defaults to **Host**.                                           |
+| Trusted CA certificate                             | The PEM CA certificate that signed the SAP HANA server certificate.                                                                              |
+| Skip server certificate validation (testing only)  | Turn on to skip server certificate validation. Use this only for testing.                                                                        |
+| Client certificate (mutual TLS)                    | Optional. The PEM client certificate, including its CA chain, for mutual TLS. Only for **Username and Password** authentication.                |
+| Client private key (mutual TLS)                    | Optional. The unencrypted PEM private key for the client certificate. Only for **Username and Password** authentication.                        |
+
+You can upload certificates and keys as files or paste them as PEM text.
 
 ## Sharing connections within teams
 
