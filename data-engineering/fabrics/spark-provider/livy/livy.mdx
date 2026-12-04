@@ -38,9 +38,30 @@ Prophecy supports the following authentication types for Livy:
 
 - **Bearer Token**: Use this option to authenticate with a token. Every team member who uses this fabric authenticates with the same token, which a team admin configures here.
 
-- **Kerberos**: Use this option to authenticate with a Kerberized Hadoop cluster. Prophecy cluster admins must first add keytab files in **Settings > Admin > Security**. See [Add Kerberos keytabs](#add-kerberos-keytabs).
+- **Kerberos**: Use this option to authenticate with a Kerberized Hadoop cluster. Choose a **Kerberos Authentication Mode**. See [Kerberos authentication modes](#kerberos-authentication-modes).
 
-  To allow user-level authorization, enable the **impersonate using Proxy-user** toggle. Prophecy cluster admins can configure the proxy-user settings in **Settings > Admin > Security**.
+### Kerberos authentication modes
+
+When you select **Kerberos**, choose one of the following modes:
+
+| Mode | Description |
+| ---- | ----------- |
+| **Service account** | Prophecy authenticates to Livy with a shared keytab. Prophecy cluster admins must first add keytab files in **Settings > Admin > Security**. See [Add Kerberos keytabs](#add-kerberos-keytabs). This is the default mode. |
+| **User credentials** | Each user signs in with their own Active Directory username and password, and Prophecy runs on the fabric as that user. This mode doesn't require a shared keytab or Active Directory delegation rights. |
+
+In **Service account** mode, you can enable the **impersonate using Proxy-user** toggle to allow user-level authorization. Prophecy cluster admins can configure the proxy-user settings in **Settings > Admin > Security**. The toggle doesn't appear in **User credentials** mode, because each user's Kerberos ticket already carries their identity.
+
+### Sign in with user credentials
+
+In **User credentials** mode, you sign in from the saved fabric. To sign in:
+
+1. Open the fabric and test the connection.
+1. If you don't have a valid Kerberos ticket for the fabric, the **Sign in to Kerberos** dialog opens. Enter your **Active Directory username** and **Password**.
+1. Click **Sign in**. Prophecy tests the connection again after you sign in.
+
+Prophecy exchanges your credentials for a Kerberos ticket and uses your password only once for the sign-in. It doesn't store your password. When the ticket expires, you need to sign in again.
+
+You can't sign in while you create a fabric in this mode. Save the fabric first, and then test the connection again to sign in.
 
 ### Add Kerberos keytabs
 
