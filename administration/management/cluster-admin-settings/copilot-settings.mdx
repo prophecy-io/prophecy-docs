@@ -17,7 +17,7 @@ In customer-managed deployments, you configure providers and models in **Copilot
 
 Prophecy uses two AI configuration patterns:
 
-- [Agents](/data-analysis/ai/agent/agent) use only the `transform_agent` configuration in **AI Model Providers Creds** to determine how Claude is accessed by Agents.
+- [Agents](/data-analysis/ai/agent/agent) use only the `transform_agent` configuration in **AI Model Providers Creds** to determine which model provider Agents use.
 - [Copilot](/data-analysis/gems/copilot/gem-expressions) uses provider credentials and model selection to power features like expression generation.
 
 These configurations serve different features, are configured independently, and live in the same settings.
@@ -67,7 +67,7 @@ The following example shows the required fields for different LLM providers.
 }
 ```
 
-The `transform_agent` block is used only by Agents to configure access to Claude. Copilot does not use this configuration. For details on configuring endpoints for the Agents, see [Configure Claude providers](/administration/management/cluster-admin-settings/configure-endpoint).
+The `transform_agent` block is used only by Agents to configure access to Claude or OpenAI models. Copilot does not use this configuration. If the agent uses OpenAI or Azure OpenAI, some `transform_agent` settings fall back to the top-level `openai` and `azure_openai` credentials. For details on configuring endpoints for the Agents, see [Configure the agent model provider](/administration/management/cluster-admin-settings/configure-endpoint).
 
 Other providers in this section are used only by Copilot when selecting models. You can add multiple credentials here, but Copilot will only connect to the models defined in the [Available AI Models](#available-ai-models-for-copilot) subtab. Agents use the `transform_agent` configuration instead.
 

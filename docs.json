@@ -289,6 +289,7 @@
                         "pages": [
                           "data-analysis/production/scheduling/scheduling",
                           "data-analysis/production/scheduling/schedule-setup",
+                          "data-analysis/production/scheduling/jobs",
                           "data-analysis/production/scheduling/triggers",
                           "data-analysis/production/scheduling/alerts",
                           "data-analysis/production/scheduling/pipeline-trigger-gem"
@@ -771,6 +772,7 @@
                           "api-reference/fabrics/create-a-new-fabric",
                           "api-reference/fabrics/get-fabric-details",
                           "api-reference/fabrics/update-an-existing-fabric",
+                          "api-reference/fabrics/rotate-snowflake-credentials",
                           "api-reference/fabrics/delete-a-fabric"
                         ]
                       },
@@ -837,6 +839,7 @@
                           "api-reference/projects/commit-changes",
                           "api-reference/projects/publish-release",
                           "api-reference/projects/list-releases",
+                          "api-reference/projects/update-project-parameters",
                           "api-reference/projects/deploy-project"
                         ]
                       },
@@ -847,6 +850,7 @@
                           "api-reference/pipelines/trigger-pipeline-run",
                           "api-reference/pipelines/get-pipeline-run-status",
                           "api-reference/pipelines/cancel-pipeline-run",
+                          "api-reference/pipelines/update-pipeline-parameters",
                           "api-reference/pipelines/run-data-tests"
                         ]
                       }
@@ -1596,6 +1600,7 @@
                           "api-reference/fabrics/create-a-new-fabric",
                           "api-reference/fabrics/get-fabric-details",
                           "api-reference/fabrics/update-an-existing-fabric",
+                          "api-reference/fabrics/rotate-snowflake-credentials",
                           "api-reference/fabrics/delete-a-fabric"
                         ]
                       },
@@ -1662,6 +1667,7 @@
                           "api-reference/projects/commit-changes",
                           "api-reference/projects/publish-release",
                           "api-reference/projects/list-releases",
+                          "api-reference/projects/update-project-parameters",
                           "api-reference/projects/deploy-project"
                         ]
                       },
@@ -1672,6 +1678,7 @@
                           "api-reference/pipelines/trigger-pipeline-run",
                           "api-reference/pipelines/get-pipeline-run-status",
                           "api-reference/pipelines/cancel-pipeline-run",
+                          "api-reference/pipelines/update-pipeline-parameters",
                           "api-reference/pipelines/run-data-tests"
                         ]
                       }
