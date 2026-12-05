@@ -11,6 +11,10 @@ The `kgConfig` object configures [knowledge graph indexer](/data-analysis/ai/kno
   Whether the knowledge graph is enabled for this connection.
 </ParamField>
 
+<ParamField body="kgConfig.includeStoredProcedures" type="boolean" default="false">
+  Whether the knowledge graph indexer also indexes stored procedures for this connection. Applies to Oracle, SAP HANA, and BigQuery connections. When `false`, the next indexing run removes the connection's stored procedures from the knowledge graph.
+</ParamField>
+
   <ParamField body="kgConfig.useConnectorAuth" type="boolean" default="true">
 
     Whether to use existing connector authentication for knowledge graph operations.
