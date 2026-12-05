@@ -11,6 +11,7 @@ This page covers:
 
 - [Scheduling automatic indexing](#configure-automatic-indexing)
 - [Triggering manual runs](#manually-trigger-indexing)
+- [Indexing stored procedures](#index-stored-procedures)
 - [Configuring separate authentication credentials for the indexer](#add-separate-authentication-for-the-indexer)
 
 ## How indexing works
@@ -95,6 +96,22 @@ You can also trigger indexing from the [Environment tab](/data-analysis/environm
   Prophecy may prompt you to manually trigger indexing if the AI agent cannot locate a table or
   schema during a conversation.
 </Tip>
+
+## Index stored procedures
+
+For Oracle, SAP HANA, and BigQuery connections, the indexer can also index stored procedures. When enabled, each indexing run adds the stored procedures in the schemas it indexes to the Knowledge Graph, including each procedure's parameters and definition. Functions are not indexed.
+
+To index stored procedures:
+
+1. In Prophecy, open **Metadata > Fabrics**.
+1. Select the fabric that contains the connection.
+1. Open the **Connections** tab.
+1. Open the Oracle, SAP HANA, or BigQuery connection.
+1. In the **Knowledge Graph Indexer** tile, select **Include stored procedures**.
+
+The setting applies to scheduled and manual indexing runs, and Prophecy keeps it when **Enable Knowledge Graph Periodic Indexing** is off. If you clear **Include stored procedures**, the next indexing run removes the connection's stored procedures from the Knowledge Graph.
+
+The Agent can search indexed stored procedures and read a procedure's definition, for example to compare procedures or write tests for one.
 
 ## Add separate authentication for the indexer
 
