@@ -32,6 +32,8 @@ Containers have their own **...** menu, separate from the action menu on individ
 - **Explain** — Copilot provides an explanation of what the container groups.
 - **Attach Annotation** — Add an expanded label for the container.
 - **Edit Background Color** — Change the container's background color to visually distinguish it from others.
+- **Skip When** — Turn the container off for a run based on a parameter. See [Turn off with a parameter](#turn-off-with-a-parameter).
+- **Control Input** — Run the container only when a gem's output has rows. See [Run based on a control input](#run-based-on-a-control-input).
 - **Collapse** — Hide the container's gems and simplify the canvas. (You can reverse this using an **Expand** command.)
 
 ![Pipeline with collapsed container](/data-analysis/development/studio/img/collapsed-groups.png)
@@ -41,3 +43,43 @@ You can also:
 - **Rename a container** — Click the container name and enter a new one to clarify its purpose.
 - **Move gems in or out of a container** — Drag the gem in and out across the container boundary.
 - **Edit container size** — Drag the container edges or corners to resize.
+
+## Turn containers off and on
+
+In a pipeline, you can turn a container off to keep its gems from processing data without deleting them. The gems keep their configuration and connections, so turning the container back on restores them unchanged.
+
+When a container is off during a pipeline run:
+
+- Its gems pass zero rows. Gems downstream of the container still run, on empty data. For example, a Union gem outputs the rows from its other inputs, and a Join gem returns no joined rows.
+- Target gems in the container write nothing.
+- Source gems in the container don't read data. They pass their columns downstream with zero rows.
+
+To turn a container off, use the switch in the container header. A turned-off container is hatched, and its gems are dimmed. You can't run a gem in a turned-off container on its own. Turn the container back on to run it.
+
+Turning containers off applies to pipelines only.
+
+### Turn off with a parameter
+
+Use **Skip When** to turn a container off for a run based on a true/false [pipeline or project parameter](/data-analysis/development/parameters/parameters). The container is off for a run when the parameter is `true` and on when it's `false`, so a job can set it per run.
+
+1. Click the container's **⋯** menu.
+1. Select **Skip When**.
+1. Select a true/false parameter, or select **None (use the on/off switch)** to clear it.
+1. Click **Apply**.
+
+The container header shows the parameter name. If you also turn the container off with the switch, the switch overrides the parameter. Turn the container on to let the parameter decide.
+
+If Prophecy can't read the parameter's value for a run, for example because the parameter is missing or isn't `true` or `false`, the run stops before writing any data.
+
+### Run based on a control input
+
+Use **Control Input** to run a container only when the output of a gem outside the container has at least one row. If that gem returns no rows, the container's gems pass zero rows and the gems after the container run on empty data.
+
+1. Click the container's **⋯** menu.
+1. Select **Control Input**.
+1. Select the gem whose output controls the container, or select **None (always runs)** to clear it. You can choose any gem outside the container that doesn't depend on the container's output.
+1. Click **Apply**.
+
+The canvas draws a link from the control gem to the container, and the container header shows `if <gem> has rows`. To clear the control input, remove the link or select **None (always runs)**.
+
+If Prophecy can't check whether the control gem has rows, the run stops before writing any data.
