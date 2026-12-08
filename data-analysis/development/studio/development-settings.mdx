@@ -5,15 +5,17 @@ description: Configure development settings for your project
 
 Development settings control how Prophecy processes your project during development.
 
-To access these settings, open the project settings menu beside your project's name in the Studio header and select **Development Settings**.
+To access these settings, open the project `...` menu beside your project's name in the Studio and select **Development settings**.
 
 You'll see the following settings:
 
 - [Variant interference data sampling limit](#variant-interference-data-sampling-limit)
 - [Backend language](#backend-language)
-- [Use original project browser layout](#use-original-project-browser-layout)
+- [Show chat](#show-chat)
 - [Show models](#show-models)
+- [Show packages](#show-packages)
 - [Enable manual compilation](#enable-manual-compilation)
+- [Environment variables](#environment-variables)
 
 ## Variant interference data sampling limit
 
@@ -53,19 +55,22 @@ Prophecy is actively developing these features and is aiming for full parity bet
 
 </Note>
 
-## Use original project browser layout
+## Show chat
 
-When you open a project, Prophecy restores the last saved project state when one is available. If there is no saved state, the default layout depends on whether AI is enabled and whether the project already contains entities.
+The **Show chat** toggle controls whether [Agent chat](/data-analysis/ai/agent/chat/using-chat) appears in the [Studio](/data-analysis/development/studio/studio#left-column).
 
-You can reverse this layout by clicking the **Use Original Project Browser Layout** toggle.
-
-{/* TODO: Confirm whether this setting still applies to the updated Agent chat and Project Browser layout. */}
+- **On** (default): Chat appears in the left column, and the project browser opens on the right.
+- **Off**: Chat is hidden, and the project browser moves to the left column.
 
 ## Show models
 
 Many pipeline transformations are compiled into models under the hood. If you are working on a pipeline, you can view and edit the code of underlying dbt models in a pipeline. (You cannot visually edit these underlying models).
 
 To view the dbt models created in the backend for pipelines in SQL projects, click the **Show Models** toggle.
+
+## Show packages
+
+To show all packages in the project browser, click the **Show Packages** toggle.
 
 ## Enable manual compilation
 
@@ -78,12 +83,50 @@ This toggle controls whether Prophecy compiles your project automatically as you
 
 - **Disabled** (default): Prophecy compiles automatically. This provides immediate feedback on compilation errors and ensures your project remains in a functioning state.
 
-- **Enabled**: You compile the pipeline or project manually by clicking **Compile** in the Studio footer. Use manual compilation when working with large projects where automatic compilation slows down your workflow or any time you need more control over when compilation occurs.
+- **Enabled**: You compile the pipeline or project manually by clicking **Compile** at the bottom left of the canvas, beside the [diagnostics](/data-analysis/development/studio/studio#diagnostics) button. Use manual compilation when working with large projects where automatic compilation slows down your workflow or any time you need more control over when compilation occurs.
 
 <Frame>![Manual compilation](/data-analysis/development/studio/img/manual-compilation.png)</Frame>
+
+{/* TODO: Replace this screenshot, which shows Compile in the old Studio footer. */}
 
 <Warning>
   With manual compilation enabled, your project may contain compilation errors that won't be
   detected until you compile manually. Ensure you compile before running pipelines or deploying your
   project.
 </Warning>
+
+## Environment variables
+
+Environment variables store values, such as access tokens, that your project needs but that you don't want to commit to the project's Git repository. Prophecy stores each value at the project level and never displays it after you save it.
+
+You can reference an environment variable in the URL of a [GitHub dependency](/data-analysis/development/extensibility/dependencies#github). For example, use a token to import a package from a private repository:
+
+```yaml
+packages:
+  - git: "https://{{ env_var('GIT_TOKEN') }}@github.com/my-org/my-dbt-package.git"
+```
+
+Prophecy replaces the reference with the variable's value when it fetches the project's dependencies. The reference supports two forms:
+
+- `{{ env_var('VARIABLE_NAME') }}`: Uses the value of the variable.
+- `{{ env_var('VARIABLE_NAME', 'default_value') }}`: Uses the value of the variable, or the default value if the variable isn't defined.
+
+If a reference has no default value and the variable isn't defined, fetching dependencies fails with the message "Missing environment variables: `<name>`. Please define these variables in the project's development settings."
+
+### Add an environment variable
+
+1. In the **Environment Variables** section, click **Add Env Variable**.
+1. In **Key**, enter the variable name, such as `GIT_TOKEN`. The key must start with a letter or underscore and contain only letters, numbers, and underscores. Each key must be unique in the project.
+1. In **Value**, enter the value.
+1. Click **Add**.
+
+The **Environment Variables** table lists each key. Values always appear masked as `********`.
+
+### Edit or delete an environment variable
+
+- To change a value, click the edit icon in the variable's row, enter a new value, and click **Update**. The value field opens empty because Prophecy doesn't display saved values. You can't change the key. To rename a variable, delete it and add a new one.
+- To delete a variable, click the delete icon in the variable's row and click **Delete**. You can't undo this action. Any dependency that references the variable without a default value fails to load until you add the variable again.
+
+<Note>
+  You can't add, edit, or delete environment variables when the project is read-only.
+</Note>

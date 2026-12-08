@@ -3,61 +3,119 @@ title: Studio interface
 description: Learn how to use Prophecy's built-in IDE
 ---
 
-The Studio is Prophecy's built-in IDE for building [pipelines](/data-analysis/development/pipelines/data-analysis-pipelines). This page walks through each area of the interface, from the sidebars and canvas to the header and footer.
+The Studio is Prophecy's built-in IDE for building [pipelines](/data-analysis/development/pipelines/data-analysis-pipelines). This page walks through each area of the interface: the left column with Agent chat, the tab strip, the pipeline canvas, and the project browser.
 
-## Sidebars
+The Studio has no separate header or footer. Project controls sit above the chat, saving and publishing controls sit in the tab strip, and diagnostics sit on the canvas, which leaves more room for the canvas itself.
 
-When you open Studio, Prophecy opens the last saved state of the project when one is available. If there is no saved state, Prophecy opens a project landing page where you can open existing entities or create new ones. New projects without entities open with Agent chat maximized when v4 AI is enabled.
+<Note>
+  Some Enterprise Edition deployments use the previous Studio layout, which has a header, a footer, and an **Environment** tab in the left sidebar. Your Prophecy administrator controls which layout your deployment uses. If your Studio looks like this, see [Previous Studio layout](/data-analysis/development/studio/studio-previous-layout) to find each control.
+</Note>
+
+{/* TODO: Replace the Studio overview video with one that shows the current layout. Previous video: zgq19ejnro */}
+
+## Layout
+
+When you open a project in the Studio, the interface has these areas:
+
+- **Left column**: The project name, the project `...` menu, and Agent chat.
+- **Tab strip**: A tab for each open item, plus Databox, the save and publish controls, and the project browser toggle.
+- **Canvas**: The workspace for the item in the active tab.
+- **Project browser**: A panel on the right that lists your project's entities. You can open or close it from any tab.
+
+When you open the Studio, Prophecy opens the last saved state of the project when one is available.
 
 {/* TODO: Confirm how long Prophecy keeps the saved project state and whether it is saved per user, browser, or project. */}
 
-import { WistiaVideo } from '/snippets/react/wistia-video.jsx';
+### Layout tour
 
-<Frame>
-  <WistiaVideo mediaId="zgq19ejnro" />
-</Frame>
+The first time you open a project in the Studio, Prophecy offers a short tour of the layout. Click **Start tour** to take it, or **Skip for now** to dismiss it. To take the tour again later, open the project `...` menu and select **Take a tour**.
+
+## Left column
+
+The left column holds the project name, the project `...` menu, and [Agent chat](#agent-chat). To collapse the column, click **Hide chat** at the top of the column. To bring it back, click **Show chat** at the start of the tab strip.
+
+### Project menu
+
+Click the `...` menu beside the project name to manage the project. The menu includes:
+
+- **Parameters**: Open [project and pipeline parameters](/data-analysis/development/parameters/parameters).
+- **Development settings**: Open the project's [development settings](/data-analysis/development/studio/development-settings).
+- **Dependencies**: Manage the project's [dependencies](/data-analysis/development/extensibility/dependencies).
+- **Export compiled code**: Download the project's compiled code.
+- **Take a tour**: Replay the [layout tour](#layout-tour).
+
+The menu also includes options to clone or delete the project and to view the project's metadata. Clicking the project icon or project name opens the project's **Home** tab.
+
+### Parameter set
+
+When your project has more than one parameter set, the active parameter set appears beside the project name. Click it to switch to another parameter set or to search for one. Click **Edit parameters** to add parameter sets or change their values. To learn more, visit [Parameters](/data-analysis/development/parameters/parameters).
 
 ### Agent chat
 
 Use the chat interface to interact with Prophecy Agents. Learn more about how to use AI for your project in the [Agent Overview](/data-analysis/ai/agent/agent) documentation.
 
-When Agent chat is maximized, it appears full screen. You can minimize the chat to show the canvas landing page.
+Chat stays open while you work, including while a gem is open on the canvas. When you open a gem, Prophecy adds it to the chat context.
 
-You can also rename a chat by clicking the chat name, and manage chats from chat history. See [using chat](/data-analysis/ai/agent/chat/using-chat) for more details.
+You can rename a chat by clicking the chat name, start a new chat, and manage chats from chat history. See [using chat](/data-analysis/ai/agent/chat/using-chat) for more details.
 
-### Project browser
+If AI is not enabled for your team, the chat panel stays visible and asks you to contact your admin for access.
 
-In the Visual view, browse through project entities such as pipelines, tables, analyses, functions, and more. When you switch to the Code view, you will see the project repository directory instead.
+To remove chat from the layout, turn off **Show chat** in [development settings](/data-analysis/development/studio/development-settings#show-chat). The project browser then moves to the left column.
 
-Opening or closing the Project Browser only changes the Project Browser panel. It does not control whether the landing page or canvas is visible.
+## Tab strip
 
-#### Environment browser
+The tab strip runs across the top of the canvas. It holds your open items on the left and project-wide controls on the right.
 
-The **Environment** tab lets you access data directly in Prophecy from [connections](/data-analysis/environment/connections/connections) defined in your attached fabric. You can:
+### Tabs
 
-- Browse or search for available datasets
-- Drag datasets directly onto the visual canvas
-- Add new connections to the attached fabric
+Each pipeline, analysis, function, job, or other item you open gets its own tab. Switch between tabs without losing your place, and close the tabs you no longer need.
 
-On the **Free** and **Professional** Editions, the Prophecy Warehouse connection has additional functionality. Next to each table, click the **⋯** menu to access the following options:
+- The **Home** tab is always open. It shows the project name, recent activity, and an **Add new** menu for creating entities such as pipelines, analyses, tables, functions, gems, and jobs.
+- Click **+** at the end of the tabs to open an existing item or create a new one.
+- Some project views, such as **Project lineage**, open in their own tab.
 
-- **Preview**: See a preview of the data in the selected table.
-- **Share**: Invite users to your team so they can access the fabric's data.
-- **Rename**: Update the name of the stored table.
-- **Delete**: Delete the stored table.
+### Databox
 
-<Note>
-  When you update the name of a table, any gems pointing to this table location are not
-  automatically updated; you must update them yourself with the new name.
-</Note>
+Click **Databox** at the top right of the tab strip to browse the data available in your attached [fabric](/data-analysis/environment/fabrics/prophecy-fabrics). In Databox, you can:
+
+- Find files, tables, and schemas across the fabric's [connections](/data-analysis/environment/connections/connections).
+- Browse warehouses and files, then drag a table onto the canvas.
+
+Databox also shows your fabric connection. A dot on the **Databox** icon means the fabric is not connected. Use the fabric picker in the Databox header to switch or connect to a fabric, view the fabric's logs, or disconnect.
+
+{/* TODO: Confirm where the Prophecy Warehouse table options (Preview, Share, Rename, Delete) appear now that Databox replaces the Environment tab on Free and Professional Editions. */}
+
+### Save and publish controls
+
+The save and publish controls sit beside Databox. The button label changes with the state of your project.
+
+- In projects that use the [simple Git storage model](/data-analysis/development/versioning/git-storage-model), the button shows **Save to Draft** or **Publish**. See [Version control](/data-analysis/development/versioning/version-control).
+- In projects that use the normal or fork-per-user Git storage model, the button shows **Commit**, **Sync**, or **Publish**. Branch actions are in the menu beside the button. See [Publish and deploy projects](/data-analysis/production/publication/publish-project).
+- In Free and Professional Edition projects, the button is **Share**. To save a draft, publish a new version, or view version history, click the arrow beside the button.
+
+### Project browser toggle
+
+Click the project browser icon at the far right of the tab strip to show or hide the [project browser](#project-browser).
+
+## Project browser
+
+The project browser lists project entities such as pipelines, tables, analyses, functions, and more. Use the menu at the bottom of the project browser to add new entities. When you switch to the Code view, the project browser shows the project repository directory instead.
+
+The project browser opens on the right side of the Studio. If you turn off **Show chat**, the project browser moves to the left column.
+
+Opening or closing the project browser only changes the project browser panel. It does not change the active tab.
 
 ## Pipeline canvas
 
 The pipeline canvas is the workspace where you can add and connect various gems to build your pipeline. It provides a drag-and-drop interface for designing your data flow.
 
+import { WistiaVideo } from '/snippets/react/wistia-video.jsx';
+
 <Frame>
   <WistiaVideo mediaId="z8f32lb8zg" />
 </Frame>
+
+{/* TODO: Confirm the pipeline canvas video still matches the current layout. */}
 
 ### Gem drawer
 
@@ -65,7 +123,32 @@ At the top of the pipeline canvas, the **gem drawer** displays gem categories su
 
 You can bookmark gems by clicking the star to their right in the gem dropdown menus. Bookmarked gems then appear in a Favorites bar in the Gem drawer.
 
+When you open a gem, it opens on the canvas, so you keep your place in the pipeline.
+
 To learn more, visit [Gems for Data Analysis](/data-analysis/gems/gems).
+
+### Pipeline options
+
+Click the **More options** menu at the top right of the canvas to access pipeline-scoped options. From this menu, you can:
+
+- Switch to **Code View** to see your visual pipeline compiled into code. To return to the visual pipeline, click **Visual View**.
+- Open **Document View** to see [generated documentation for your pipeline](/data-analysis/ai/agent/documentation/documentation).
+- [Schedule](/data-analysis/production/scheduling/scheduling) the pipeline.
+- Open pipeline **Parameters**.
+- View the pipeline's **Lineage**.
+- Mark the pipeline as a [draft](/data-analysis/production/publication/publication-concepts#draft-pipelines) with **Keep as draft**, or remove its draft status.
+- [Duplicate, rename, or delete the pipeline](/data-analysis/development/pipelines/data-analysis-pipelines).
+
+### Diagnostics
+
+At the bottom left of the canvas, the diagnostics button shows the number of errors and warnings in your project. While Prophecy compiles your changes, the button shows the compile progress.
+
+Click the button to open the diagnostics drawer, which has two tabs:
+
+- **Problems**: Issues and errors in your pipeline that need attention, with detailed feedback on what to fix so that your pipeline runs successfully.
+- **Runtime Logs**: [Runtime logs](/data-analysis/development/runs/runtime-logs) with detailed insights into the status and progress of your pipeline executions, including a step-by-step trace of each transformation, any errors, and other progress messages.
+
+If you [enable manual compilation](/data-analysis/development/studio/development-settings#enable-manual-compilation), the **Compile** button appears beside the diagnostics button.
 
 ### Annotate button
 
@@ -115,56 +198,3 @@ Undo and redo are disabled during onboarding tours.
 The **run** button triggers pipeline execution. This allows you to test and run the pipeline in real-time, which makes it easier to troubleshoot and verify the pipeline's performance before deployment.
 
 To learn more, visit [Pipeline execution](/data-analysis/development/runs/execution).
-
-### Pipeline header
-
-In the subheader on the pipeline canvas, you can switch between pipeline and analysis tabs, as well as access a pipeline-scoped **⋯** dropdown menu. Here, you can schedule the pipeline; open pipeline parameters; [rename, duplicate, or delete the pipeline](/data-analysis/development/pipelines/data-analysis-pipelines); and access the [SQL shell](/data-analysis/development/studio/sql-shell).
-
-## Header
-
-The Studio header includes the following elements.
-
-{/*<Frame>
-  <WistiaVideo mediaId="7fsm71ewab" />
-</Frame>
- TODO: Review this video for the updated project settings icon and project-name click behavior. */}
-
-### Project dropdown menu
-
-You can access various project settings, dependencies, and metadata from the project settings **⋯** dropdown menu beside the project name. You can also clone or delete the project from this menu, as well as export compiled code, view the project's version history, and view other project details.
-
-Clicking the project icon or project name opens the project landing page in the canvas.
-
-### Parameters
-
-Each project has a small folder icon in the header. It will say **default** by default. This shows you the active project parameter set for the project. To access both [project and pipeline parameters](/data-analysis/development/parameters/parameters), click the folder icon.
-
-### Doc-Visual-Code toggle
-
-Switch from the Visual view to the Code view to see your visual pipeline compiled into code. This view helps users who prefer working with code to understand the underlying logic of gems and pipelines. If you have [generated documentation for your pipeline](/data-analysis/ai/agent/documentation/documentation), you can view it by clicking the **Docs** tab.
-
-### Fabric status
-
-This icon shows you the current status of your fabric connection. When you're connected to a fabric, it will show a green dot. When you're not connected, it will be gray. Click the icon to connect or disconnect from a fabric.
-
-### Version menu
-
-If you create your project using the [simple Git storage model](/data-analysis/development/versioning/version-control), you will see the version menu in the project header. Use this menu to save your project, publish your project, or view your project history.
-
-If you create your project using the [normal Git storage model](/data-analysis/development/versioning/version-control), you will see the Git workflow in the project footer. Open the Git workflow to perform actions like committing, merging, or deploying the project.
-
-## Footer
-
-The Studio footer includes the following elements.
-
-### Problems panel
-
-The Problems panel highlights any issues or errors in your pipeline that need attention. It provides detailed feedback on what needs to be fixed to ensure that your pipeline runs successfully.
-
-### Runtime Logs
-
-[Runtime logs](/data-analysis/development/runs/runtime-logs) offer detailed insights into the status and progress of your pipeline executions. They provide a step-by-step trace of how each transformation or action was performed, any errors, and other progress messages.
-
-### Git workflow
-
-If you create your project using the [normal Git storage model](/data-analysis/development/versioning/version-control), you will see the Git workflow in the project footer. Open the Git workflow to perform actions like committing, merging, or deploying the project.

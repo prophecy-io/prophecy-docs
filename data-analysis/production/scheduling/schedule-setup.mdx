@@ -7,14 +7,16 @@ Use Prophecy's built-in scheduler to automate pipeline runs based on time (such 
 
 ## Prerequisites
 
-To leverage the built-in scheduler, your project must use the [Simple Git Storage Model](/data-analysis/development/versioning/git-storage-model). The built-in scheduler does not appear in projects that use the Normal Git Storage Model.
+You can use the built-in scheduler in projects that use any [Git storage model](/data-analysis/development/versioning/git-storage-model). Schedules take effect when you [publish the project](/data-analysis/production/publication/publish-project).
+
+{/* TODO: Confirm with engineering that Normal and Fork per user Git projects can create schedules in 4.2.14. The Schedule menu item is not gated by Git storage model in the 4.2.14 frontend, and version pinning and schedule impact support Normal Git in the current layout. */}
 
 ## Configure a schedule
 
 To configure a schedule for a pipeline:
 
 1. Open a pipeline in the project editor.
-1. Expand the **⋯** menu in the pipeline canvas header.
+1. Open the **More options** (the **⋯**) menu at the top right of the canvas.
 1. Click **Schedule**.
 1. To create a new schedule, click **New schedule**. To edit an existing schedule, select it from the schedules list.
 1. In **Choose Pipeline Parameter Set**, select a pipeline [parameter set](/data-analysis/development/parameters/parameter-sets) you want to use for this schedule.
@@ -92,7 +94,7 @@ Any time you make changes to a schedule (including enabling, disabling, or editi
 To delete a schedule:
 
 1. Open a pipeline in the project editor.
-1. Expand the **⋯** menu in the pipeline canvas header.
+1. Open the **More options** menu (the **⋯**) at the top right of the canvas.
 1. Click **Schedule**.
 1. Select the schedule you want to delete.
 1. Click the trash icon next to the schedule name.
