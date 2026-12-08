@@ -15,6 +15,7 @@ You'll see the following settings:
 - [Show models](#show-models)
 - [Show packages](#show-packages)
 - [Enable manual compilation](#enable-manual-compilation)
+- [Environment variables](#environment-variables)
 
 ## Variant interference data sampling limit
 
@@ -93,3 +94,39 @@ This toggle controls whether Prophecy compiles your project automatically as you
   detected until you compile manually. Ensure you compile before running pipelines or deploying your
   project.
 </Warning>
+
+## Environment variables
+
+Environment variables store values, such as access tokens, that your project needs but that you don't want to commit to the project's Git repository. Prophecy stores each value at the project level and never displays it after you save it.
+
+You can reference an environment variable in the URL of a [GitHub dependency](/data-analysis/development/extensibility/dependencies#github). For example, use a token to import a package from a private repository:
+
+```yaml
+packages:
+  - git: "https://{{ env_var('GIT_TOKEN') }}@github.com/my-org/my-dbt-package.git"
+```
+
+Prophecy replaces the reference with the variable's value when it fetches the project's dependencies. The reference supports two forms:
+
+- `{{ env_var('VARIABLE_NAME') }}`: Uses the value of the variable.
+- `{{ env_var('VARIABLE_NAME', 'default_value') }}`: Uses the value of the variable, or the default value if the variable isn't defined.
+
+If a reference has no default value and the variable isn't defined, fetching dependencies fails with the message "Missing environment variables: `<name>`. Please define these variables in the project's development settings."
+
+### Add an environment variable
+
+1. In the **Environment Variables** section, click **Add Env Variable**.
+1. In **Key**, enter the variable name, such as `GIT_TOKEN`. The key must start with a letter or underscore and contain only letters, numbers, and underscores. Each key must be unique in the project.
+1. In **Value**, enter the value.
+1. Click **Add**.
+
+The **Environment Variables** table lists each key. Values always appear masked as `********`.
+
+### Edit or delete an environment variable
+
+- To change a value, click the edit icon in the variable's row, enter a new value, and click **Update**. The value field opens empty because Prophecy doesn't display saved values. You can't change the key. To rename a variable, delete it and add a new one.
+- To delete a variable, click the delete icon in the variable's row and click **Delete**. You can't undo this action. Any dependency that references the variable without a default value fails to load until you add the variable again.
+
+<Note>
+  You can't add, edit, or delete environment variables when the project is read-only.
+</Note>

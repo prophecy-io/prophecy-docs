@@ -37,6 +37,8 @@ GitHub dependencies have the following parameters:
 | Sub Directory  | Path of the subdirectory in the repository that contains the dependency (if not in the root directory).                                                                                           |
 | Warn unpinned  | Whether to point to your repository without specifying any version, commit, or branch. Enabling this option may result in unexpected behavior if there are changes to your latest default branch. |
 
+To import from a private repository without committing a token to your project, store the token as an [environment variable](/data-analysis/development/studio/development-settings#environment-variables) and reference it in the repository URL, such as `https://{{ env_var('GIT_TOKEN') }}@github.com/my-org/my-package.git`.
+
 ### dbt Hub
 
 Packages in the [dbt Hub](https://hub.getdbt.com/) can be used to extend typical SQL functionality. If the package contains macros, you can use them via the [Macro](/data-analysis/gems/custom/macro) gem.

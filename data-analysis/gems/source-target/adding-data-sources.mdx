@@ -3,9 +3,9 @@ title: Add data sources
 description: Use Databox to quickly add tables and files to your pipeline
 ---
 
-import { WistiaVideo } from '/snippets/react/wistia-video.jsx';
+The easiest way to add data sources to your pipeline is through [Databox](/data-analysis/development/studio/studio#databox) in the Studio.
 
-The easiest way to add data sources to your pipeline is through [Databox](/data-analysis/development/studio/studio#databox) in the Studio. This method automatically configures the gem settings, so you can start using the data immediately without manually creating and configuring Source and Table gems.
+This method automatically configures gem settings, so you can start using the data immediately without manually creating and configuring Source and Table gems.
 
 ## Add data from Databox
 
@@ -14,7 +14,7 @@ Databox displays the tables and files available through [connections](/data-anal
 <Steps>
 <Step title="Open Databox">
 
-1. Open your pipeline in the [Studio](/data-analysis/development/studio/studio).
+1. Open your pipeline in [Studio](/data-analysis/development/studio/studio).
 1. Click **Databox** at the top right of the tab strip.
 1. Open **Connections** and browse to the connection that contains your data source.
 
@@ -61,7 +61,5 @@ If you need to create a gem manually, you can add Source, Target, or Table gems 
 1. Configure all settings manually, including selecting connections, defining paths, and setting up schemas.
 
 <Warning>
-  Creating gems from scratch requires you to configure all settings manually. This approach is more
-  time-consuming and error-prone than using Databox, which automatically applies the correct
-  configuration based on your existing connections.
+  Creating gems from scratch requires you to configure all settings manually. This approach is more time-consuming and error-prone than using Databox, which automatically applies the correct configuration based on your existing connections.
 </Warning>
