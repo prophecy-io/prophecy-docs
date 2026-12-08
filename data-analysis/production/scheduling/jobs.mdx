@@ -24,7 +24,7 @@ Jobs and [pipeline schedules](/data-analysis/production/scheduling/schedule-setu
 
 To create a job:
 
-1. In the left sidebar of the project, click **+ Add Entity** > **Job**.
+1. At the bottom of the [project browser](/data-analysis/development/studio/studio#project-browser), click **Add Entity** > **Job**. You can also open the project's **Home** tab and click **Add new** > **Job**.
 1. In the **Create Job** dialog, fill in the following fields.
 
    | Field | Description |
@@ -111,12 +111,16 @@ The following options control which dbt commands run:
 
 ## Deploy a job
 
-A job runs on its schedule only after it's deployed to its fabric. Jobs deploy when you [publish the project](/data-analysis/production/publication/publish-project#publish-and-deploy-a-project) and select the job's Databricks or Airflow fabric. You can deploy jobs and pipelines in the same publish.
+A job runs on its schedule only after it's deployed to its fabric. Jobs deploy when you [publish the project](/data-analysis/production/publication/publish-project#publish-and-deploy-a-project) and select the job's Databricks or Airflow fabric. This applies to projects that use any [Git storage model](/data-analysis/development/versioning/git-storage-model). You can deploy jobs and pipelines in the same publish.
 
 During publication, the schedule impact step lists the project's jobs:
 
 - If **Selective job deployment** is on in the project settings, pick the jobs to deploy.
 - If it's off, every job deploys.
+
+Each job shows **Latest** if it deploys with this version, or **Paused** if its schedule is paused.
+
+After Prophecy creates the new version, it validates the jobs before deploying them. If any job can't deploy, Prophecy deploys none of them and shows a message that starts with "Nothing was deployed." The new version is still created.
 
 If a job deployment fails, the publication logs open on the **Jobs** tab.
 

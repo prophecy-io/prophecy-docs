@@ -7,21 +7,36 @@ Versioning in Prophecy helps teams track changes, collaborate efficiently, and r
 
 ![Simple version menu](/data-analysis/development/versioning/img/simple-version.png)
 
+{/* TODO: Replace this screenshot with the version menu in the tab strip. */}
+
 ## Workflow
 
 The following sections describe the versioning workflow, where Prophecy creates a linear version history per project where you can audit changes, see collaborator activity, and revert to previous versions.
+
+The version controls are in the [tab strip](/data-analysis/development/studio/studio#save-and-publish-controls) at the top right of the Studio. In Enterprise Edition projects, the main button shows **Save to Draft** when your project has unsaved changes, and **Publish** when your changes are saved. In Free and Professional Edition projects, the main button is always **Share**. Click the arrow beside the button to open the version menu.
+
+When your project has unsaved changes, the top of the version menu shows a **Draft** label and when the project was last saved.
 
 ### Save to draft
 
 As you develop your project, Prophecy **automatically** preserves your changes. However, we recommend periodically saving your changes as drafts. To do so:
 
-1. Open the version menu in the Studio header.
-1. Click **Save to draft**.
+1. Open the version menu and click **Save to draft**. In Enterprise Edition projects, you can also click **Save to Draft** in the tab strip.
 1. Fill out the **Version description** to summarize the changes made since the last saved version, or let AI generate one for you.
 1. Review your changes in the **Changes since last saved** section.
 1. Click **Save**.
 
 Your changes are now saved as a draft.
+
+### Discard changes
+
+To discard all unsaved changes and return to your last saved draft:
+
+1. Open the version menu.
+1. Click **Discard changes**.
+1. In the **Discard changes?** dialog, click **Discard changes**.
+
+Discarding changes can't be undone.
 
 ### Publish a new version
 
@@ -31,16 +46,16 @@ When you're ready to use your project in production, you'll publish it. For an i
 
 Prophecy tracks different versions of your project that you save and publish. To access the version history:
 
-1. Open the version menu in the Studio header.
+1. Open the version menu.
 1. Click **Show version history**.
 
-The top level versions represent the published versions of the project. Expand each version to see the drafts that were saved for that version. Each version displays the author and time since the version was saved.
+The version history opens in the panel on the right side of the Studio. The top level versions represent the published versions of the project. Expand each version to see the drafts that were saved for that version. Each version displays the author and time since the version was saved.
 
 ### Restore previous version
 
 To restore a previous version:
 
-1. Open the version menu in the Studio header.
+1. Open the version menu.
 1. Click **Show version history**.
 1. Find the version you want to restore. (This can be a published version or a draft.)
 1. Hover the version and click **... > Restore this version**.
@@ -49,7 +64,7 @@ To restore a previous version:
 
 To publish a previous version:
 
-1. Open the version menu in the Studio header.
+1. Open the version menu.
 1. Click **Show version history**.
 1. Find the version you want to publish. (This can be a published version only—not a draft.)
 1. Hover the version and click **... > Publish**.

@@ -1,22 +1,22 @@
 ---
 title: Add data sources
-description: Use the Environment tab to quickly add tables and files to your pipeline
+description: Use Databox to quickly add tables and files to your pipeline
 ---
 
 import { WistiaVideo } from '/snippets/react/wistia-video.jsx';
 
-The easiest way to add data sources to your pipeline is through the **Environment** tab in the left sidebar. This method automatically configures the gem settings, so you can start using the data immediately without manually creating and configuring Source and Table gems.
+The easiest way to add data sources to your pipeline is through [Databox](/data-analysis/development/studio/studio#databox) in the Studio. This method automatically configures the gem settings, so you can start using the data immediately without manually creating and configuring Source and Table gems.
 
-## Add data from the Environment tab
+## Add data from Databox
 
-The Environment tab displays all tables and files available through [connections](/data-analysis/environment/connections/connections) defined in your attached fabric. You can browse by connection type or use the search bar to find specific datasets.
+Databox displays the tables and files available through [connections](/data-analysis/environment/connections/connections) defined in your attached fabric. You can browse connections or use the search bar to find specific datasets.
 
 <Steps>
-<Step title="Open the Environment tab">
+<Step title="Open Databox">
 
 1. Open your pipeline in the [Studio](/data-analysis/development/studio/studio).
-1. Click the **Environment** tab in the left sidebar.
-1. Expand the connection that contains your data source.
+1. Click **Databox** at the top right of the tab strip.
+1. Open **Connections** and browse to the connection that contains your data source.
 
 </Step>
 
@@ -25,17 +25,13 @@ The Environment tab displays all tables and files available through [connections
 You can add data to your pipeline using either method:
 
 - **Drag and drop**: Drag the table or file onto the canvas.
-- **Add button**: Hover over the table or file and click **Add**.
+- **Item actions**: Open the actions for the table or file and select **Add as Source**. For a table in your SQL warehouse, select **Add as Table**.
 
 </Step>
 
 </Steps>
 
-<Frame>
-
-<WistiaVideo mediaId="5mkx7k0nbi" />
-
-</Frame>
+{/* TODO: Replace this video, which shows the Environment tab. Previous video: 5mkx7k0nbi */}
 
 The gem appears on your canvas with all configuration settings already applied. The gem type depends on where your data is stored:
 
@@ -44,7 +40,7 @@ The gem appears on your canvas with all configuration settings already applied. 
 
 ## Modify gem configuration
 
-After adding a data source from the Environment tab, you can adjust any configuration settings:
+After adding a data source from Databox, you can adjust any configuration settings:
 
 1. Click the gem on the canvas to open its configuration panel.
 1. Modify location paths, schema definitions, format properties, or connection settings as needed.
@@ -66,6 +62,6 @@ If you need to create a gem manually, you can add Source, Target, or Table gems 
 
 <Warning>
   Creating gems from scratch requires you to configure all settings manually. This approach is more
-  time-consuming and error-prone than using the Environment tab, which automatically applies the
-  correct configuration based on your existing connections.
+  time-consuming and error-prone than using Databox, which automatically applies the correct
+  configuration based on your existing connections.
 </Warning>

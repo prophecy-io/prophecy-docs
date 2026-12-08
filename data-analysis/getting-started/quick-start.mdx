@@ -49,13 +49,13 @@ Prophecy will open your new project in [Studio](/data-analysis/development/studi
 1. Select the default fabric or your own fabric.
 2. Click **Save**.
 
-This attaches the project to the fabric. You can switch fabrics at any time by clicking the fabric selector in the project header.
+This attaches the project to the fabric. You can switch fabrics at any time from the fabric picker in [Databox](/data-analysis/development/studio/studio#databox).
 
 </Step>
 <Step title="Add a new pipeline">
 
-1. Minimize Agent chat to show the project landing page.
-1. On the project landing page, click **Create Pipeline**.
+1. Open the project's **Home** tab.
+1. Click **Add new** > **Pipeline**.
 1. For the **Pipeline Name**, enter `patient_analytics`.
 1. Leave the default **Directory Path** of `pipelines`. Prophecy saves your compiled pipeline code in this folder of the project repository.
 1. Click **Create**.
@@ -110,15 +110,11 @@ To materialize the seed data into the SQL warehouse, run the pipeline once. To d
 </Step>
 <Step title="Reindex your connection">
 
-Prophecy should automatically index the table when you save the seed. This allows the Agent to discover and use the seed data. If you have trouble finding the table in later steps, you can also manually reindex the [knowledge graph](/data-analysis/ai/knowledge-graph/knowledge-graph).
+Prophecy should automatically index the table when you save the seed. This allows the Agent to discover and use the seed data. If you have trouble finding the table in later steps, you can also [manually trigger indexing](/data-analysis/ai/knowledge-graph/indexer#manually-trigger-indexing) of the [knowledge graph](/data-analysis/ai/knowledge-graph/knowledge-graph).
 
-1. Open the **Environment** tab in the left sidebar.
-1. Below your connections, you'll see a **Missing Tables?** callout.
-1. Click **Refresh** to trigger the knowledge graph indexer.
+{/* TODO: The Missing Tables? Refresh steps were removed because the Environment tab no longer exists in the current Studio layout. Confirm whether there is a project-level way to trigger indexing. */}
 
-You'll see a progress bar in the callout indicating the indexer is running. Once it's complete, the callout will disappear.
-
-<Check>Verify the table was indexed by checking the **Environment** tab in the left sidebar.</Check>
+<Check>Verify that the table appears in [Databox](/data-analysis/development/studio/studio#databox).</Check>
 
 </Step>
 </Steps>
@@ -162,8 +158,8 @@ The Agent returns:
 1. Close the preview dialog to return to the chat.
 
 <Note>
-  If the Agent doesn't find your table, verify that the table was indexed by checking the
-  **Environment** tab in the left sidebar. Additionally, if you have other patient data in your
+  If the Agent doesn't find your table, verify that the table appears in
+  [Databox](/data-analysis/development/studio/studio#databox). Additionally, if you have other patient data in your
   warehouse, the Agent may return other datasets that match your query instead.
 </Note>
 

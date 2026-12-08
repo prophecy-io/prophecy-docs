@@ -5,7 +5,7 @@ description: Understand drafts, published versions, deployments, and fabrics in 
 
 Publication lets you create versioned releases of a project and deploy those releases to development, staging, or production environments.
 
-Publication applies only to SQL projects that use Simple Version Control. Projects that use standard Git workflows manage releases through Git instead.
+Publication applies to SQL projects that use any [Git storage model](/data-analysis/development/versioning/git-storage-model). In projects that use the simple Git storage model, you save drafts and publish them. In projects that use the normal or fork per user Git storage model, you commit and merge your changes into the main branch, and then publish the latest commit on the main branch.
 
 ## Publication workflow
 
@@ -13,7 +13,7 @@ Projects move through three lifecycle stages:
 
 | Stage | Purpose |
 |---------|---------|
-| Save a draft | Save work in progress |
+| Save a draft, or commit and merge | Save work in progress |
 | Publish a version | Create a reusable project release |
 | Deploy | Make that release available in an environment, such as Dev, Staging, or Prod |
 

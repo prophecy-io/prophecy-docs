@@ -3,7 +3,7 @@ title: Publish and deploy projects
 description: Publish SQL projects and deploy them to fabrics
 ---
 
-Use publication controls in Prophecy Studio to save drafts, create versioned releases, and deploy those releases to fabrics.
+Use publication controls in Prophecy Studio to save or commit your changes, create versioned releases, and deploy those releases to fabrics.
 
 For an overview of drafts, published versions, deployments, and fabrics, see [Publication concepts](/data-analysis/production/publication/publication-concepts).
 
@@ -26,15 +26,17 @@ A release represents a versioned snapshot of your project. Deployments determine
 
 ## Publication controls
 
-The publication controls in the SQL IDE change based on the current project state.
+The publication controls are in the [tab strip](/data-analysis/development/studio/studio#save-and-publish-controls) at the top right of the SQL IDE. The main button label changes based on the current project state and the project's [Git storage model](/data-analysis/development/versioning/git-storage-model). Click the arrow beside the button for more actions.
 
 ### Button labels
 
-| Button label | Meaning |
-| --- | --- |
-| Save to Draft | The project contains unsaved changes that must be saved before publication. |
-| Publish | The project is ready to publish. |
-| Share | Professional Edition sharing flow. |
+| Button label | Git storage model | Meaning |
+| --- | --- | --- |
+| Save to Draft | Simple | The project contains unsaved changes that must be saved before publication. |
+| Commit | Normal or fork per user | The branch has uncommitted changes. |
+| Sync | Normal or fork per user | All changes are committed, but the branch still needs to pull from or merge into the main branch. |
+| Publish | Any | The project is ready to publish. |
+| Share | Not applicable | Professional Edition sharing flow. |
 
 <Accordion title="When publication controls do not appear">
 
@@ -44,7 +46,6 @@ Prophecy hides publication controls when:
 - The project is in shared project mode
 - The project is in replay mode
 - The project is in historical mode
-- Simple Version Control is not enabled for the project
 
 </Accordion>
 
@@ -58,12 +59,14 @@ Under certain conditions, publication controls are disabled.
 | Code generation in progress | "Please wait for code generation to finish" |
 | Project is read-only or locked | "Publish is disabled in read-only view" |
 | Agent is in read-only mode | No tooltip |
+| User is not a project admin (normal or fork per user Git storage model) | "Only project admins can publish a new version" |
+| Prophecy is checking the branch against the main branch | "Checking whether `<branch>` is in sync with `<main>`..." |
 
 </Accordion>
 
 ## Save draft changes
 
-If your project contains unsaved changes, the publication control displays **Save to Draft**.
+In projects that use the simple Git storage model, if your project contains unsaved changes, the publication control displays **Save to Draft**.
 
 To save draft changes:
 
@@ -71,22 +74,48 @@ To save draft changes:
 2. Review the draft changes.
 3. Save the draft.
 
-Saving a draft stores the latest project changes without publishing or deploying the project.
+Saving a draft stores the latest project changes without publishing or deploying the project. To learn more, see [Version control](/data-analysis/development/versioning/version-control).
+
+## Commit and sync changes
+
+In projects that use the normal or fork per user Git storage model, you commit your changes on a branch and merge them into the main branch before you publish.
+
+- When your branch has uncommitted changes, the publication control displays **Commit**. Click **Commit** to open the commit flow, where you commit your changes, pull changes from the main branch, and merge your branch into the main branch. If pull requests are enabled for the project, the last step opens a pull request instead of merging.
+- When your changes are committed but your branch isn't in sync with the main branch, the publication control displays **Sync**. Click **Sync** to continue the commit flow at the next pending step.
+
+Click the arrow beside the button for more actions:
+
+- **Commit changes**
+- **Discard changes**
+- **Publish new version**
+- **Checkout branch**
+- **Sync branch**
+- **Squash and rebase**
+- **Delete branch**
+
+The commit flow ends when your branch is merged into the main branch. You then release and deploy the project with **Publish**, as described in the next section.
+
+If you click **Publish new version** while your branch has changes that aren't merged into the main branch, Prophecy opens the commit flow first. After your branch is merged into the main branch, the **Publish Version** drawer opens automatically.
 
 ## Publish and deploy a project
 
-After you save your latest draft changes, the publication control displays **Publish**.
+After you save or merge your latest changes, the publication control displays **Publish**. Click **Publish** to open the **Publish Version** drawer. In Free and Professional Edition projects, click the arrow beside **Share** and select **Publish new version** instead.
+
+If the project has pipeline schedules that the publish affects, or [jobs](/data-analysis/production/scheduling/jobs) to deploy, the drawer has two steps: **Review Version Changes** and **Review Schedule Impact and Deploy**. Otherwise, all of the settings appear on one page.
 
 To publish a project version:
 
 1. Click **Publish**.
-2. Review the version details.
-3. Review the changes included in the version.
-4. Enter or edit the version number.
-5. Add a version description.
-6. Optional: Select one or more fabrics for deployment.
-7. Optional: Select a project parameter set.
-8. Click **Publish**.
+2. Review the **Version details**.
+3. Enter or select the **Version number**.
+4. Add a **Description**, or click **Ask AI** to generate one.
+5. Review the **Changes that will be published**.
+6. Optional: In **Select the fabric(s) to publish**, select one or more fabrics for deployment.
+7. Optional: In **Choose Project Parameter Set**, select a project parameter set.
+8. If the drawer shows **Schedule impact**, review the schedules and jobs that the publish affects.
+9. Click **Publish**.
+
+In projects that use the normal or fork per user Git storage model, Prophecy publishes the latest commit on the main branch, regardless of the branch you're working on, and tags that commit with the version number. If the latest commit on the main branch is already a published version, **Publish** redeploys that version instead, and you can't edit the version details.
 
 <Note>
 If any pipelines are marked as draft, their in-progress changes aren't included in this version — they ship unchanged (or are left out entirely, if never published before). The changes list shows them with a **Draft - Held** label, along with any business apps built on them, and a summary line reports how many pipelines were held back. To include a pipeline's latest changes in this publish, remove its draft status first. See [Draft pipelines](/data-analysis/production/publication/publication-concepts#draft-pipelines).
@@ -118,6 +147,23 @@ If your production fabric uses Databricks connections, consider using a service 
 
 </Accordion>
 
+### Schedule impact
+
+The **Schedule impact** section lists the pipeline schedules on the selected fabrics, grouped by pipeline, and shows which version each schedule runs after the publish:
+
+| Label | Meaning |
+| --- | --- |
+| Latest | The schedule runs the version you're publishing. |
+| `Version_<n>` → Latest | The schedule moves from version `<n>` to the version you're publishing. |
+| `Version_<n>` · pinned | The schedule is [locked](/data-analysis/production/scheduling/schedule-setup#lock-a-schedule-to-a-version) to version `<n>` and keeps running it. |
+| Disabled | The schedule is disabled. |
+
+Clear the checkbox next to a schedule to leave it unchanged by this publish. If no schedules are affected, the section shows "No schedules will be impacted by this publish."
+
+If the project has jobs, the section also lists the jobs to deploy. See [Deploy a job](/data-analysis/production/scheduling/jobs#deploy-a-job).
+
+### Deployment
+
 During deployment, Prophecy:
 
 - Builds the project in the selected fabric.
@@ -136,9 +182,14 @@ Prophecy validates the project before publication.
 | --- | --- |
 | Compilation errors | "Cannot publish: Please fix all compilation errors first" |
 | Invalid version number | "Please enter a valid version number" |
+| Version number already used | "Version `<n>` already exists. Enter a different version number." |
 | Missing description | "Please add a description to publish the version" |
 | No fabric selected | "Please select at least one fabric to publish" |
-| No deployment changes | "Please update fabric(s) or parameter set to publish" |
+| No deployment changes | "Please update fabric(s), parameter set or schedule impact to publish" |
+| Schedule impact is loading | "Loading schedule impact..." |
+| Schedule impact can't load | "Could not load which schedules this publish will affect" |
+| Schedule issues | "Resolve the schedule issues below before publishing" |
+| No commits on the main branch (normal or fork per user Git storage model) | "`<main>` has no commits to publish." |
 
 </Accordion>
 
@@ -194,9 +245,8 @@ Users cannot modify shared projects directly. To make changes, users must clone 
 
 To share a project:
 
-1. Click the arrow next to **Save to Draft** or **Publish**.
-2. Select **Share project**.
-3. Share the project by:
+1. Click **Share** in the tab strip.
+2. Share the project by:
    - entering an email address,
    - or copying the share link.
 

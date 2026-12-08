@@ -12,14 +12,43 @@ section and the multi-table extraction section below relate to each other, and a
 ("Review and update schema") and the knowledge-graph indexing section at the bottom should describe
 multi-table output. Do not ship without resolving this. TODO TODO TODO */}
 
-When you upload a file to the Agent chat, you can choose one of two options:
+You can upload files by dropping them on the pipeline canvas or the Agent chat, or by clicking the **paperclip** icon in the chat. Depending on your Prophecy deployment and the fabric attached to your project, Prophecy either uploads the file to [Databox](/data-analysis/development/studio/studio#databox) or asks how you want to use the file.
+
+## Upload files to Databox
+
+When uploads go to Databox, Prophecy adds the file to your files in Databox without asking how to use it. You can upload several files at once.
+
+{/* TODO: The code allows larger files for Databox uploads than the 300 MB limit stated below. Confirm the limit with engineering. */}
+
+### Upload to the canvas
+
+When you drop files on the pipeline canvas, an upload panel at the bottom of the canvas shows the progress of each file. When a file finishes, the panel shows that it was uploaded. Click the `...` menu next to the file to choose what to do with it:
+
+- **Add as Source**: Add a Source gem that reads the file to the open pipeline. If no pipeline is open, choose **Create a new pipeline** or **Add to an existing pipeline**, then click **Add File**.
+- **Extract tables**: For PDF files, extract tables from the document. This option appears in place of **Add as Source**.
+- **Preview file**: Open the file in a project tab.
+- **Delete file**: Delete the file from Databox.
+
+**Add as Source** appears only for file formats your fabric can read.
+
+### Upload to the chat
+
+When you drop a file on the chat or attach it with the **paperclip** icon, Prophecy uploads the file to Databox and attaches it to your prompt. The Agent uses the file with your next prompt. To remove the file before you send the prompt, remove it from the message box.
+
+### Use uploaded files later
+
+Uploaded files stay in Databox. To add an uploaded file to a pipeline later, open **Databox** and drag the file onto the canvas or use **Add as Source**. See [Add data sources](/data-analysis/gems/source-target/adding-data-sources).
+
+## Choose how to use an uploaded file
+
+If Prophecy asks how to use the file when you upload it to the Agent chat, you can choose one of two options:
 
 | Option | Use when |
 |--------|----------|
 | **Process as Table** | Convert the file into a table in your SQL warehouse so the Agent can use it in data pipelines and transformations. |
 | **Attach as Reference** | Keep the file in its original format so the Agent can use it as chat context, documentation, or reference material. |
 
-The remainder of this page describes **Process as Table** uploads.
+The following sections describe **Process as Table** uploads.
 
 When you choose **Process as Table**, Prophecy uploads the file to the SQL warehouse configured in your fabric and converts it into a structured table that the Agent can read and use in transformations.
 
@@ -43,7 +72,7 @@ You can upload the following file formats:
 </Accordion>
 </AccordionGroup>
 
-## Upload a file
+## Upload a file as a table
 
 <Steps>
 <Step title="Start the upload">
@@ -115,10 +144,8 @@ The file is converted to a table in your SQL warehouse.
 
 For the Agent to discover the table, you need to add it to the knowledge graph.
 
-After uploading a file, the [knowledge graph indexer](/data-analysis/ai/knowledge-graph/indexer) will automatically index the table. However, you can also manually reindex the knowledge graph, in case something goes wrong.
+After uploading a file, the [knowledge graph indexer](/data-analysis/ai/knowledge-graph/indexer) will automatically index the table. However, you can also [manually trigger indexing](/data-analysis/ai/knowledge-graph/indexer#manually-trigger-indexing), in case something goes wrong.
 
-1. Open the **Environment** tab in the left sidebar.
-1. Below your connections, locate the **Missing Tables?** callout.
-1. Click **Refresh** to trigger the knowledge graph indexer.
+{/* TODO: The Missing Tables? Refresh steps were removed because the Environment tab no longer exists in the current Studio layout. Confirm whether there is a project-level way to trigger indexing. */}
 
 Once indexed, the Agent can reference the table using `@` mentions or discover it through natural language queries. The Agent will use the [Table gem](/data-analysis/gems/source-target/table) to read the file into your pipeline.
