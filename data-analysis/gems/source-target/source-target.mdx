@@ -38,3 +38,21 @@ Prophecy supports the following data formats:
 - Files from external systems. These are accessed with Source and Target gems.
 
 To use external systems, you need to set up corresponding [connections](/data-analysis/environment/connections/connections).
+
+## Refresh source schemas
+
+Use **Refresh Source Schemas** to re-infer the schemas of many source gems at once, instead of opening each gem and clicking **Infer Schema**. This is useful after a change in your warehouse or source systems, or after you transpile a project with many sources. The list includes Source gems and Table gems that read project tables.
+
+To refresh source schemas:
+
+1. Open the refresh dialog from one of these menus:
+   - The project **⋯** menu, which selects every source gem in the project.
+   - The pipeline **⋮** menu, which selects the source gems in the open pipeline.
+1. In the **Refresh Source Schemas** dialog, review the source gems, grouped by pipeline. Use search or select all to change the selection.
+1. Click **Refresh (N)**, where N is the number of selected gems.
+
+A progress panel shows how many gems are done in each pipeline. Prophecy saves each pipeline's schemas as soon as that pipeline finishes, including pipelines that aren't open. To stop the refresh, click **Cancel remaining (N)** and confirm. Gems that already finished keep their new schemas.
+
+When the refresh ends, a message summarizes which gems refreshed and which failed or were skipped. Click **Details** to see the reason for each gem that didn't refresh.
+
+You need a connection to a fabric to refresh source schemas. The option isn't available in read-only projects or in historical views, and only one refresh can run at a time. If the project has unsaved changes, Prophecy doesn't save the refreshed schemas.
