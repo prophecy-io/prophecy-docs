@@ -9,17 +9,16 @@ Prophecy enhances pipeline readability and comprehension through several annotat
 - **Canvas annotations:** Add free-form text annotations directly on the pipeline canvas, highlighting key steps, providing explanations, or documenting assumptions.
 - **Gem labels and icons:** Labels and icons on each gem allow users to visually categorize and identify pipeline components, improving overall pipeline clarity and organization.
 
-In many cases, pipelines can become quite large to accommodate complex transformation requirements. Learn how to add canvas annotations in the following sections.
-
 ## Add an annotation
 
-To add an annotation to a pipeline:
+To add an annotation to a gem or pipeline:
 
 1. Open a pipeline in a project.
 1. Click on the annotate button in the bottom left corner of the canvas.
 1. Drag the text box to your desired location in the canvas.
 1. Add your own text or image to the annotation.
 1. Format the text using the formatting toolbar. See [Format an annotation](#format-an-annotation).
+1. If desired, attach the annotation to a gem.
 
 ## Format an annotation
 
@@ -29,19 +28,19 @@ To format selected text, use the formatting toolbar while you edit the annotatio
 
 | Control | Description |
 | ------- | ----------- |
-| **Text style** | Set the **Size**, **Text color**, and **Highlight** of the selected words. Click **Clear** to remove all three from the selection. |
-| **Align** | Align the selected lines left, center, or right. Lists and quotes keep the annotation's alignment. |
+| **Text style** | Apply formatting such as size, text, alignment, and color to texts. You can also add links and images to the text. |
+| **Link to gem** | To link an annotation to a gem, click the gem selector in the formatting toolbar. In the Link to Gem menu, select one or more gems. Linked annotations move with their gems when you reposition them. To remove all links, click **Clear**. |
 
 To format the annotation's box, click the **⋮** menu (**Format annotation**) and set:
 
 | Setting | Description |
 | ------- | ----------- |
-| **Background** | The background color of the annotation. |
-| **Border** | The border style, **None**, **Solid**, or **Dashed**, and its color. |
+| **Background** | Change the background color of the annotation. |
+| **Border** | Change the border style(**None**, **Solid**, or **Dashed**) and its color. |
 
-Click **Reset** to remove the box formatting.
+Click **Reset** to remove box formatting.
 
-Prophecy saves the formatting with the pipeline, so it's included when you commit your changes.
+Prophecy saves the formatting with the pipeline; formatting is included when you commit your changes.
 
 ## Example
 
@@ -52,4 +51,4 @@ Let's say you have a pipeline that ingests customer data, cleans it, and then ap
 - Mark next to a Macro gem: `Using imported dbt Pivot macro`
 - Add an annotation near the last node saying: `Writing transformed data to Databricks catalog`
 
-This helps your team quickly grasp what each part of the pipeline does without digging into the details of every transformation.
+This helps your team quickly grasp the function of a pipeline section without opening gems.
