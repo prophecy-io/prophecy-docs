@@ -200,11 +200,15 @@ Prophecy ignores parameters that don't match the provider and logs a warning. Fo
 
 Prophecy calculates the cost of each turn from the name in `model`, using built-in prices for OpenAI model IDs such as `gpt-6.1-sol`. If `model` isn't an OpenAI model ID, Prophecy has no price for it and refuses every turn. The Agent shows a "Model pricing not configured" error. This applies to:
 
-- Azure OpenAI and Microsoft Foundry deployment names
+- Azure OpenAI and Microsoft Foundry deployment names, unless the name matches an OpenAI model ID
 - Fine-tuned models
 - Models behind other OpenAI-compatible endpoints
 
-To set a price, add the model name to the `CODEX_PRICE_TABLE` environment variable on the sandbox. You set this variable on the sandbox, not in Copilot settings. Prices are in USD per 1 million tokens:
+To set a price, add the model name to a price table in the `CODEX_PRICE_TABLE` environment variable on the sandbox. You set this variable in the sandbox configuration, not in Copilot settings.
+
+### Write the price table
+
+The price table maps each model name to its prices, in USD per 1 million tokens:
 
 ```json
 {
@@ -223,7 +227,34 @@ To set a price, add the model name to the `CODEX_PRICE_TABLE` environment variab
 | `cached_input` | Price per 1M cached input tokens. Defaults to the `input` price. Optional. |
 | `cache_write`  | Price per 1M tokens written to the cache. Defaults to the `input` price. Optional. |
 
-Use the prices from your agreement with your provider. If the table includes any other key, the sandbox rejects the whole table at startup.
+Use the prices from your agreement with your provider. Any other key makes the table invalid.
+
+### Add the price table to the sandbox
+
+1. Go to **Settings > Admin > Config**.
+1. Open the `sandboxConfig` editor.
+1. In `sandboxEnvironmentVariables`, add `CODEX_PRICE_TABLE`. Its value is the price table as a single string, with each inner quote escaped as `\"`:
+
+   ```json
+   "sandboxEnvironmentVariables": {
+     "CODEX_PRICE_TABLE": "{\"YOUR_MODEL_NAME\": {\"input\": 2.00, \"output\": 10.00}}"
+   }
+   ```
+
+1. Save the configuration.
+1. Reload Prophecy in your browser.
+
+You don't need to restart anything. Prophecy replaces idle sandboxes right away, and replaces sandboxes in use after their last user leaves.
+
+<Warning>
+  Saving replaces the whole `sandboxEnvironmentVariables` map. Keep any entries that are already there, and add `CODEX_PRICE_TABLE` alongside them.
+</Warning>
+
+<Warning>
+  If `CODEX_PRICE_TABLE` isn't valid JSON or has an unknown key, the Agent fails to start for every chat, including chats that use Claude. The sandbox still shows as healthy, so the error appears only in the logs of the `sql-sql-*` pods. If the Agent stops working after you change the price table, check those logs.
+</Warning>
+
+You can also update the sandbox configuration with the API: `POST /featureConfig?configType=sandbox`. The request also replaces the whole map.
 
 ## Limit the cost of a chat
 

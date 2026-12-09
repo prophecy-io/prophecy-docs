@@ -1,0 +1,88 @@
+---
+title: Previous Studio layout
+description: Find Studio controls in Enterprise deployments that use the previous layout with a header and footer
+---
+
+{/* TODO: Remove this page, its docs.json entry, and the Note in studio.mdx once every deployment uses the unified layout (check prophecy.ui.unifiedLayout.enabled at v5.0.0). Add a redirect to /data-analysis/development/studio/studio. */}
+
+Some Enterprise Edition deployments use the previous Studio layout, which has a header above the canvas, a footer below it, and a left sidebar with Agent chat and the project browser. Your Prophecy administrator controls which layout your deployment uses. If your Studio has no header or footer, see [Studio interface](/data-analysis/development/studio/studio) instead.
+
+This page maps each control in the current layout to its location in the previous layout, then describes the areas of the previous layout. Unless a step names a location, the procedures elsewhere in the documentation work the same way in both layouts.
+
+## Where to find controls
+
+| Task | Current layout | Previous layout |
+| --- | --- | --- |
+| Open project parameters, settings, dependencies, and metadata | Project `...` menu beside the project name, above Agent chat | Project settings `...` menu beside the project name in the header |
+| Open the project landing page | **Home** tab | Click the project name in the header |
+| Create an entity | **Add new** on the **Home** tab, or **Add Entity** in the project browser | **+ Add Entity** in the left sidebar |
+| Switch the project parameter set | Active parameter set beside the project name | Folder icon in the header, labeled **default** by default |
+| Browse data and add it to the canvas | **Databox** in the tab strip | **Environment** tab in the left sidebar |
+| Connect to or switch fabrics | Fabric picker in **Databox** | Fabric status icon in the header |
+| Save drafts, publish, and view version history (simple Git storage model) | Save and publish button and its menu in the tab strip | Version menu in the header |
+| Commit, merge, and deploy (normal or fork per user Git storage model) | **Commit**, **Sync**, or **Publish** button in the tab strip | Git workflow in the footer |
+| Switch to the Code view or Docs view | **More options** menu at the top right of the canvas | Doc-Visual-Code toggle in the header |
+| Schedule, rename, duplicate, or delete a pipeline | **More options** menu at the top right of the canvas | `...` menu in the pipeline subheader |
+| View problems and runtime logs | Diagnostics button at the bottom left of the canvas | **Problems** panel and **Runtime Logs** in the footer |
+| Compile manually | **Compile** beside the diagnostics button | **Compile** in the footer |
+| Take over a locked project | Lock banner at the bottom of the canvas | **Take Over** in the canvas footer |
+| Open a gem's input and output ports | **Ports** at the top of the gem | **Input** or **Output** tab under **Ports**, on the left of the gem |
+| Change where chat and the project browser appear | **Show chat** in development settings | **Use Original Project Browser Layout** in development settings |
+
+## Left sidebar
+
+The left sidebar holds Agent chat and the project browser.
+
+When you open a project, Prophecy opens the last saved state of the project when one is available. If there is no saved state, Prophecy opens a project landing page where you can open existing entities or create new ones. New projects without entities open with Agent chat maximized when AI is enabled. You can minimize the chat to show the landing page.
+
+To reverse the positions of Agent chat and the project browser, turn on **Use Original Project Browser Layout** in [development settings](/data-analysis/development/studio/development-settings).
+
+### Environment tab
+
+The **Environment** tab in the project browser lets you access data from the [connections](/data-analysis/environment/connections/connections) in your attached fabric. You can:
+
+- Browse or search for available datasets.
+- Drag datasets directly onto the visual canvas.
+- Add new connections to the attached fabric.
+
+To add a table or file to your pipeline from the **Environment** tab:
+
+1. Click the **Environment** tab in the left sidebar.
+1. Expand the connection that contains your data source.
+1. Drag the table or file onto the canvas, or hover over it and click **Add**.
+
+Prophecy creates a Source or Table gem with the configuration already set. To learn more, see [Add data sources](/data-analysis/gems/source-target/adding-data-sources).
+
+### Refresh missing tables
+
+If a table doesn't appear in the **Environment** tab, you can trigger the [knowledge graph indexer](/data-analysis/ai/knowledge-graph/indexer) from your project:
+
+1. Attach the fabric you want to index.
+1. Open the **Environment** tab in the left sidebar.
+1. Locate the **Missing Tables?** callout below your connections.
+1. Click **Refresh**.
+
+A progress bar in the callout shows that the indexer is running. When indexing is complete, the callout disappears.
+
+## Header
+
+The Studio header includes the following elements:
+
+- **Project settings menu**: The `...` menu beside the project name. Use it to access project settings, parameters, dependencies, and metadata, to clone or delete the project, to export compiled code, and to view the project's version history and details.
+- **Parameters**: The folder icon that shows the active project parameter set. Click it to access [project and pipeline parameters](/data-analysis/development/parameters/parameters).
+- **Doc-Visual-Code toggle**: Switch between the Visual view, the Code view of your compiled pipeline, and the **Docs** view of [generated documentation](/data-analysis/ai/agent/documentation/documentation).
+- **Fabric status**: A green dot when you're connected to a fabric, and gray when you're not. Click the icon to connect to or disconnect from a fabric.
+- **Version menu**: In projects that use the [simple Git storage model](/data-analysis/development/versioning/git-storage-model), use this menu to save drafts, publish the project, and view version history.
+
+### Pipeline subheader
+
+Below the header, the pipeline subheader lets you switch between pipeline and analysis tabs. The pipeline `...` menu in the subheader lets you schedule the pipeline, open pipeline parameters, [rename, duplicate, or delete the pipeline](/data-analysis/development/pipelines/data-analysis-pipelines), and open the [SQL shell](/data-analysis/development/studio/sql-shell).
+
+## Footer
+
+The Studio footer includes the following elements:
+
+- **Problems**: Issues and errors in your pipeline that need attention, with feedback on what to fix.
+- **Runtime Logs**: [Runtime logs](/data-analysis/development/runs/runtime-logs) for your pipeline executions.
+- **Compile**: Appears when you [enable manual compilation](/data-analysis/development/studio/development-settings#enable-manual-compilation).
+- **Git workflow**: In projects that use the normal or fork per user [Git storage model](/data-analysis/development/versioning/git-storage-model), open the Git workflow to commit, merge, and deploy the project.

@@ -6,6 +6,14 @@ description: 'Learn how to work with AI chat in Prophecy projects, including man
 
 Prophecy's Agent lets you build and modify pipelines, analyses, and other project entities using natural language.
 
+## Where chat appears
+
+Chat appears in the [left column of the Studio](/data-analysis/development/studio/studio#left-column) and stays open while you work, including while a gem is open on the canvas. When you open a gem, Prophecy adds it to the chat context so the Agent knows which gem you're editing.
+
+To collapse the left column, click **Hide chat** (**\<\<**). To remove chat from the layout, turn off **Show chat** in [development settings](/data-analysis/development/studio/development-settings#show-chat).
+
+If AI is not enabled for your team, the chat panel stays visible but you can't send prompts. The panel shows the message "Unlock Prophecy AI to build pipelines and generate insights through conversation. Ask your admin for access." To learn how admins control AI features for a team, see [AI settings](/administration/management/teams/settings/ai).
+
 ## What you can do with the Agent
 
 You can use the Agent to:
@@ -69,11 +77,13 @@ You can reference:
 
 - pipelines.
 
-- models.
-
 - analyses.
 
 - project assets.
+
+- tables.
+
+- functions.
 
 Referencing entities gives the Agent additional project context and helps it understand which assets you want to modify or discuss.
 
@@ -85,7 +95,7 @@ AI chat supports multiple conversations within the same project.
 
 ### View chat history
 
-Use the **Show history** button at the top of the chat window to view previous conversations.
+Click the **Chat History** icon above the chat panel, next to the project name, to view previous conversations.
 
 The currently active chat is labeled **Current**.
 
@@ -96,9 +106,11 @@ From chat history, you can:
 - delete chats.
 - [copy session details](/data-analysis/ai/agent/chat/export).
 
+The rename, copy, and delete icons appear when you hover over a chat.
+
 ### Start a new chat
 
-Use **New chat** to begin a separate conversation.
+Click the **Add New Chat** icon above the chat panel to begin a separate conversation. This icon is unavailable while the current chat is empty.
 
 Starting a new chat does not remove existing project entities.
 
@@ -110,19 +122,11 @@ When starting a new chat, the Agent may reference existing project entities and 
 
 ### Rename chats
 
-You can rename chats from:
-
-- the chat header.
-
-- the chat history panel.
-
 To rename a chat:
 
-1. Click the chat name.
-
-2. Enter a new name.
-
-3. Save the updated name.
+1. Open chat history.
+2. Hover over the chat and click the **Rename conversation** (pencil) icon.
+3. Enter a new name, then press Enter or click outside the field to save it.
 
 Use descriptive names to organize project conversations.
 
