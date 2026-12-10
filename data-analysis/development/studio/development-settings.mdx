@@ -68,6 +68,8 @@ Many pipeline transformations are compiled into models under the hood. If you ar
 
 To view the dbt models created in the backend for pipelines in SQL projects, click the **Show Models** toggle.
 
+When the project's [backend language](#backend-language) is Python, models can't run. The **Show Models** toggle is hidden, and Prophecy hides models throughout the project, including in the project browser, search, and the **Model** option when you add an entity. Your saved **Show Models** setting is kept, so models reappear if you switch the backend language back to SQL.
+
 ## Show packages
 
 To show all packages in the project browser, click the **Show Packages** toggle.
