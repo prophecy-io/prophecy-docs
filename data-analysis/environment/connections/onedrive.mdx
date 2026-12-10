@@ -7,7 +7,12 @@ Microsoft OneDrive is a cloud-based file storage service that allows teams to st
 
 ## Prerequisites
 
-To connect Prophecy to OneDrive, your Microsoft administrator must first [register Prophecy as an application](https://learn.microsoft.com/en-us/graph/auth/auth-concepts#register-the-application) in Microsoft Entra ID. This registration provides the Client ID and Client Secret needed to authenticate Prophecy with Microsoft APIs.
+The setup depends on the identity the connection uses to authenticate:
+
+- **User**: Each person signs in with their own Microsoft account and works with their own OneDrive. A cluster admin must first add a [Microsoft Entra ID app registration](/administration/management/cluster-admin-settings/oauth-setup#microsoft-entra-id) in Prophecy.
+- **Service Principal**: The connection authenticates as a Microsoft Entra app and works with the OneDrive of the user named in **User Principal Name**. Complete the setup in the rest of this section.
+
+To connect Prophecy to OneDrive with a service principal, your Microsoft administrator must first [register Prophecy as an application](https://learn.microsoft.com/en-us/graph/auth/auth-concepts#register-the-application) in Microsoft Entra ID. This registration provides the Client ID and Client Secret needed to authenticate Prophecy with Microsoft APIs.
 
 As part of the setup, the following application-level permission must be granted to the registered app:
 
@@ -28,11 +33,23 @@ The table below outlines whether the connection supports certain Prophecy featur
 
 ## Connection parameters
 
-To create a connection with OneDrive, enter the following parameters. You can find the Tenant ID, Client ID, and Client Secret in your Microsoft Entra app.
+To create a connection with OneDrive, enter a **Connection Name** to identify your connection. Then, under **Pipeline Development and Scheduled Execution**, select the identity the connection uses: **User** or **Service Principal**. New connections start on **User**.
+
+### User
+
+With **User**, each person who uses the connection authenticates with their own Microsoft account and works with their own OneDrive.
+
+1. Under **OAuth App Registration**, select a Microsoft Entra ID app registration.
+1. Click **OAuth Login** and sign in with your Microsoft account.
+
+You must select an app registration before you can sign in.
+
+### Service Principal
+
+With **Service Principal**, enter the following parameters. You can find the Tenant ID, Client ID, and Client Secret in your Microsoft Entra app.
 
 | Parameter                                                                     | Description                                                                                               |
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Connection Name                                                               | Name to identify your connection                                                                          |
 | Tenant ID                                                                     | Your Microsoft Entra [tenant ID](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant) |
 | Client ID                                                                     | Your Microsoft Entra app Client ID                                                                        |
 | Client Secret ([Secret required](/data-analysis/environment/secrets/secrets)) | Your Microsoft Entra app Client Secret                                                                    |
@@ -40,7 +57,13 @@ To create a connection with OneDrive, enter the following parameters. You can fi
 
 ## Sharing connections within teams
 
-Connections in Prophecy are stored within [fabrics](/data-analysis/environment/fabrics/prophecy-fabrics), which are assigned to specific teams. Once a OneDrive connection is added to a fabric, all team members who have access to the fabric can use the connection in their projects. No additional authentication is required—team members automatically inherit the access and permissions of the stored connection credentials.
+Connections in Prophecy are stored within [fabrics](/data-analysis/environment/fabrics/prophecy-fabrics), which are assigned to specific teams. Once a OneDrive connection is added to a fabric, all team members who have access to the fabric can use the connection in their projects. How they authenticate depends on the connection's identity.
+
+With **User**, each team member signs in once with their own Microsoft account and works with their own OneDrive. Scheduled runs and file arrival triggers act as the person who published the project. That person must sign in to Prophecy periodically to keep the connection authenticated. Otherwise, scheduled pipelines fail.
+
+If Microsoft revokes or expires a saved sign-in, Prophecy prompts you to sign in again when you browse the connection, test it, or add one of its files to a pipeline.
+
+With **Service Principal**, no additional authentication is required—team members automatically inherit the access and permissions of the stored connection credentials.
 
 <Warning>
 Be mindful of the access level granted by the stored credentials. Anyone on the team will have the same permissions—including access to sensitive data if allowed.
