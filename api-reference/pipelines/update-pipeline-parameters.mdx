@@ -7,3 +7,19 @@ Changes are saved to the branch but not committed. To commit them, use the [comm
 You can only update parameters that already exist. The request fails if it names a parameter that doesn't exist (`Parameters do not exist`) or changes a parameter's type (`Parameter types cannot change`).
 
 You can also add parameter sets. If the request names a parameter set that doesn't exist, the set is added. A new set can only include parameters that already exist.
+
+## Parameter values
+
+Prophecy checks each value in the request against the parameter's type and stores it the same way the IDE does. If a value doesn't match its type, the request fails with a `400` error that names the parameter.
+
+| Type               | Value rules                                                                                                                                                                                                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| String             | Send a JSON string. Prophecy stores plain text as a quoted SQL literal, for example `abc` as `'abc'`. A value that is already SQL, such as a quoted literal, a Jinja reference, or an expression that reads no column, is stored as sent. JSON numbers and booleans aren't accepted. |
+| Boolean            | Send `true` or `false`, either as a JSON boolean or as a string in any case.                                                                                                                                                                                       |
+| Date and timestamp | Send an ISO date or timestamp, such as `2026-01-01`, or a SQL expression. Prophecy stores a bare ISO value as a quoted literal.                                                                                                                                    |
+| Secret             | Send an object with `scope` and `key`.                                                                                                                                                                                                                             |
+| Connection         | Send an object with `name` and `connectionKind`. To check that the connection exists, set the `fabricId` query parameter.                                                                                                                                         |
+
+`null` isn't a valid value, either on its own or inside an array. Every parameter needs a default value. To set an empty string as a default, send `"''"`.
+
+The request fails with a `404` error if the project or branch doesn't exist. It fails with a `400` error if the body is empty or isn't valid JSON.
