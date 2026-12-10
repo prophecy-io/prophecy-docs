@@ -50,6 +50,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fabricId",
+            "in": "query",
+            "required": false,
+            "description": "ID of a fabric to check connection values against. If set, the request fails when a connection value it adds isn't one of the fabric's connections. If omitted, Prophecy doesn't check that connections exist.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "requestBody": {
