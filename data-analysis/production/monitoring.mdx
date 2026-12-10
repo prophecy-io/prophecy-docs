@@ -127,7 +127,7 @@ If a scheduled run failed, finished with warnings, or was cancelled, you can run
 - **Restart** runs the whole pipeline again from the start.
 - **Repair** resumes from where the run failed. Gems that already finished don't run again. Instead, Prophecy reads back the tables they wrote and replays the output of their Pipeline gems.
 
-In both cases, the gems that run use the schedule's current version and parameters.
+Restart uses the version the run failed on with the schedule's current parameters. Repair uses the schedule's current version and parameters. To run the schedule's current version, repair the run instead of restarting it.
 
 To restart a run:
 
