@@ -1,6 +1,6 @@
 ---
 title: OAuth app registrations
-description: Register OAuth applications for Databricks, Google, ID Anywhere, and Snowflake so fabric connections can authenticate through your identity provider.
+description: Register OAuth applications for Databricks, Google, ID Anywhere, Microsoft Entra ID, and Snowflake so fabric connections can authenticate through your identity provider.
 ---
 
 An app registration stores the OAuth details for an identity provider, including the client ID, client secret, and scopes, so that fabric connections in Prophecy can authenticate through that provider. Cluster admins create app registrations after the corresponding OAuth application exists on the provider side.
@@ -30,6 +30,7 @@ Prophecy supports OAuth authentication with the following providers:
 - **[Google](#google-cloud)**: Authenticate with Google Cloud services.
 - **[ID Anywhere](#id-anywhere)**: Authenticate with custom identity providers.
 - **[ID Anywhere (Snowflake)](#id-anywhere-snowflake)**: Authenticate with Snowflake through an ADFS/ID Anywhere identity provider instead of Snowflake's native OAuth.
+- **[Microsoft Entra ID](#microsoft-entra-id)**: Authenticate SharePoint and OneDrive connections with each user's Microsoft account.
 - **[Snowflake](#snowflake)**: Authenticate with Snowflake using Snowflake's native OAuth.
 
 ## Create provider-side OAuth applications
@@ -95,6 +96,22 @@ Before you add the app registration in Prophecy:
 
 Prophecy reads the same claim from the access token to determine the session user. If the claim is missing or doesn't match the Snowflake configuration, login fails with an error that identifies the claim mismatch.
 
+### Microsoft Entra ID
+
+Use this provider for [SharePoint](/data-analysis/environment/connections/sharepoint) and [OneDrive](/data-analysis/environment/connections/onedrive) connections that sign in as **User**. One sign-in serves both connection types when they use the same app registration.
+
+A Microsoft Entra admin completes the following steps once per tenant:
+
+1. In Microsoft Entra, register an app.
+1. Add the **Web** platform with the following redirect URI:
+   ```
+   https://<your_prophecy_url>/metadata/oauthCallback
+   ```
+1. Create a client secret.
+1. Add the Microsoft Graph delegated permissions `Sites.ReadWrite.All`, `Files.ReadWrite.All`, and `offline_access`, and grant admin consent.
+
+Use the app's client ID as the **App Client ID**, the client secret as the **App Client Secret**, and `https://login.microsoftonline.com/<tenant-id>/v2.0` as the **Authority URL** in Prophecy.
+
 ### Snowflake
 
 Use this provider when you want Snowflake fabrics and connections to authenticate with Snowflake's native OAuth.
@@ -139,10 +156,11 @@ To add a new OAuth app registration:
    | Default for Provider     | When enabled, this registration becomes the default OAuth configuration for fabrics for the selected provider. | No                                   |
    | Name                     | A descriptive name to identify this registration. Useful when you manage multiple registrations for the same provider. | Yes                                  |
    | App Client ID            | The client ID from your OAuth application.                   | Yes                                  |
-   | App Client Secret        | The client secret from your OAuth application.               | Google, Snowflake                    |
+   | App Client Secret        | The client secret from your OAuth application.               | Google, Microsoft Entra ID, Snowflake |
    | Token Lifetime (minutes) | Token lifetime in minutes. Overrides the default token lifetime set by your provider. Set this longer than the login grace period, which is 720 minutes by default. A shorter lifetime requires users to sign in again on every connection. | Yes                                  |
    | Authorization Endpoint   | The authorization URL for your identity provider.            | ID Anywhere, ID Anywhere (Snowflake) |
-   | Default Scope            | Space-separated list of OAuth scopes. Optional for Databricks, Google, and Snowflake to override [default scopes](#default-and-custom-scopes). | ID Anywhere, ID Anywhere (Snowflake) |
+   | Authority URL            | The Microsoft Entra authority for your tenant, such as `https://login.microsoftonline.com/<tenant-id>/v2.0`. | Microsoft Entra ID |
+   | Default Scope            | Space-separated list of OAuth scopes. Optional for Databricks, Google, and Snowflake to override [default scopes](#default-and-custom-scopes). | ID Anywhere, ID Anywhere (Snowflake), Microsoft Entra ID |
 
 6. Click **Save**.
 
@@ -156,6 +174,7 @@ Default scopes vary by provider. To override them, enter a space-separated list 
 | Google                  | `https://www.googleapis.com/auth/bigquery`     | [OAuth 2.0 Scopes for Google APIs](https://developers.google.com/identity/protocols/oauth2/scopes) |
 | ID Anywhere             | None (must specify manually)                   | Consult your provider's documentation.                       |
 | ID Anywhere (Snowflake) | None (must specify manually)                   | See [ID Anywhere (Snowflake)](#id-anywhere-snowflake).       |
+| Microsoft Entra ID      | None (must specify manually), for example `https://graph.microsoft.com/Sites.ReadWrite.All https://graph.microsoft.com/Files.ReadWrite.All offline_access`. Prophecy adds `offline_access` if the scopes leave it out. | [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) |
 | Snowflake               | None                                           | [Snowflake OAuth scopes](https://docs.snowflake.com/en/user-guide/oauth-custom#scope) |
 
 ## App registration selection
