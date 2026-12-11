@@ -140,7 +140,7 @@ To add a new OAuth app registration:
    | Name                     | A descriptive name to identify this registration. Useful when you manage multiple registrations for the same provider. | Yes                                  |
    | App Client ID            | The client ID from your OAuth application.                   | Yes                                  |
    | App Client Secret        | The client secret from your OAuth application.               | Google, Snowflake                    |
-   | Token Lifetime (minutes) | Token lifetime in minutes. Overrides the default token lifetime set by your provider. Set this longer than the login grace period, which is 720 minutes by default. A shorter lifetime requires users to sign in again on every connection. | Yes                                  |
+   | Token Lifetime (minutes) | Token lifetime in minutes. Overrides the default token lifetime set by your provider. Must be longer than the login grace period, which is 720 minutes by default. Prophecy doesn't save a registration with a lifetime at or below the grace period, and the error suggests a value that works. | Yes                                  |
    | Authorization Endpoint   | The authorization URL for your identity provider.            | ID Anywhere, ID Anywhere (Snowflake) |
    | Default Scope            | Space-separated list of OAuth scopes. Optional for Databricks, Google, and Snowflake to override [default scopes](#default-and-custom-scopes). | ID Anywhere, ID Anywhere (Snowflake) |
 
