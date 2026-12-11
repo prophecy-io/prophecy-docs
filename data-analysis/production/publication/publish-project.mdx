@@ -233,6 +233,26 @@ The publication process includes these steps:
 
 </Accordion>
 
+## Data consistency labels
+
+Prophecy labels each SQL pipeline by what a failed run leaves behind, so you can see the impact of a failure before you publish. The labels appear in the following places:
+
+- The **Data Consistency & Safety** section of the publish dialog, with one label per pipeline and a legend.
+- The changes list when you click **Save to Draft**, next to each changed pipeline.
+- The commit dialog in projects that use advanced version control, next to each changed pipeline.
+
+| Label | What a failed run leaves behind |
+| --- | --- |
+| Transactional | Nothing. The run rolls back entirely without making any changes. |
+| Idempotent | Possibly inconsistent data. Running the pipeline again to success gives a consistent, deterministic result. |
+| Nondeterministic | Possibly inconsistent data. Running the pipeline again can't guarantee a consistent, deterministic result. |
+
+Hover over a label to see a summary, each gem or setting that lowered the label with the reason and a suggestion, and any note about the warehouse.
+
+Labels assume that source data doesn't change between runs and that target tables have no identity or auto-increment columns unless they're declared in `schema.yml`.
+
+Labels are for information only and never block publishing or saving. Prophecy computes them from the project without running anything. Labels are available for SQL projects that use Databricks, Snowflake, BigQuery, or Prophecy In Memory as the SQL warehouse. Draft and deleted pipelines don't get a label, and if Prophecy can't compute a label, none appears.
+
 ## Request to publish
 
 Prophecy allows multiple users to work on the same project simultaneously. In collaborative projects, publishing often requires coordination with other users.
