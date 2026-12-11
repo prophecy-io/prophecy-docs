@@ -19,7 +19,7 @@ The following table describes what the Pipeline gem expects as input and what it
 
 | Port    | Description                                                                                                                                                                                                                               |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **in0** | Optional input dataset that may include a `status` column and additional columns.<br /><br />Valid statuses include `success`, `failure`, or `skipped`.<br /><br />Each row of the input triggers a separate pipeline run per Pipeline gem execution. |
+| **in0** | Optional input dataset that may include a `status` column and additional columns.<br /><br />Valid statuses include `success`, `failure`, or `skipped`.<br /><br />Each row of the input triggers a separate pipeline run per Pipeline gem execution. You can add more input ports. See [Multiple inputs](#multiple-inputs). |
 | **out** | One output dataset that contains the metadata for each triggered pipeline run. <br /><br />The Pipeline gem returns one row per triggered run.                                                                                                  |
 
 When no input is connected:
@@ -37,6 +37,18 @@ When an input dataset is connected:
 <Note>
   The input dataset can be any dataset (including the output of an upstream Pipeline gem).
 </Note>
+
+### Multiple inputs
+
+To run a pipeline after several upstream gems finish, click **+ add input** in the gem dialog to add more input ports. For example, connect the outputs of two Pipeline gems that run in parallel to trigger a third pipeline once both finish.
+
+When the gem has more than one input:
+
+- The Pipeline gem triggers the child pipeline once, after all upstream gems finish.
+- The [trigger condition](#trigger-conditions) is evaluated once over the `status` rows of all inputs together. Inputs without a `status` column or without rows are ignored for the condition.
+- If the condition is not met, the output contains a single `skipped` row.
+- Iterator mode is not available.
+- Pipeline parameters can't read input columns, because no input row is passed to the child pipeline. To set parameters from upstream data, union the upstream outputs with a SQL gem and connect it as the only input.
 
 ### Output schema
 
@@ -67,7 +79,7 @@ The Pipeline gem accepts the following parameters.
 | Version                             | Choose which published version of the target pipeline to trigger. See [Version](#version) below.                                                                                                                                                                                          |
 | Trigger only if                     | Choose a [condition](#trigger-conditions) to control when the trigger fires based on the `status` column of the input dataset (if present). If the condition is not met, the Pipeline gem runs, but no pipelines are triggered. The output will show that all pipeline runs were `skipped`. |
 | Maximum number of pipeline triggers | Set a maximum number of times the child pipeline runs per Pipeline gem execution. Maximum is `10,000`.                                                                                                                                                                                      |
-| Iterator mode                       | Run the child pipeline repeatedly, up to **Maximum number of pipeline triggers**. Applies only when no input is connected. See [Iterator mode](#iterator-mode). |
+| Iterator mode                       | Run the child pipeline repeatedly, up to **Maximum number of pipeline triggers**. Applies only when no input is connected. Not available when the gem has more than one input. See [Iterator mode](#iterator-mode). |
 | Fail if child pipeline fails        | Fail the Pipeline gem when a triggered pipeline run fails. The error names the child pipeline and its run ID. If this option is disabled, the Pipeline gem succeeds and reports the failure in the `status` column of its output. |
 | Iterator mode | If selected, the pipeline trigger will run in iterator mode till MaxTriggers is reached or the termination condition is met. |
 | Fail if child pipeline fails        | If selected, the Pipeline gem will fail if any triggered child pipeline run fails. |
