@@ -44,10 +44,10 @@ After initiating the migration, you'll be prompted to provide the following info
    - **Repository** — Select the repository from the external Git provider to store the project code.
    - **Path** — Write a non-root path where the project code will be stored (for example, `/myproject`, not just `/`).
    - **Main Branch** — Reference an existing branch in the external repo that will be the project publication branch.
-   - **Development Branch** — Name the branch where users will continue to do development work in the project.
+   - **Development Branch** — Name the branch where users will continue to do development work in the project. The name must differ from the main branch.
    - **Copy all release tags** - Option to migrate release tags to the new repo.
 
-1. Click **Set up on External Git** to confirm the migration.
+1. Click **Set up on External Git** to confirm the migration. The button stays disabled until **Path** and **Main Branch** are filled in and every field is valid.
 
 Prophecy will move the entire project's Git history to the path (directory) defined in the external repo in the specified development branch.
 
