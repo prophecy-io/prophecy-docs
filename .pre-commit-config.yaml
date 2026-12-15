@@ -28,7 +28,7 @@ repos:
 
       - id: mintlify-broken-links
         name: Mintlify Broken Links
-        entry: npx mintlify broken-links
+        entry: npx --prefer-offline mintlify broken-links
         language: system
         files: \.(md|mdx)$
         pass_filenames: false
