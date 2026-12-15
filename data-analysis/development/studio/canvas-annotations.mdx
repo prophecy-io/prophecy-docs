@@ -3,11 +3,11 @@ title: Canvas annotations
 description: Leave comments on your project canvas to annotate pipelines
 ---
 
-Prophecy enhances pipeline readability and comprehension through several annotation features:
+You can use annotation features to help other team members understand a pipeline. Documenting your pipelines is a best practice when working in teams.
 
-- **Gem comments:** Copilot generates comments and documentation for individual pipeline components (gems), providing context and explaining complex transformations. You can also create and update gem comments yourself.
-- **Canvas annotations:** Add free-form text annotations directly on the pipeline canvas, highlighting key steps, providing explanations, or documenting assumptions.
-- **Gem labels and icons:** Labels and icons on each gem allow users to visually categorize and identify pipeline components, improving overall pipeline clarity and organization.
+- **Gem comments:** Copilot generates comments and documentation for gems, providing context and explaining complex transformations. You can update gem comments manually.
+- **Canvas annotations:** Add free-form text annotations to the pipeline canvas, highlighting key steps, in order to, for example, provide explanations or document assumptions.
+- **Gem labels and icons:** Labels and icons on each gem let users visually categorize and identify pipeline components.
 
 ## Add an annotation
 
@@ -22,23 +22,25 @@ To add an annotation to a gem or pipeline:
 
 ## Format an annotation
 
-You can format the selected text in an annotation, and the whole annotation.
+You can change the size, color, and background of text in one of two ways:
+- By selecting text and clicking the **Text Style** icon.
+- By clicking anywhere in an annotation and clicking the **⋮** menu (**Format annotation**).
 
 To format selected text, use the formatting toolbar while you edit the annotation:
 
 | Control | Description |
 | ------- | ----------- |
-| **Text style** | Apply formatting such as size, text, alignment, and color to texts. You can also add links and images to the text. The **Text style** menu styles only the selected text, or the text you type next at the cursor. To style the whole annotation, use the **⋮ Format annotation** menu. To close the **Text style** menu and return to the text, click **X** or press Escape. |
-| **Link to gem** | To link an annotation to a gem, click the gem selector in the formatting toolbar. In the Link to Gem menu, select one or more gems. Linked annotations move with their gems when you reposition them. To remove all links, click **Clear**. |
+| **Text style** | Apply formatting such as size, text, alignment, and color to texts. You can also add links and images to the text. The **Text style** menu styles only the selected text, or the text you type next at the cursor. To close the **Text style** menu and return to the text, click **X** or press Escape. |
+| **Link to gem** | To link an annotation to a gem, click the gem selector in the formatting toolbar. In the **Link to Gem** menu, select one or more gems. Linked annotations move with their gems when you reposition them. To remove all links, click **Clear**. |
 
-To format the whole annotation, click the **⋮** menu (**Format annotation**) and set:
+To format the entire block, click the **⋮** menu (**Format annotation**) and set:
 
 | Setting | Description |
 | ------- | ----------- |
-| **Text size** | Change the text size of the whole annotation. Text styled with the **Text style** menu keeps its own size. |
-| **Text color** | Change the text color of the whole annotation. Text styled with the **Text style** menu keeps its own color. |
-| **Background** | Change the background color of the annotation. |
-| **Border** | Change the border style(**None**, **Solid**, or **Dashed**) and its color. |
+| **Text size** | Change the text size for the entire annotation. Text styled with the **Text style** menu retains its size. |
+| **Text color** | Change text color for the entire annotation. Text styled with the **Text style** menu retains its color. |
+| **Background** | Change the background color of the annotation. Text highlighted with the **Text style** menu retains its highlighting. |
+| **Border** | Change border style(**None**, **Solid**, or **Dashed**) and color. |
 
 Click **Reset** to remove the text size, text color, background, and border set in this menu.
 
@@ -48,9 +50,9 @@ Prophecy saves the formatting with the pipeline; formatting is included when you
 
 Let's say you have a pipeline that ingests customer data, cleans it, and then applies transformations before loading it into a database. To help your team understand the different stages, you can add annotations like this:
 
-- Add an annotation near the input source stating: `Ingesting raw CSV files from S3 bucket`
-- Annotate above the transformation gems with: `Removing duplicates and normalizing column names`
-- Mark next to a Macro gem: `Using imported dbt Pivot macro`
+- Attach an annotation to the input source stating: `Ingesting raw CSV files from S3 bucket`
+- Attach annotations to the transformation gems reading: `Removing duplicates and normalizing column names`
+- Attach annotation to a Macro gem: `Using imported dbt Pivot macro`
 - Add an annotation near the last node saying: `Writing transformed data to Databricks catalog`
 
-This helps your team quickly grasp the function of a pipeline section without opening gems.
+This helps your team understand pipeline segments without needing to open gems.
