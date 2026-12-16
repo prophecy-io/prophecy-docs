@@ -1,0 +1,17 @@
+---
+openapi: post /api/parameters/project/{projectId}
+---
+
+Changes are saved to the branch but not committed. To commit them, use the [commit changes API](/api-reference/projects/commit-changes).
+
+You can only create parameters that don't exist yet. To change the values of existing parameters, use the [update project parameters API](/api-reference/projects/update-project-parameters). The request fails if:
+
+- A parameter already exists (`Parameters already exist`), or differs only in case from an existing parameter.
+- The same parameter name appears more than once.
+- A parameter name doesn't start with a letter or underscore, or contains characters other than letters, digits, and underscores.
+- A parameter is an environment variable. Environment variable parameters come from the fabric.
+- A parameter is a type that can't be written to the project's parameters file, such as a `record`, or a secret without a default value.
+- The request sets `currentParameterSet`.
+- A parameter set gives a value for a parameter that this request doesn't create.
+
+You can also give values for the new parameters in parameter sets. If the request names a parameter set that doesn't exist, the set is added.
