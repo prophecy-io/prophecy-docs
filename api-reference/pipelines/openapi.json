@@ -34,16 +34,14 @@
           "name": "pipelineName",
           "in": "path",
           "required": true,
-          "description": "Name of the pipeline",
+          "description": "Name of the pipeline. If two pipelines share a name, give the pipeline's folder path instead, such as `team/daily_sales`.",
           "schema": {
             "type": "string"
           }
         }
       ],
       "put": {
-        "tags": [
-          "Pipelines"
-        ],
+        "tags": ["Pipelines"],
         "summary": "Update pipeline parameters",
         "operationId": "upsertPipelineParameters",
         "description": "Update the default values and parameter sets of a pipeline's existing parameters on a branch. The changes are saved to the branch but not committed.",
@@ -87,9 +85,7 @@
                     "description": "Parameter sets to create or update. Values merge into a set with the same name; a set with a new name is added.",
                     "items": {
                       "type": "object",
-                      "required": [
-                        "name"
-                      ],
+                      "required": ["name"],
                       "properties": {
                         "name": {
                           "type": "string",
@@ -153,8 +149,8 @@
                   "msg": "Parameter sets updated",
                   "branch": "dev",
                   "files": [
-                    ".prophecy/ide/configuration/parameters.json",
-                    "configuration/parameters.py"
+                    ".prophecy/ide/pipelines/daily_sales.json",
+                    ".prophecy/ide/resolved_pipelines/daily_sales.json"
                   ]
                 }
               }
@@ -162,6 +158,131 @@
           },
           "400": {
             "description": "The request is invalid. For example, `Parameters do not exist: <names>` or `Parameter types cannot change: <names>`. `success` is `false` and `msg` explains the error."
+          }
+        }
+      },
+      "post": {
+        "tags": ["Pipelines"],
+        "summary": "Create pipeline parameters",
+        "operationId": "createPipelineParameters",
+        "description": "Add new parameters to a pipeline on a branch, each with a name, a type, and a default value. The changes are saved to the branch but not committed.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-AUTH-TOKEN"
+          },
+          {
+            "name": "branch",
+            "in": "query",
+            "required": false,
+            "description": "Branch to add the parameters to. If omitted, Prophecy uses the project's working branch.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fabricId",
+            "in": "query",
+            "required": false,
+            "description": "ID of a fabric to check connection values against. If set, the request fails when a connection value isn't one of the fabric's connections. If omitted, Prophecy doesn't check that connections exist.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["schema"],
+                "description": "The new parameters, in the same shape as the pipeline's parameter configuration.",
+                "properties": {
+                  "schema": {
+                    "type": "object",
+                    "description": "The new parameters, in the parameter configuration's `record` format. Each entry in `fields` needs a `name` and a `kind` with the parameter's `type` and default `value`."
+                  },
+                  "parameterSets": {
+                    "type": "array",
+                    "description": "Optional. Values for the new parameters in named parameter sets. Values merge into a set with the same name; a set with a new name is added.",
+                    "items": {
+                      "type": "object",
+                      "required": ["name"],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Name of the parameter set."
+                        },
+                        "values": {
+                          "type": "object",
+                          "description": "Parameter names and values for this set. Each name must be a parameter created in this request."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "schema": {
+                  "type": "record",
+                  "fields": [
+                    {
+                      "name": "full_refresh",
+                      "kind": {
+                        "type": "boolean",
+                        "value": true
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Parameters created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string",
+                      "description": "The branch that was updated."
+                    },
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Project files that changed."
+                    }
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "msg": "Parameters created",
+                  "branch": "dev",
+                  "files": [
+                    ".prophecy/ide/pipelines/daily_sales.json",
+                    ".prophecy/ide/resolved_pipelines/daily_sales.json"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. For example, `Parameters already exist: <names>. Use PUT to change their values.`, `Default value is missing for <name>`, or `currentParameterSet cannot be set when creating parameters; use PUT`. `success` is `false` and `msg` explains the error."
+          },
+          "404": {
+            "description": "The project or branch doesn't exist."
           }
         }
       }

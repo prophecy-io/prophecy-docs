@@ -1,0 +1,70 @@
+---
+openapi: post /api/parameters/pipeline/{projectId}/{pipelineName}
+---
+
+Use this endpoint to add new parameters to a pipeline on a branch. Each new parameter needs a name, a type, and a default value. To change parameters that already exist, use the [update pipeline parameters API](/api-reference/pipelines/update-pipeline-parameters) (`PUT` on the same URL).
+
+<Note>If you omit the `branch` query parameter, Prophecy uses the project's working branch.</Note>
+
+## Request body
+
+| Field                    | Required | Description                                                                                                                                                                                                                              |
+| ------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema`                 | Yes      | The new parameters. Set `schema.type` to `"record"`.                                                                                                                                                                                     |
+| `schema.fields`          | Yes      | A list with one entry for each new parameter.                                                                                                                                                                                            |
+| `schema.fields[].name`   | Yes      | The parameter name. See [Rules](#rules).                                                                                                                                                                                                 |
+| `schema.fields[].kind`   | Yes      | The parameter's data type and default value.                                                                                                                                                                                             |
+| `kind.type`              | Yes      | The data type: `string`, `int`, `long`, `float`, `double`, `boolean`, `date`, `timestamp`, `array`, `sql_expression`, `databricks_secret`, or `sql_connection`. For an `array`, also set `kind.elementType` to the type of its elements. |
+| `kind.value`             | Yes      | The default value. See [Parameter values](#parameter-values).                                                                                                                                                                            |
+| `parameterSets`          | No       | A list of named parameter sets that give the new parameters other values. If a set doesn't exist yet, Prophecy creates it.                                                                                                               |
+| `parameterSets[].name`   | Yes      | The name of the parameter set.                                                                                                                                                                                                           |
+| `parameterSets[].values` | No       | An object that maps each parameter name to its value in this set. Only parameters created in the same request can be included.                                                                                                           |
+
+## Example
+
+This request adds a boolean parameter named `full_refresh`, with a default value of `true`, to the `daily_sales` pipeline in project `28`. It doesn't use `parameterSets`:
+
+```bash
+curl -sS -X POST "$PROPHECY_URL/api/parameters/pipeline/28/daily_sales?branch=dev" \
+  -H "X-Auth-Token: $PROPHECY_TOKEN" -H "Content-Type: application/json" \
+  -d '{
+    "schema": {"type": "record", "fields": [
+      {"name": "full_refresh", "kind": {"type": "boolean", "value": true}}
+    ]}
+  }'
+```
+
+This request writes `.prophecy/ide/pipelines/daily_sales.json` and, if the branch has one, its resolved copy in `.prophecy/ide/resolved_pipelines/`. A successful request returns `201 Created` and lists the files that changed.
+
+If two pipelines share a name, give the pipeline's folder path instead, for example `team/daily_sales`. If the pipeline isn't found or the name matches more than one pipeline, the request fails with a `400` error.
+
+## After the call
+
+Changes are saved to the branch but not committed. To use the new parameters in a scheduled run or deployment, [commit the changes](/api-reference/projects/commit-changes), and [publish a release](/api-reference/projects/publish-release) if you deploy releases.
+
+## Parameter values
+
+Prophecy checks each value in the request against the parameter's type and stores it the same way the IDE does. If a value doesn't match its type, the request fails with a `400` error that names the parameter.
+
+| Type               | Value rules                                                                                                                                                                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| String             | Send a JSON string. Prophecy stores plain text as a quoted SQL literal, for example `US` as `'US'`. A value that is already SQL, such as a quoted literal, a Jinja reference, or an expression that reads no column, is stored as sent. JSON numbers and booleans aren't accepted. |
+| Number             | Send a JSON number or a string, such as `5000` or `"5000"`.                                                                                                                                                                                                                        |
+| Boolean            | Send `true` or `false`, either as a JSON boolean or as a string in any case. Prophecy stores it as `True` or `False`.                                                                                                                                                              |
+| Date and timestamp | Send an ISO date or timestamp, such as `2026-12-31`, or a SQL expression. Prophecy stores a bare ISO value as a quoted literal, for example `'2026-12-31'`.                                                                                                                        |
+| Secret             | Send an object with `scope` and `key`. Databricks Secret parameters are only available in Databricks projects.                                                                                                                                                                     |
+| Connection         | Send an object with `name` and `connectionKind`. To check that the connection exists, set the `fabricId` query parameter.                                                                                                                                                          |
+
+`null` isn't a valid value, either on its own or inside an array. Number, boolean, date, and timestamp values can't be blank. To set an empty string as a default, send `"''"`.
+
+## Rules
+
+The request fails with a `400` error, with the reason in `msg`, if it breaks any of these rules:
+
+- **Names:** Parameter names can contain only letters, digits, and underscores, and can't start with a digit. A request can't give the same name twice.
+- **Existing names:** You can't create a parameter that already exists, or one whose name differs from an existing parameter's only in case. To change an existing parameter, use `PUT`.
+- **Defaults:** Every new parameter needs a default value.
+- **Parameter sets:** Sets can only give values for parameters created in the same request. You can't set `currentParameterSet` in this request. To change the default parameter set, use `PUT`.
+- **Types:** You can't create environment variable parameters, which come from the fabric. Databricks Secret parameters are only available in Databricks projects.
+
+The request also fails with a `400` error if the body is empty or isn't valid JSON, and with a `404` error if the project or branch doesn't exist.
