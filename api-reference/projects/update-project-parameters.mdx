@@ -4,6 +4,15 @@ openapi: put /api/parameters/project/{projectId}
 
 Changes are saved to the branch but not committed. To commit them, use the [commit changes API](/api-reference/projects/commit-changes).
 
+The project's main branch is read-only, as in the IDE. If the branch to update is the main branch, the request fails with a `403` error. Make the change on a working branch, then commit and merge it. Projects that allow changes to the main branch, such as packages and templates, accept the change.
+
 You can only update parameters that already exist. The request fails if it names a parameter that doesn't exist (`Parameters do not exist`) or changes a parameter's type (`Parameter types cannot change`).
 
 You can also add parameter sets. If the request names a parameter set that doesn't exist, the set is added. A new set can only include parameters that already exist.
+
+Prophecy checks parameter set names the same way the IDE does:
+
+- Leading and trailing spaces are removed, so `" mset "` updates the set `mset`.
+- A blank set name fails with a `400` error.
+- A set can appear only once in a request. Two entries whose names differ only in case or spacing fail with a `400` error.
+- A name that differs from an existing set only in case or surrounding spaces, such as `MSET` when `mset` exists, fails with a `400` error that names the existing set. To update a set, use its exact name. The `default` set matches in any case.
