@@ -201,7 +201,7 @@ GET https://graph.microsoft.com/v1.0/sites/{site-id}/permissions
 | Parameter                   | Description                                                                                                                           |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Select or create connection | Select an existing SharePoint connection or [create a new one](/data-analysis/environment/connections/sharepoint). See [Grant service principal access to SharePoint sites](#grant-service-principal-access-to-sharepoint-sites) if the connection needs new site permissions. |
-| File Path                   | Path to the file in SharePoint. <br/><br/>Example: `/sites/sitename/SharedDocuments/file.csv`                                         |
+| File Path                   | Path to the file in SharePoint. You can also paste the file's full SharePoint URL. <br/><br/>Example: `/sites/sitename/SharedDocuments/file.csv` <br/><br/>If a file name contains `[ ]` or `{ }` and a file with exactly that name exists, the gem reads that file instead of treating the characters as a pattern. See [Percent signs in paths](#percent-signs-in-paths). |
 | Examine                     | Automatically determine the file format, compression type (if any), properties, and schema of the file to read.                       |
 | Format type                 | Type of file to read, such as `csv` or `json`.                                                                                        |
 | Compression                 | The compression type of the file to read. <br /><br />Supported types: `uncompressed`,`gzip`, `zstd`, `lz4`, `zlib`, `snappy`, `lzop` |
@@ -213,7 +213,7 @@ GET https://graph.microsoft.com/v1.0/sites/{site-id}/permissions
 | Parameter                   | Description                                                                                                                                   |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Select or create connection | Select an existing SharePoint connection or [create a new one](/data-analysis/environment/connections/sharepoint). See [Grant service principal access to SharePoint sites](#grant-service-principal-access-to-sharepoint-sites) if the connection needs new site permissions. |
-| File Path                   | Path to the file in SharePoint. <br/><br/>Example: `/sites/sitename/SharedDocuments/file.csv`                                                 |
+| File Path                   | Path to the file in SharePoint. <br/><br/>Example: `/sites/sitename/SharedDocuments/file.csv` <br/><br/>See [Percent signs in paths](#percent-signs-in-paths). |
 | Examine                     | If an existing file exists at the target path, click **Examine** to automatically determine the file format and compression type (if any).    |
 | Encryption Algorithm        | The encryption algorithm to use when writing the file.<br /><br />Supported algorithms: `AES-192`, `AES-296`, `BlowFish`                      |
 | Format type                 | Type of file to write, such as `csv` or `json`.                                                                                               |
@@ -224,3 +224,9 @@ GET https://graph.microsoft.com/v1.0/sites/{site-id}/permissions
   [DataEncoderDecoder](/data-analysis/gems/transform/encoder-decoder) gem to encrypt individual
   columns.
 </Note>
+
+## Percent signs in paths
+
+A percent sign (`%`) in a File Path is part of the file or folder name. For example, a Target gem with the File Path `/reports/out%41.csv` writes a file named `out%41.csv`. Prophecy URL-decodes a path only when it is a full SharePoint URL, or a path copied from one whose site and library are written as in the library's URL, such as `/sites/sitename/Shared%20Documents/file.csv`.
+
+If a Source or Target File Path, or a Source gem's **Move File Directory**, contains URL escapes such as `%20`, the gem shows a warning that names the decoded path. Change the path to the decoded one if that is the file or folder you mean. When a Source gem's File Path points to a file that doesn't exist but its decoded path does, the gem reads the decoded file and adds a warning to the runtime logs.
