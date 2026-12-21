@@ -7,7 +7,12 @@ Prophecy supports integration with Microsoft SharePoint, allowing you to read fr
 
 ## Prerequisites
 
-To connect Prophecy to SharePoint, your Microsoft administrator must first [register Prophecy as an application](https://learn.microsoft.com/en-us/graph/auth/auth-concepts#register-the-application) in Microsoft Entra ID. This registration provides the Client ID and Client Secret needed to authenticate Prophecy with Microsoft APIs.
+The setup depends on the identity the connection uses to authenticate:
+
+- **User**: Each person signs in with their own Microsoft account. A cluster admin must first add a [Microsoft Entra ID app registration](/administration/management/cluster-admin-settings/oauth-setup#microsoft-entra-id) in Prophecy.
+- **Service Principal**: The connection authenticates as a Microsoft Entra app. Complete the setup in the rest of this section.
+
+To connect Prophecy to SharePoint with a service principal, your Microsoft administrator must first [register Prophecy as an application](https://learn.microsoft.com/en-us/graph/auth/auth-concepts#register-the-application) in Microsoft Entra ID. This registration provides the Client ID and the Client Secret or certificate needed to authenticate Prophecy with Microsoft APIs.
 
 As part of the setup, the registered app must be granted the `Sites.Selected` application permission, then explicitly given access to each SharePoint site the connection will use.
 
@@ -40,23 +45,53 @@ Prophecy can only access sites that have been explicitly granted to it via `Site
 
 ## Connection parameters
 
-To create a connection with SharePoint, enter the following parameters. You can find the Tenant ID, Client ID, and Client Secret in your Microsoft Entra app.
+To create a connection with SharePoint, enter the following parameters.
 
-| Parameter                                                                     | Description                                                                                               |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Connection Name                                                               | Unique name for the connection                                                                            |
-| Tenant ID                                                                     | Your Microsoft Entra [tenant ID](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant) |
-| Client ID                                                                     | Your Microsoft Entra app Client ID                                                                        |
-| Client Secret ([Secret required](/data-analysis/environment/secrets/secrets)) | Your Microsoft Entra app Client Secret                                                                    |
-| Site URL                                                                      | URL of the SharePoint site to connect<br />Example: `https://yourcompany.sharepoint.com/sites/mysite`     |
+| Parameter       | Description                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| Connection Name | Unique name for the connection                                                                        |
+| Site URL        | URL of the SharePoint site to connect<br />Example: `https://yourcompany.sharepoint.com/sites/mysite` |
+
+Under **Authentication**, select the identity the connection uses: **User** or **Service Principal**. New connections start on **User**.
+
+### User
+
+With **User**, each person who uses the connection authenticates with their own Microsoft account.
+
+1. Under **OAuth App Registration**, select a Microsoft Entra ID app registration.
+1. Click **OAuth Login** and sign in with your Microsoft account.
+
+You must select an app registration before you can sign in.
+
+### Service Principal
+
+With **Service Principal**, the connection authenticates as your Microsoft Entra app. You can find the Tenant ID and Client ID in your Microsoft Entra app.
+
+| Parameter                                                                     | Description                                                                                                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tenant ID                                                                     | Your Microsoft Entra [tenant ID](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-find-tenant)                                         |
+| Client ID                                                                     | Your Microsoft Entra app Client ID                                                                                                                |
+| Credential                                                                    | How the app authenticates: **Client Secret** or **Certificate**                                                                                   |
+| Client Secret ([Secret required](/data-analysis/environment/secrets/secrets)) | Your Microsoft Entra app Client Secret. Appears when **Credential** is **Client Secret**.                                                         |
+| Certificate ([Secret required](/data-analysis/environment/secrets/secrets))   | Your Microsoft Entra app certificate in PEM format. Appears when **Credential** is **Certificate**.                                               |
+| Private Key ([Secret required](/data-analysis/environment/secrets/secrets))   | The certificate's private key in PEM format. Appears when **Credential** is **Certificate**.                                                      |
+| Private Key Password (Optional)                                               | Password for the private key, if it has one. Appears when **Credential** is **Certificate**.                                                      |
+
+You create certificates in Microsoft Entra under **App registrations** > **Certificates & secrets**.
 
 <Note>
-  The site entered here must match a site that has been granted access via `Sites.Selected`. See [Grant service principal access to SharePoint sites](/data-analysis/gems/source-target/file/sharepoint#grant-service-principal-access-to-sharepoint-sites).
+  For a service principal, the site entered in **Site URL** must match a site that has been granted access via `Sites.Selected`. See [Grant service principal access to SharePoint sites](/data-analysis/gems/source-target/file/sharepoint#grant-service-principal-access-to-sharepoint-sites).
 </Note>
 
 ## Sharing connections within teams
 
-Connections in Prophecy are stored in [fabrics](/data-analysis/environment/fabrics/prophecy-fabrics), which are assigned to specific teams. Once you add a SharePoint connection to a fabric, all team members who have access to the fabric can use the connection in their projects. No additional authentication is required: team members inherit access from the stored connection credentials.
+Connections in Prophecy are stored in [fabrics](/data-analysis/environment/fabrics/prophecy-fabrics), which are assigned to specific teams. Once you add a SharePoint connection to a fabric, all team members who have access to the fabric can use the connection in their projects. How they authenticate depends on the connection's identity.
+
+With **User**, each team member signs in once with their own Microsoft account and can open only the files their account can open in SharePoint. Scheduled runs and file arrival triggers act as the person who published the project. That person must have the required SharePoint permissions and must sign in to Prophecy periodically to keep the connection authenticated. Otherwise, scheduled pipelines fail.
+
+If Microsoft revokes or expires a saved sign-in, Prophecy prompts you to sign in again when you browse the connection, test it, or add one of its files to a pipeline.
+
+With **Service Principal**, no additional authentication is required: team members inherit access from the stored connection credentials.
 
 <Warning>
   Be mindful of the access level granted by the stored credentials. Anyone on the team will have the same permissions, including access to sensitive data if applicable.
