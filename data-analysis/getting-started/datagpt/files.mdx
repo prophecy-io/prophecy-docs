@@ -67,9 +67,9 @@ When you ask to download a file, DataGPT creates a download link that expires af
 
 ### Count the rows of a CSV file
 
-To get a CSV file's row count, column names, and first rows, ask DataGPT. It reads the file from DataBox without a project. The row count is exact: DataGPT reads the whole file, treats the first row as the header, and doesn't count the header or blank lines.
+To get a CSV file's row count, column names, and first rows, ask DataGPT. DataGPT reads the whole file without creating a project, treats the first row as the header, and doesn't count the header or blank lines. The count is exact.
 
-DataGPT doesn't return a row count for a file larger than 100 MB or a file that takes longer than 50 seconds to read. To count the rows of such a file, ask DataGPT to work with it in a project. Questions that need more than a count, such as totals, averages, filters, or charts, also go to a project.
+DataGPT cannot return a row count for a file larger than 100 MB or a file that takes longer than 50 seconds to read. To count the rows of such a file, ask DataGPT to add it to a project. DataGPT also needs to use a project for questions that require more than a count, such as totals, averages, filters, or charts.
 
 ## Extract tables from Excel files
 
