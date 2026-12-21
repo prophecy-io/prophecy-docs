@@ -25,6 +25,16 @@ A fabric connects to storage systems that hold your data. You read from sources 
 - **Warehouse data storage**: Storage that is integrated with your compute engine. For example, when you use a Databricks SQL warehouse connection, it accesses data in Unity Catalog. SQL warehouses can only access data that is local to the warehouse. They cannot read from or write to external systems.
 - **External data storage**: Storage systems that are separate from your compute engine. To move data in and out of the warehouse, you use ingress/egress connections through [Prophecy Automate](/data-analysis/administration/platform/architecture#what-is-prophecy-automate) (Prophecy-native runtime). Prophecy Automate handles data movement between external systems and your warehouse. This includes managing secrets and credentials necessary to access external systems.
 
+<Frame>
+  <iframe
+    className="w-full aspect-video rounded-xl"
+    src="https://www.youtube-nocookie.com/embed/K10FuEHtEqA"
+    title="This tutorial shows you how to use the Prophecy Metadata page to check your SQL warehouse and associated data connections."
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowFullScreen
+  />
+</Frame>
+
 ## Fabric components
 
 The following table describes how fabric components map to the key concepts.
