@@ -65,6 +65,12 @@ Select a table on a warehouse connection to open the data explorer, where you ca
 
 When you ask to download a file, DataGPT creates a download link that expires after 15 minutes.
 
+### Count the rows of a CSV file
+
+To get a CSV file's row count, column names, and first rows, ask DataGPT. DataGPT reads the whole file without creating a project, treats the first row as the header, and doesn't count the header or blank lines. The count is exact.
+
+DataGPT cannot return a row count for a file larger than 100 MB or a file that takes longer than 50 seconds to read. To count the rows of such a file, ask DataGPT to add it to a project. DataGPT also needs to use a project for questions that require more than a count, such as totals, averages, filters, or charts.
+
 ## Extract tables from Excel files
 
 DataGPT detects tables in Excel workbooks and lets you review them before extracting their data into warehouse tables. XLSX files are supported. To use a legacy XLS file, save it as XLSX first.
