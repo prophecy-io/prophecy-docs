@@ -6,7 +6,7 @@ description: Build pipelines, run analyses, and explore data from Claude and Cha
 DataGPT connects Claude and ChatGPT to your Prophecy projects and data. You can use natural language to explore data, run pipelines, create analyses, and make changes to your projects. DataGPT handles some requests directly and uses Prophecy AI to build or modify pipelines and analyses. Results appear as interactive views in the chat, where you can inspect data, review progress, and continue working.
 
 <Callout icon="/images/icon.png" color="#FFC107">
-  Available for the [Free and Professional Editions](/administration/platform/editions).
+  Available for the [Free, Professional, and Enterprise Editions](/administration/platform/editions).
 </Callout>
 
 ## Build and edit with Prophecy AI
@@ -32,6 +32,21 @@ If Prophecy AI pauses for information or approval, answer its question in the ch
 You can list your projects, view a project's pipelines and analyses, create a project, rename it or change its description, and delete it. DataGPT works with SQL projects.
 
 DataGPT can also read and edit text files in a project, such as SQL and YAML files. Changes stay on the project's development branch until you publish the project. Committing changes on their own and opening pull requests aren't available from the chat.
+
+### Work with teams, fabrics, and git in Enterprise Edition
+
+In Enterprise Edition, DataGPT works with your teams instead of a single workspace, and it can run git operations on your projects.
+
+- **Create projects:** DataGPT creates a project in the team you choose, from one of the team's project templates. The template and the team's defaults set the provider, git settings, and dependencies. A customizable template also lets you choose the provider and git settings. For external Git, DataGPT uses a Git credential you already saved in Prophecy.
+- **Manage teams:** List your teams, create a team, rename it or change its description, and delete it. You can also list, add, and remove team members, and make a member a team admin.
+- **Manage fabrics:** Create Prophecy-managed fabrics, rename a fabric or change its description or compute size, and delete a fabric. To create a Databricks, Snowflake, or BigQuery fabric, DataGPT gives you a link to the Create Fabric page in Prophecy.
+
+DataGPT runs git operations only when you ask for them. Edits from Prophecy AI stay unsaved until you save them to the draft on a Simple project or commit them on an Advanced project.
+
+- **Simple projects:** Save changes to the draft, publish, bring in changes made elsewhere, and restore an earlier version.
+- **Advanced projects:** Check status, list commits and uncommitted changes, commit, pull, merge, release, and deploy. You can also check out or create a branch, delete a branch, discard uncommitted changes, squash commits, and restore an earlier commit. Releasing requires admin rights, and the project can't have compile errors.
+
+On an Advanced project, DataGPT works on the project's checked-out branch and switches branches only when you ask. If a pull or merge hits conflicts, DataGPT stops and gives you a link to resolve them in Prophecy. For a project that uses Fork per User, link your own fork once before any git work.
 
 ## Explore your warehouse
 
@@ -111,3 +126,5 @@ The following tasks require Prophecy:
 - Publishing projects that use advanced version control.
 - Committing changes without publishing, and opening pull requests.
 - Choosing a branch other than the default development branch.
+
+In Enterprise Edition, you can commit, choose branches, and release Advanced projects from the chat. See [Work with teams, fabrics, and git in Enterprise Edition](#work-with-teams-fabrics-and-git-in-enterprise-edition).
