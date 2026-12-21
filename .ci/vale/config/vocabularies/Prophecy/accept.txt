@@ -188,6 +188,8 @@ unselect
 Filepath
 preload
 preloaded
+unencrypted
+dialogs
 
 ## Gems
 
