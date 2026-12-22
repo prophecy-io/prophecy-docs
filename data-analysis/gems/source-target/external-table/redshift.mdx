@@ -57,8 +57,10 @@ Use these settings to configure a Redshift Source gem for reading data.
 | Format type                 | Table format for the source. For Amazon Redshift tables, set to `redshift`.                                                        |
 | Select or create connection | Select or create a new [Redshift connection](/data-analysis/environment/connections/redshift) in the Prophecy fabric you will use. |
 | Database                    | Database containing the table you want to read from.                                                                               |
-| Schema                      | Schema within the database where the table is located.                                                                             |
-| Name                        | Exact name of the Amazon Redshift table to read data from.                                                                         |
+| Read Using                  | How to define the table location.<ul><li>**Table**: Provide the schema and table name.</li><li>**Query**: Select the data using a SQL query.</li></ul>If you don't choose an option, the gem shows **Schema**, **Name**, and **Query** together, and the query takes precedence over the schema and table name when set. |
+| Schema                      | Schema within the database where the table is located. Optional. If empty, the connection's `search_path` resolves the table. Select the **+** sign on the field to use a configuration variable or secret. |
+| Name                        | Exact name of the Amazon Redshift table to read data from. Select the **+** sign on the field to use a configuration variable or secret. |
+| Query (Query only)          | SQL query used to read data. Select the **+** sign on the field to use a configuration variable or secret in the query. Required when **Read Using** is **Query**. |
 
 ### Source properties
 
