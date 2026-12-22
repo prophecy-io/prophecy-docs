@@ -48,3 +48,9 @@ Agents generate transformation logic within your Prophecy deployment environment
 When validating transformations or running pipelines, execution occurs deterministically on your connected data platform and under the permissions of the user who invoked the agent. All reads and writes respect existing warehouse access controls, role-based permissions, and organizational governance policies.
 
 Agents do not independently access external systems or perform actions outside your configured data platforms.
+
+The Agent works only on your project's data work. It declines other requests, such as building an unrelated application, and keeps declining if you rephrase the request, insist, or ask for another way. The Agent also:
+
+- Doesn't install software or run network commands, such as `curl`, `pip install`, or `git push`.
+- Doesn't move project files or data out of Prophecy.
+- Doesn't save executables, installers, or split archive parts to the project. It also refuses binary files it can't scan, such as TAR, 7z, and RAR archives or files over 100 MB.
