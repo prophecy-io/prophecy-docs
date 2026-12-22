@@ -58,6 +58,8 @@ Control plane events record actions in the Prophecy control plane, such as the P
 | `TEAM_MEMBER_REMOVE` | `IDENTITY` | A user was removed from a team |
 | `ROLE_CHANGE`        | `IDENTITY` | A team member's role changed, for example when a member was made a team admin |
 
+`TEAM_MEMBER_ADD`, `TEAM_MEMBER_REMOVE`, and team `ROLE_CHANGE` events include the affected user's email address in `event_data.request.userEmail`, next to their user ID in `event_data.request.userId`. `TEAM_CREATE` events include the ID, email address, and `Owner` role of the user the team is created for, who may not be the user who created it.
+
 ### Fabrics and projects
 
 | Event type        | Category    | Description |
